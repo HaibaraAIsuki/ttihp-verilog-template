@@ -1,0 +1,13 @@
+# UART RX, 8N1, 115200 baud. Deliver one frame per START.
+# Launch within 512 observation clocks before the start edge.
+WAIT 1, 0, 512
+DELAY 216
+EXPECT 1, 0
+COUNT 8
+bits:
+DELAY 432
+SAMPLE 1, LSB
+LOOP bits
+DELAY 432
+EXPECT 1, 1
+END

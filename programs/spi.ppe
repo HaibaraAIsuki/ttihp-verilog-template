@@ -1,0 +1,18 @@
+# SPI mode 0, 1 MHz, eight MSB-first bits. DATA to MOSI, result from MISO.
+# Peer uses a pull-up on CS. Assert select after idle polarity settles.
+DRIVE 0xb, 8, 0xb
+DELAY 25
+DRIVE 8, 0, 8
+COUNT 8
+bits:
+TXBIT 1, MSB
+DELAY 22
+DRIVE 1, 1, 1
+SAMPLE 2, MSB
+DELAY 23
+DRIVE 1, 0, 1
+LOOP bits
+DELAY 25
+DRIVE 8, 8, 8
+DELAY 25
+END

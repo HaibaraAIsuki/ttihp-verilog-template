@@ -1,0 +1,51 @@
+# JTAG controller, lanes TCK/TMS/TDI/TDO = 0/1/2/3.
+# Scan IR then DR, both LSB first. Last DR bit overlaps Exit1.
+DRIVE 7, 2, 7
+COUNT 5
+reset_tap:
+CALL clock
+LOOP reset_tap
+DRIVE 2, 0, 2
+CALL clock
+DRIVE 2, 2, 2
+CALL clock
+CALL clock
+DRIVE 2, 0, 2
+CALL clock
+CALL clock
+TXIMM 2
+COUNT 3
+ir_bit:
+TXBIT 2, LSB
+CALL clock
+LOOP ir_bit
+DRIVE 2, 2, 2
+TXBIT 2, LSB
+CALL clock
+CALL clock
+CALL clock
+DRIVE 2, 0, 2
+CALL clock
+CALL clock
+TXRELOAD
+COUNT 7
+dr_bit:
+TXBIT 2, LSB
+SAMPLE 3, LSB
+CALL clock
+LOOP dr_bit
+DRIVE 2, 2, 2
+TXBIT 2, LSB
+SAMPLE 3, LSB
+CALL clock
+CALL clock
+DRIVE 2, 0, 2
+CALL clock
+END
+
+clock:
+DRIVE 1, 1, 1
+DELAY 24
+DRIVE 1, 0, 1
+DELAY 22
+RET

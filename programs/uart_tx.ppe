@@ -1,0 +1,12 @@
+# UART TX, 8N1, 115200 baud. DATA supplies the frame.
+DRIVE 0x1, 0x1, 0x1
+COUNT 8
+DRIVE 0x1, 0x0, 0x1
+DELAY 433
+bits:
+TXBIT 0, LSB
+DELAY 432
+LOOP bits
+DRIVE 0x1, 0x1, 0x1
+DELAY 433
+END

@@ -1,6 +1,8 @@
 # Instruction-set design worksheet
 
-Status — open for owner review. The ISA will specify what a program can observe and change. Instruction memory will hold the assembler's encoded words. There are currently no assigned opcodes, binary format or executable PPE-1 programs.
+**Candidate update, 2026-12-03.** An integrated experimental PPE-1 is now the Tiny Tapeout top. The [operating instructions](info.md) describe the current downloadable hardware. The earlier planning and receiver experiments below are retained as dated records. Release criteria and owner sign-off remain open.
+
+Status — open for owner review. The ISA will specify what a program can observe and change. Instruction memory will hold the assembler's encoded words. The [experimental receiver](../experiments/receiver/demo.py) has a provisional encoding and two executable examples. The production encoding and pin update semantics await review.
 
 | Semantic family to evaluate | Questions the specification must answer |
 | --- | --- |

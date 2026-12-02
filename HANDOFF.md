@@ -1,6 +1,8 @@
 # PPE-1 handoff · 2026-12-02
 
-The next design session should produce a workload and timing table for the owner's review. The repository currently contains the upstream example adder and its testbench alongside project planning documents. PPE-1 implementation begins after the relevant architecture decisions.
+**Candidate update, 2026-12-03.** An integrated experimental PPE-1 is now the Tiny Tapeout top. The [operating instructions](docs/info.md) describe the current downloadable hardware. The earlier planning and receiver experiments below are retained as dated records. Release criteria and owner sign-off remain open.
+
+Update on 2026-12-03 — the standalone [programmable receiver](experiments/receiver/receiver.v) ran on ACZ702 V2.2 with internal stimulus. See the [progress record](docs/PROGRESS.md) for the tested configuration and limits. The Tiny Tapeout top still contains the sample adder. Owner review of the production architecture is pending.
 
 ## Repository baseline
 
@@ -15,6 +17,8 @@ When project metadata is ready, fill in author, title, description, operating cl
 Local `main` tracks `origin/main` on the [personal fork](https://github.com/HaibaraAIsuki/ttihp-verilog-template). GitHub identifies TinyTapeout/ttihp-verilog-template as its parent. The official template is configured as `upstream`. At setup, both local and fork main pointed to the pinned template commit. The first PPE-1 commit adds the 8x4 declaration and the planning documents. See docs/PROGRESS.md for test evidence.
 
 ## Next session
+
+The [first ASIC integration proposal](docs/ARCHITECTURE.md) now includes a host and queue budget. The [GPIO and area experiments](docs/PROGRESS.md#asic-area-and-gpio-experiments) provide review evidence for the memory and execution choices. The new GPIO path has simulation and formal evidence only.
 
 1. Read the [specification](docs/SPEC.md) and choose candidate demo roles and rates for the paper study. Give each workload a peer, a success condition and an error case.
 2. Compare the [architectures](docs/ARCHITECTURE.md) by counting cycles and bytes for short traces. Bring timing examples to the [ISA review](docs/ISA.md).

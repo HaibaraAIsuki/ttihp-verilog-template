@@ -1,0 +1,10 @@
+# Pulse receiver. Eight LSB-first symbols, high for 8 or 24 ticks in a 32-tick slot.
+# Sample 16 cycles after each synchronized rising edge. WAIT bounds the gap.
+COUNT 8
+symbol:
+WAIT 0, 1, 512
+DELAY 15
+SAMPLE 0, LSB
+WAIT 0, 0, 512
+LOOP symbol
+END
