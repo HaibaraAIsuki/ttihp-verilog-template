@@ -1,0 +1,136 @@
+{
+  "v4d": {
+    "case": "physical-pad-aligned",
+    "engine_sha256": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+    "spef_sha256": "aac69cd068657b1e4aa7b4f0a5e28100165fd2a14745921ec58f4a11b1f3436e",
+    "corners": [
+      {
+        "corner": "nom_fast_1p32V_m40C",
+        "all_min": {
+          "slack_ns": 0.282847,
+          "start": "_4607_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 14.403505,
+          "start": "rst_n (input port clocked by clk)"
+        },
+        "from_macro_data_min": null,
+        "from_macro_data_max": null,
+        "men_transition": {
+          "limit_ns": 0.38,
+          "actual_ns": 0.198113
+        }
+      },
+      {
+        "corner": "nom_slow_1p08V_125C",
+        "all_min": {
+          "slack_ns": 1.013939,
+          "start": "_4607_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 12.3905,
+          "start": "rst_n (input port clocked by clk)"
+        },
+        "from_macro_data_min": null,
+        "from_macro_data_max": null,
+        "men_transition": {
+          "limit_ns": 0.5952,
+          "actual_ns": 0.461723
+        }
+      },
+      {
+        "corner": "nom_typ_1p20V_25C",
+        "all_min": {
+          "slack_ns": 0.545799,
+          "start": "_4607_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 13.690217,
+          "start": "rst_n (input port clocked by clk)"
+        },
+        "from_macro_data_min": null,
+        "from_macro_data_max": null,
+        "men_transition": {
+          "limit_ns": 0.476,
+          "actual_ns": 0.298563
+        }
+      }
+    ]
+  },
+  "v5": {
+    "case": "physical-v5",
+    "engine_sha256": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+    "spef_sha256": "e006e38e1001c71bdc1b6457e5dda55a9f681b6eea6b25a3bc8ebfbe50e24fc8",
+    "corners": [
+      {
+        "corner": "nom_fast_1p32V_m40C",
+        "all_min": {
+          "slack_ns": 0.540026,
+          "start": "_4406_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 13.894872,
+          "start": "rst_n (input port clocked by clk)"
+        },
+        "from_macro_data_min": {
+          "slack_ns": 2.127745,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "from_macro_data_max": {
+          "slack_ns": 15.3809,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "men_transition": {
+          "limit_ns": 0.38,
+          "actual_ns": 0.055014
+        }
+      },
+      {
+        "corner": "nom_slow_1p08V_125C",
+        "all_min": {
+          "slack_ns": 1.64586,
+          "start": "_4406_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 8.644086,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "from_macro_data_min": {
+          "slack_ns": 6.101928,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "from_macro_data_max": {
+          "slack_ns": 8.644086,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "men_transition": {
+          "limit_ns": 0.5952,
+          "actual_ns": 0.130685
+        }
+      },
+      {
+        "corner": "nom_typ_1p20V_25C",
+        "all_min": {
+          "slack_ns": 0.925873,
+          "start": "_4406_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "all_max": {
+          "slack_ns": 12.929494,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "from_macro_data_min": {
+          "slack_ns": 3.562891,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "from_macro_data_max": {
+          "slack_ns": 12.929494,
+          "start": "engine.sram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "men_transition": {
+          "limit_ns": 0.476,
+          "actual_ns": 0.081982
+        }
+      }
+    ]
+  }
+}

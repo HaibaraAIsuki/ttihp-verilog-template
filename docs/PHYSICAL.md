@@ -13,3 +13,7 @@ For the frozen V4c RTL, the baseline macro-location build (physical-release) pro
 ## V4d placement comparison
 
 The original macro position produced clean route and LVS but a 0.011016 ns slow-corner transition violation at SRAM A_WEN. Increasing the general slew-repair margin to 30 percent did not resolve it. The selected variant places engine.sram at (947.52, 272.58) µm, orientation FS, with 35 percent design and global-route slew-repair margins. The pin placement follows both the routing grid and memory power stripe pattern. Both post-extension supply grids connect. No DRT-0418 off-grid warning appeared. The final three-corner values and the distinction between chip pins and package timing appear in the [results](RESULTS.md). The local layout SHA-256 is `cc201db7bdd836d308d76c5d499aa78ae46afa90d561c68a55abe9a7f3d0f338`.
+
+## V5 fallback
+
+At the on-grid SRAM location above, the V5 route has 41,408.2 µm² of standard cells and the same 28,127.1 µm² SRAM. Worst extracted setup and hold slack at 50 MHz are +8.059 and +0.095 ns. All ten local Tiny Tapeout prechecks passed. Current estimates of core power by workload are in the [matched power comparison](POWER.md).

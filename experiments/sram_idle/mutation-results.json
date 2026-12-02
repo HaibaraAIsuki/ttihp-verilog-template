@@ -1,0 +1,18 @@
+{
+  "clean": {
+    "portable_and_vendor_trace": "matches"
+  },
+  "no_START_read": {
+    "portable_and_vendor_trace": "output mismatch"
+  },
+  "ignore_address_bit7": {
+    "portable_and_vendor_trace": "output mismatch"
+  },
+  "skip_ready_WAIT": {
+    "portable_and_vendor_trace": "output mismatch"
+  },
+  "extra_held_reads": {
+    "portable_and_vendor_trace": "matches",
+    "MEN_specification": "SAT counterexample"
+  }
+}

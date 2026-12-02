@@ -43,3 +43,4 @@ sram_c_properties.vh
 crc_matrix.vh
 ../src/ppe_sample_filter.v
 ../experiments/pad_release/pad_release_properties.vh
+../experiments/sram_idle/sram_idle_properties.vh

@@ -142,6 +142,113 @@
         "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
         "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
       }
+    },
+    "v4d-block": {
+      "bit_sha256": "ffce47cb38937bbab6add7a3de7cf3a7bf71d5781e1c85b65be4718b3ddb2603",
+      "rtl_and_constraints": {
+        "experiments/pad_release/ppe_engine.v": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v4d-fixture": {
+      "bit_sha256": "9f17ef03f50af388477eb7fd4d00125c575b513f20e46a15aa3bc3624468ce82",
+      "rtl_and_constraints": {
+        "experiments/pad_release/ppe_engine.v": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "fpga/lab_devices.v": "9686a8e74cea2b49948cbfb6b5dd146dd5685c3474a6b9eecc9f093dfd70bef2",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v4d-probe": {
+      "bit_sha256": "c4ecb60450d7ae9f15f8f808449903eaba1c0ddd7dedaf9a50ef8339b809c0bd",
+      "rtl_and_constraints": {
+        "experiments/pad_release/ppe_engine.v": "227efb3f28ab8f844864aee49efd5968028122109ad2bb30d1a5392bfbc59381",
+        "experiments/v3/project.v": "a8b71330508146082915c7045d9f79f0fb59b505c5c0a6a98b2d3feee35cdeb3",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "966a3a2469d9cacf2409a61975d17b924f4990538c10c59825935b2c7f3d437e",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v5": {
+      "bit_sha256": "cd630ddecbebc274d97142d0adfc49b82a4bf248bd08de16bfafc38138a52065",
+      "rtl_and_constraints": {
+        "experiments/sram_idle/ppe_engine.v": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v5-block": {
+      "bit_sha256": "f090918d0b8f76b0362b6cc632d298eccae1ffdf0bc2f4e99d10d39d5228c9ef",
+      "rtl_and_constraints": {
+        "experiments/sram_idle/ppe_engine.v": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v5-fixture": {
+      "bit_sha256": "4deb4f0d6ac90814cba1a4c606b665c4cf66974101a48f89ffd61a62d10fe834",
+      "rtl_and_constraints": {
+        "experiments/sram_idle/ppe_engine.v": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "fpga/lab_devices.v": "9686a8e74cea2b49948cbfb6b5dd146dd5685c3474a6b9eecc9f093dfd70bef2",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v5-probe": {
+      "bit_sha256": "a6fefe2b65656efbaa542795a2d1c3251ab011c1ad4693f0d398cc9534d034ee",
+      "rtl_and_constraints": {
+        "experiments/sram_idle/ppe_engine.v": "8c78f19e9f0ffd008410e903756956f4025dfa21f66b299472913a1c3329d6fa",
+        "experiments/v3/project.v": "a8b71330508146082915c7045d9f79f0fb59b505c5c0a6a98b2d3feee35cdeb3",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "966a3a2469d9cacf2409a61975d17b924f4990538c10c59825935b2c7f3d437e",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
     }
   },
   "passive_survey": {
@@ -607,6 +714,39 @@
     },
     {
       "build": "v4d",
+      "run": "bus-clear",
+      "seed": 49642,
+      "passed": 72,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:28:49Z",
+      "finish_utc": "2026-12-02T19:28:49Z",
+      "raw_summary_sha256": "9da92353b41ce4f8a4dfb1ff41ea34558be9661932296ee8ed3a7e62cf1e5fe5",
+      "evidence_sha256": "fa0e755a36a6a0636b2c87cd96a58d4448231822467bf636685f9a96d58dea44",
+      "families": {
+        "bus_clear": 72
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d",
+      "run": "fast-spi",
+      "seed": 1521,
+      "passed": 414,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:35:45Z",
+      "finish_utc": "2026-12-02T19:35:56Z",
+      "raw_summary_sha256": "cbf53dc7c3127f94943b0c7703321b96d48ff3d89f740994b9c7986f82dbe0c4",
+      "evidence_sha256": "17f512de4c882528fa0a8ce6c4cafa94a25184dd4efa33e774e9bff72df1106b",
+      "families": {
+        "fast_jedec": 30,
+        "fast_spi": 384
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d",
       "run": "fault-injector-fixed",
       "seed": 77,
       "passed": 60,
@@ -639,6 +779,64 @@
       "failures": [
         "seal/positive/retain_after_park"
       ],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d",
+      "run": "jtag-data-ab",
+      "seed": 2000,
+      "passed": 252,
+      "failed": 24,
+      "start_utc": "2026-12-02T19:30:30Z",
+      "finish_utc": "2026-12-02T19:30:50Z",
+      "raw_summary_sha256": "7fc5f23fd6232e7647ca973d8d5128a0a74e1b83db43418c484b015f00c111c0",
+      "evidence_sha256": "b42ec9fbe0a9edbd0ff912dda81d0a52596e1afe8960b7e16005dc8672bba56a",
+      "families": {
+        "jtag_setup": 84,
+        "stop_rise": 192
+      },
+      "failures": [
+        "jtag_setup/55/filter0/lag22",
+        "jtag_setup/55/filter0/lag23",
+        "jtag_setup/55/filter0/lag24",
+        "jtag_setup/55/filter0/lag25",
+        "jtag_setup/55/filter1/lag19",
+        "jtag_setup/55/filter1/lag20",
+        "jtag_setup/55/filter1/lag21",
+        "jtag_setup/55/filter1/lag22",
+        "jtag_setup/aa/filter0/lag22",
+        "jtag_setup/aa/filter0/lag23",
+        "jtag_setup/aa/filter0/lag24",
+        "jtag_setup/aa/filter0/lag25",
+        "jtag_setup/aa/filter1/lag19",
+        "jtag_setup/aa/filter1/lag20",
+        "jtag_setup/aa/filter1/lag21",
+        "jtag_setup/aa/filter1/lag22",
+        "jtag_setup/81/filter0/lag22",
+        "jtag_setup/81/filter0/lag23",
+        "jtag_setup/81/filter0/lag24",
+        "jtag_setup/81/filter0/lag25",
+        "jtag_setup/81/filter1/lag19",
+        "jtag_setup/81/filter1/lag20",
+        "jtag_setup/81/filter1/lag21",
+        "jtag_setup/81/filter1/lag22"
+      ],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d",
+      "run": "jtag-setup-correct",
+      "seed": 2000,
+      "passed": 84,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:31:26Z",
+      "finish_utc": "2026-12-02T19:31:50Z",
+      "raw_summary_sha256": "5e206eb9d0b49d7a82857151d01bea5d4af9170342abd6d14a08c75c99d04b23",
+      "evidence_sha256": "8e79e0847b7c698c0608e7cfe9c8a254897c8062e5f09985c08e30c355c739f7",
+      "families": {
+        "jtag_setup": 84
+      },
+      "failures": [],
       "suite_exception": null
     },
     {
@@ -756,16 +954,63 @@
       "build": "v4d",
       "run": "soak04",
       "seed": 2106957,
-      "passed": 2942,
-      "failed": 0,
+      "passed": 9370,
+      "failed": 1,
       "start_utc": "2026-12-02T19:26:46+00:00",
-      "finish_utc": null,
-      "raw_summary_sha256": "ba82e73fa2ab65755a7685073087dd61ce91b3de7465a070a3b84b768b2a4057",
-      "epochs": 2,
-      "last_complete_epoch_utc": "2026-12-02T19:27:20+00:00",
-      "stop_on_error": false,
+      "finish_utc": "2026-12-02T19:28:35+00:00",
+      "raw_summary_sha256": "e1fe70e74aa015098a645a87dcbb419cc88fb0f0c79ee0c2266c34388fc32ba0",
+      "epochs": 6,
+      "last_complete_epoch_utc": "2026-12-02T19:28:35+00:00",
+      "stop_on_error": true,
       "frozen_script_manifest_sha256": "4528b6d5589ce1cc09e83db334602ce1dc0fa468f1ba9ee614aedd4faac5e46f",
-      "fixture_status_on_exit": null
+      "fixture_status_on_exit": "0xc5a1a000"
+    },
+    {
+      "build": "v4d",
+      "run": "soak05",
+      "seed": 2106957,
+      "passed": 44172,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:29:18+00:00",
+      "finish_utc": "2026-12-02T19:38:49+00:00",
+      "raw_summary_sha256": "8ca5511e35b70ed5d25090415adca3204f4250b52a9f8a77f7842baec3bdafef",
+      "epochs": 24,
+      "last_complete_epoch_utc": "2026-12-02T19:38:49+00:00",
+      "stop_on_error": false,
+      "frozen_script_manifest_sha256": "4347adf6008c2e302505befb6d33097bd2b87f06a0f634757cea04fc28a577b6",
+      "fixture_status_on_exit": "0xc5a1a000"
+    },
+    {
+      "build": "v4d",
+      "run": "stop-rise-ab",
+      "seed": 790622,
+      "passed": 192,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:29:45Z",
+      "finish_utc": "2026-12-02T19:29:56Z",
+      "raw_summary_sha256": "1a9ee40b974f69eb4e6b62578891d4bf2df7386bf9ba9d52e41d9f00ffcffc91",
+      "evidence_sha256": "5375d168cbd783ba0d457286fdbd4d58e1528c2ce380e77e909ab437b263cc36",
+      "families": {
+        "stop_rise": 192
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d",
+      "run": "tdo-aperture",
+      "seed": 1820,
+      "passed": 200,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:33:03Z",
+      "finish_utc": "2026-12-02T19:33:37Z",
+      "raw_summary_sha256": "8ae3b18a0b5326a4820f312588eca3cfb4790a9fe4c8b9b0a2f1bed32be85025",
+      "evidence_sha256": "1a4e6e9b2d4d334f57dd8f31a9d21830d1a06fbb51f8378ad1b54f0233a58829",
+      "families": {
+        "tdo_aperture": 200
+      },
+      "failures": [],
+      "suite_exception": null
     },
     {
       "build": "v4d",
@@ -785,11 +1030,314 @@
       },
       "failures": [],
       "suite_exception": null
+    },
+    {
+      "build": "v4d-block",
+      "run": "real-bram",
+      "seed": 2845,
+      "passed": 607,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:41:15Z",
+      "finish_utc": "2026-12-02T19:41:40Z",
+      "raw_summary_sha256": "5b41bc0b184a855247746b6dada306ca57d7c85d756e047d89b21fdc9fa5c155",
+      "evidence_sha256": "fe8dbf2a24396a1e23faf34013030dd567ad801fc139426de2fd55e5ba727c49",
+      "families": {
+        "bus_clear": 72,
+        "fifo": 23,
+        "margin": 133,
+        "pad_release": 80,
+        "resident": 94,
+        "system": 5,
+        "tdo_aperture": 200
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d-fixture",
+      "run": "device-qualification",
+      "seed": 2297,
+      "passed": 300,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:38:50Z",
+      "finish_utc": "2026-12-02T19:39:12Z",
+      "raw_summary_sha256": "4a3ca7d25d0c79cae30e2b1f00ec53e24b752ec1bf00f0900ca7fae261b79971",
+      "evidence_sha256": "4ce0c85535bc9813963afcb3f662c22dfb6184e6ac354eee0945a17fd353cb9b",
+      "families": {
+        "idcode": 48,
+        "nor": 252
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d-fixture",
+      "run": "showcase",
+      "seed": 48859,
+      "passed": 20,
+      "failed": 62,
+      "start_utc": "2026-12-02T19:42:42Z",
+      "finish_utc": "2026-12-02T19:43:03Z",
+      "raw_summary_sha256": "1146d107b4ac58ab95c182ca0cd49b6b21191867f4b798e1444f2cbc75f8ddae",
+      "evidence_sha256": "e0ffed1987d8990a55de839b065ca6c3936359b646a1bc0a680b542b73ab0ece",
+      "families": {
+        "showcase": 82
+      },
+      "failures": [
+        "showcase/round2/1/onewire",
+        "showcase/round2/2/jtag",
+        "showcase/round2/3/spi",
+        "showcase/round2/4/idcode",
+        "showcase/round2/5/i2c",
+        "showcase/round2/6/clamp",
+        "showcase/round2/7/clear",
+        "showcase/round2/8/i2c",
+        "showcase/round3/0/i2c",
+        "showcase/round3/1/clamp",
+        "showcase/round3/2/clear",
+        "showcase/round3/3/i2c",
+        "showcase/round3/4/jtag",
+        "showcase/round3/5/spi",
+        "showcase/round3/6/uart",
+        "showcase/round3/7/onewire",
+        "showcase/round3/8/idcode",
+        "showcase/round4/0/spi",
+        "showcase/round4/1/uart",
+        "showcase/round4/2/onewire",
+        "showcase/round4/3/jtag",
+        "showcase/round4/4/idcode",
+        "showcase/round4/5/i2c",
+        "showcase/round4/6/clamp",
+        "showcase/round4/7/clear",
+        "showcase/round4/8/i2c",
+        "showcase/round5/0/i2c",
+        "showcase/round5/1/clamp",
+        "showcase/round5/2/clear",
+        "showcase/round5/3/i2c",
+        "showcase/round5/4/spi",
+        "showcase/round5/5/idcode",
+        "showcase/round5/6/uart",
+        "showcase/round5/7/onewire",
+        "showcase/round5/8/jtag",
+        "showcase/round6/0/onewire",
+        "showcase/round6/1/spi",
+        "showcase/round6/2/uart",
+        "showcase/round6/3/idcode",
+        "showcase/round6/4/jtag",
+        "showcase/round6/5/i2c",
+        "showcase/round6/6/clamp",
+        "showcase/round6/7/clear",
+        "showcase/round6/8/i2c",
+        "showcase/round7/0/i2c",
+        "showcase/round7/1/clamp",
+        "showcase/round7/2/clear",
+        "showcase/round7/3/i2c",
+        "showcase/round7/4/onewire",
+        "showcase/round7/5/jtag",
+        "showcase/round7/6/idcode",
+        "showcase/round7/7/uart",
+        "showcase/round7/8/spi",
+        "showcase/round8/0/uart",
+        "showcase/round8/1/idcode",
+        "showcase/round8/2/spi",
+        "showcase/round8/3/onewire",
+        "showcase/round8/4/jtag",
+        "showcase/round8/5/i2c",
+        "showcase/round8/6/clamp",
+        "showcase/round8/7/clear",
+        "showcase/round8/8/i2c"
+      ],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d-fixture",
+      "run": "showcase-confirm",
+      "seed": 48859,
+      "passed": 145,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:43:26Z",
+      "finish_utc": "2026-12-02T19:43:51Z",
+      "raw_summary_sha256": "6a68277b7b61de5bc939b0a3a9fe9604cdc2d8aa8a4211bff3dbca6c07c09123",
+      "evidence_sha256": "39d73b491e1c9f3beb73e50f8230cee4a6d8ffecfa4c8ee81099d8047decee07",
+      "families": {
+        "showcase": 145
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v4d-probe",
+      "run": "counters",
+      "seed": 49175,
+      "passed": 20,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:42:04Z",
+      "finish_utc": "2026-12-02T19:42:23Z",
+      "raw_summary_sha256": "714715b809cf754cae72c8bd98d82239edbd19090516e2e79b5b5c3693302c54",
+      "evidence_sha256": "d5d94c79c9565d77b4787f7351ce5a5d24cbbfdf3aa334fa10663203a95c8aa3",
+      "families": {
+        "memory_events": 20
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5",
+      "run": "crc-exhaustive",
+      "seed": 24229,
+      "passed": 4097,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:40:23Z",
+      "finish_utc": "2026-12-02T19:41:07Z",
+      "raw_summary_sha256": "73ac0f61663b78622629402f5b90d025dd928b9b4b8ca0ba6440d8e85ae96c12",
+      "evidence_sha256": "ad6caeb3a5f84befa997b228100da71662c2ead0863537b1df282226f862305b",
+      "families": {
+        "seal": 4097
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5",
+      "run": "qualify",
+      "seed": 20481,
+      "passed": 2283,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:39:31Z",
+      "finish_utc": "2026-12-02T19:40:16Z",
+      "raw_summary_sha256": "383b6cf235681b6788a1770616262092079d01a4b84daed7b45c19c972670a05",
+      "evidence_sha256": "aedb57b94444ab168c798e68343fab20518e6107dff6b3358e2ea9aea535b649",
+      "families": {
+        "bus_clear": 72,
+        "disturb": 36,
+        "fast_jedec": 30,
+        "fast_spi": 384,
+        "fifo": 26,
+        "filter": 100,
+        "host": 26,
+        "i2c": 54,
+        "i2c_target": 64,
+        "jtag": 56,
+        "jtag_setup": 84,
+        "margin": 133,
+        "mixed": 32,
+        "onewire": 16,
+        "pad_release": 110,
+        "pulse": 12,
+        "resident": 141,
+        "seal": 24,
+        "spi": 40,
+        "spi_target": 40,
+        "stop_rise": 192,
+        "stream": 32,
+        "system": 5,
+        "tap": 128,
+        "tap_pause": 28,
+        "tdo_aperture": 200,
+        "uart": 54,
+        "usb_i2c": 24,
+        "usb_spi": 40,
+        "usb_spike": 60,
+        "usb_uart": 40
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5-block",
+      "run": "real-bram",
+      "seed": 2845,
+      "passed": 607,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:41:40Z",
+      "finish_utc": "2026-12-02T19:42:04Z",
+      "raw_summary_sha256": "a892b99534b9f9c86a7ba3c5929ccbd2e65c71571b1df093d0366e5b04a254bb",
+      "evidence_sha256": "67a49ea17ccbf74846b86693f5d35ec22a18aaedb26b6012452707946072129a",
+      "families": {
+        "bus_clear": 72,
+        "fifo": 23,
+        "margin": 133,
+        "pad_release": 80,
+        "resident": 94,
+        "system": 5,
+        "tdo_aperture": 200
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5-fixture",
+      "run": "forward-old",
+      "seed": 24833,
+      "passed": 140,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:44:17Z",
+      "finish_utc": "2026-12-02T19:44:19Z",
+      "raw_summary_sha256": "c9f74e158c4db83fbbabbd06071b478644f3a53d907bc53ddb4dcf70145b8dac",
+      "evidence_sha256": "00b4e0dae53597596e6c1c788f6879501de2a382d812fa2116c9e8ee1f06011e",
+      "families": {
+        "autonomous_sensor": 80,
+        "autonomous_uart": 60
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5-fixture",
+      "run": "showcase",
+      "seed": 48859,
+      "passed": 82,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:43:03Z",
+      "finish_utc": "2026-12-02T19:43:25Z",
+      "raw_summary_sha256": "ce89d63ba39aa4644578faa11ac9d7741cdd5857a41904444f52522ec8ad65e4",
+      "evidence_sha256": "2c623a16a2ef31c9c6bfaed5ea0e7262476ddc584497053d1814a927f548e5ff",
+      "families": {
+        "showcase": 82
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5-fixture",
+      "run": "showcase-confirm",
+      "seed": 48859,
+      "passed": 145,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:43:51Z",
+      "finish_utc": "2026-12-02T19:44:17Z",
+      "raw_summary_sha256": "61245690e6103b75be48da2f3c650bf7eea4087c7c3f598b9e1716557167bc88",
+      "evidence_sha256": "1de2f476828befd6843ded193667df2fc80ec433e9b4e8323d94f2ea0fc43161",
+      "families": {
+        "showcase": 145
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5-probe",
+      "run": "counters",
+      "seed": 49175,
+      "passed": 20,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:42:23Z",
+      "finish_utc": "2026-12-02T19:42:42Z",
+      "raw_summary_sha256": "c2678859db1941926d5f69715df57ce342e049b07228a75e89579687d04ceb50",
+      "evidence_sha256": "0269da88c8347e7e1fac9923755b302e43d8fae9552a3efba40c0df5ad4ff046",
+      "families": {
+        "memory_events": 20
+      },
+      "failures": [],
+      "suite_exception": null
     }
   ],
   "checkpoints": {
     "file": "epochs.csv",
-    "sha256": "4ecd461d452426b9d09ba1c3c8ab12f75a4f0c910f9ea5811a33e964662a4ac9",
-    "count": 26
+    "sha256": "6605b6e6c313819c00c7bd56ecfb3fd174e29a7c490ffbdc06266e67d92c3703",
+    "count": 54
+  },
+  "extended_evidence": {
+    "file": "protocol-margins.json",
+    "sha256": "9d34ce208ac17db4a0a292aec7d7fb2c155a95e92545c9dd4005e430d6554c39"
   }
 }

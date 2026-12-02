@@ -1,0 +1,13 @@
+# An example sensor contract. The peripheral supplies data on lane 1 and
+# strobes lane 2 high once per bit, least-significant bit first. Data is held
+# throughout the high phase. After eight valid strobes, pulse ACK low on lane 0.
+COUNT 8
+bit:
+WAIT 2, 1, 64
+SAMPLE 1, LSB
+WAIT 2, 0, 64
+LOOP bit
+DRIVE 1, 0, 1
+DELAY 4
+DRIVE 1, 0, 0
+END

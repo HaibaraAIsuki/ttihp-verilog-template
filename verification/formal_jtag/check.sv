@@ -21,15 +21,32 @@ module jtag_scan_formal(input wire clk);
         cv=1;cmd=0;arg=0;
         if(n==1)cmd=1;
         else if(n>=2 && n<WORDS+2)begin cmd=2;arg=image(n[5:0]-6'd2);end
-        else if(n==WORDS+2)cmd=3;
+        else if(n==WORDS+2)begin
+            cmd=3;
+`ifdef RAW_APERTURE
+            if(`FILTERED)arg=16'h80;
+`endif
+        end
         else if(n==WORDS+3)begin cmd=4;arg={8'b0,from_host};end
         else if(n==WORDS+4)begin cmd=5;arg=WORDS;end
         else cv=0;
     end
     wire [7:0] out,oe,result;wire done,fault,running;
     reg tdo=1;
+`ifdef RAW_APERTURE
+    // Outside the promised pre-rising interval, TDO can change on every
+    // clock. In particular the last bit need not survive Exit1-DR.
+    (* anyseq *) reg chatter;
+    reg raw_tdo,expected_shift;
+    always @* begin
+        raw_tdo=chatter;expected_shift=0;
+`include "jtag_windows.vh"
+    end
+`else
+    wire raw_tdo=tdo;
+`endif
     ppe_engine e(.clk(clk),.rst_n(rst_n),.cmd_valid(cv),.cmd(cmd),.arg(arg),
-                 .pin_in({4'b1111,tdo,3'b111}),.pin_out(out),.pin_oe(oe),.result(result),
+                 .pin_in({4'b1111,raw_tdo,3'b111}),.pin_out(out),.pin_oe(oe),.result(result),
                  .done(done),.running(running),.fault(fault));
     // The fixture supplies idle-low TCK when released.
     wire tck=oe[0]&out[0],tms=out[1],tdi=out[2];
@@ -63,6 +80,9 @@ module jtag_scan_formal(input wire clk);
                 if(last!=0) assert(n-last>=25);
                 last<=n;
             end
+`ifdef RAW_APERTURE
+            if(seen_reset)assert(expected_shift==(tck && !previous && tap==SHD));
+`endif
             if(tck && !previous) begin
                 tap<=next(tap,tms);
                 if(next(tap,tms)==RST)begin

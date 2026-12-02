@@ -12,7 +12,7 @@ def main():
     p.add_argument('mode',type=int,choices=range(4))
     p.add_argument('--task',choices=['bmc','cover'],default='bmc')
     p.add_argument('--solver',choices=['btor','abc','smtbmc'],default='btor')
-    p.add_argument('--revision',choices=['v3','v4c','v4d'], default='v4c')
+    p.add_argument('--revision',choices=['v3','v4c','v4d','v5'], default='v4c')
     p.add_argument('--lag-max',type=int,choices=range(24),default=21)
     p.add_argument('--mutant',action='store_true',help='reverse MISO assembly direction for a negative control')
     p.add_argument('--out',type=Path,default=Path('runs/verification/spi-formal'))
@@ -23,7 +23,7 @@ def main():
     source=spi_source(a.mode)
     if a.mutant: source=source.replace('SAMPLE 2, MSB','SAMPLE 2, LSB')
     words=assemble(source)
-    rtl=root/'experiments'/dict(v3='v3',v4c='sram_c',v4d='pad_release')[a.revision]/'ppe_engine.v'
+    rtl=root/'experiments'/dict(v3='v3',v4c='sram_c',v4d='pad_release',v5='sram_idle')[a.revision]/'ppe_engine.v'
     inputs=str(rtl)
     read='read_verilog ppe_engine.v'
     if a.revision!='v3':

@@ -218,6 +218,46 @@ class Campaign:
         from extra import fifo_suite
         fifo_suite(self,num)
 
+    def all_bytes(self,num):
+        from all_bytes import suite
+        suite(self,num)
+
+    def uart_envelope(self,num):
+        from uart_envelope import suite
+        suite(self,num)
+
+    def forward_old(self,num):
+        from forward import suite
+        suite(self,num,False)
+
+    def forward_new(self,num):
+        from forward import suite
+        suite(self,num,True)
+
+    def showcase(self,num):
+        from showcase_board import suite
+        suite(self,num)
+
+    def memory_old(self,num):
+        from memory_activity import suite
+        suite(self,num,False)
+
+    def memory_new(self,num):
+        from memory_activity import suite
+        suite(self,num,True)
+
+    def devices(self,num):
+        from devices import suite
+        suite(self,num)
+
+    def fast_spi(self,num):
+        from fast_spi import suite
+        suite(self,num)
+
+    def tdo_aperture(self,num):
+        from jtag_margin import aperture
+        aperture(self,num)
+
     def jtag_margin(self,num):
         from jtag_margin import suite
         suite(self,num)
@@ -305,9 +345,12 @@ def main():
     meta={'revision':a.revision,'seed':a.seed,'random':a.random,'suites':a.suites,'python':platform.python_version(),
           'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'bit':str(a.bit) if a.bit else None}
     if a.bit: meta['bit_sha256']=hashlib.sha256(a.bit.read_bytes()).hexdigest()
+    evidence_files=list((ROOT/'fpga').glob('*.py'))+list((ROOT/'tools').glob('*.py'))
+    evidence_files+=[ROOT/'experiments/receiver/jtag.py']
+    evidence_files+=[p for v in ('v2','v3','forward') if (p:=ROOT/'experiments'/v/'firmware.py').exists()]
+    evidence_files+=list((ROOT/'programs/showcase').glob('*'))
     meta['scripts']={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
-                     for f in [ROOT/'fpga'/s for s in ('link.py','peers.py','campaign.py','async_link.py','extra.py','stream.py','resident.py','host_bus.py','v4c.py','onewire.py','tap.py','spikes.py','system_demo.py','pads.py','margins.py','recovery.py','stop_release.py','jtag_margin.py')]+
-                     [ROOT/'tools'/s for s in ('programs.py','assembler.py')]}
+                     for f in sorted(evidence_files) if f.is_file()}
     with closing(LabLink()) as link:
         if a.bit: link.configure(a.bit)
         link.ir(2)

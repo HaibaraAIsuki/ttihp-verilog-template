@@ -9,7 +9,15 @@ module pad_tb;
     always #10 clk=~clk;
 `include "stream_host.vh"
     string sdf;
-    initial if($value$plusargs("sdf=%s",sdf)) $sdf_annotate(sdf,dut);
+    initial if($value$plusargs("sdf=%s",sdf)) begin
+        $display("SDF_REQUEST %s",sdf);
+        $sdf_annotate(sdf,dut);
+    end
+    // A functional-only run changes OE at a rising clock edge. Require a
+    // measured nonzero launch-to-output delay as an annotation sanity check.
+    realtime last_clock;
+    reg saw_delayed_output=0;
+    always @(posedge clk) last_clock=$realtime;
     reg monitor=0;
     integer scenario=0;
     realtime data_t[0:3], oe_t[0:3], low_t[0:3], low_width[0:3];
@@ -19,7 +27,10 @@ module pad_tb;
         wire pad = uio_oe[lane] ? uio_out[lane] : (scenario==6 ? 1'b0 : 1'b1);
         always @(negedge uio_out[lane]) if(monitor && scenario!=6) data_t[lane]=$realtime;
         always @(posedge uio_out[lane]) if(monitor && scenario==6) data_t[lane]=$realtime;
-        always @(negedge uio_oe[lane]) if(monitor) oe_t[lane]=$realtime;
+        always @(negedge uio_oe[lane]) if(monitor) begin
+            oe_t[lane]=$realtime;
+            if($realtime-last_clock>0.001) saw_delayed_output=1;
+        end
         always @(posedge pad) if(monitor && scenario==6) begin
             low_t[lane]=$realtime; pulses[lane]=pulses[lane]+1;
         end
@@ -65,11 +76,14 @@ module pad_tb;
             if(uio_oe!==0) $fatal(1,"case=%0d never released",k);
             for(i=0;i<4;i=i+1) begin
                 if(oe_t[i]<0 || data_t[i]<0) $fatal(1,"case=%0d lane=%0d missing transition",k,i);
+                if($test$plusargs("expect_hold") && (pulses[i]!=0 || data_t[i]<=oe_t[i]))
+                    $fatal(1,"unsafe release case=%0d lane=%0d pulses=%0d",k,i,pulses[i]);
                 $display("PAD case=%0d lane=%0d oe_minus_data_ns=%0.3f opposite_pulses=%0d pulse_ns=%0.3f",
                          k,i,oe_t[i]-data_t[i],pulses[i],low_width[i]);
             end
         end
-        $display("PASS 28 measured project-boundary releases"); $finish;
+        if(saw_delayed_output) $display("SDF_DELAYED_OUTPUT observed");
+        $display("PAD_MEASUREMENTS_COMPLETE"); $finish;
     end
     initial begin #20000000; $fatal(1,"pad test timeout"); end
 endmodule

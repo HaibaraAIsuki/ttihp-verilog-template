@@ -2,7 +2,7 @@
 
 ## Timed prototype session, 2026-12-03 (Shanghai)
 
-The integrated V4d core SHA-256 is `c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d`. See [candidate results and known limitations](RESULTS.md), [hardware evidence](../fpga/evidence/board-summary.json), and [physical implementation](PHYSICAL.md).
+The previous V4d core SHA-256 is `c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d`. See [candidate results and known limitations](RESULTS.md), [hardware evidence](../fpga/evidence/board-summary.json), and [physical implementation](PHYSICAL.md).
 
 The previous integrated V4c core has SHA-256 `07b8f95ed76ac5279d24945e6650d5fc6503431d82ff0e98d507a1c7caa23ea2`. Silicon does not yet exist for this design. FPGA runs use a synchronous on-chip FPGA memory; ASIC runs use the IHP macro. See [protocol test methods](../verification/README.md), [the physical design notes](PHYSICAL.md), and [the chronological record through V3](history/early-PROGRESS.md).
 
@@ -41,3 +41,7 @@ The owner set the learning and competition objectives, identified the target boa
 The V4d local release passed ten ordinary RTL tests with Icarus 12/cocotb 2.0.1, the same ten tests on the extracted functional netlist with the official Icarus 13 release/cocotb 2.0.1, and all ten Tiny Tapeout precheck items on that GDS. [Machine-readable evidence](evidence/v4d-local.json) names the outputs, tests and inputs. Earlier local gate attempts using Icarus 12 left some PDK delayed pins unknown. A development cocotb/Icarus 14 pair printed ten passes but crashed on simulator teardown. Those command runs do not count as passes. We reproduced the CI tool combination by extracting Tiny Tapeout's Icarus 13 package into a private build directory and checking the test XML and exit status.
 
 The RC test fixture first applied a supposedly temporary clamp longer than the firmware's 512-observation deadline. We bounded the temporary case and kept a separate permanently held test. An assembler fixture initially imported the latest I²C source for a historical V2 file; it now references the preserved V2 generator. Both failures remain distinguishable from the actual old firmware STOP defect.
+
+## V5 memory activity
+
+The integrated V5 core SHA-256 is `bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724`. The only change to the normal program contract is internal. Held words remain available from the SRAM output latch without another read. The local GDS passed all ten TT prechecks, and its extracted netlist passed the ten public-pin tests with Tiny Tapeout Icarus 13 and cocotb 2.0.1. Native V5 and V4d generated identical public traces over 783,792 clocks across four long captures, including a 411,242-clock seven-program session. Strict replay of the same vectors also passed against the V5 routed netlist. The complete January competition entry is still subject to owner review.

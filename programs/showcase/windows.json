@@ -1,0 +1,59 @@
+{
+  "clock_hz": 50000000,
+  "capacity_words": 256,
+  "word_bits": 16,
+  "loaded_words": 253,
+  "crc16_ccitt_false": "BEDB",
+  "sha256_msb_first_words": "6ad3843170ec7ebedc6f69bdc73f110f9c12f6d782f83d04ef3eca0685543f0a",
+  "windows": {
+    "uart": {
+      "first": 0,
+      "last": 9,
+      "words": 10,
+      "open_drain": 0,
+      "input_filter": 0
+    },
+    "spi": {
+      "first": 10,
+      "last": 26,
+      "words": 17,
+      "open_drain": 0,
+      "input_filter": 0
+    },
+    "i2c": {
+      "first": 27,
+      "last": 90,
+      "words": 64,
+      "open_drain": 3,
+      "input_filter": 0
+    },
+    "jtag": {
+      "first": 91,
+      "last": 139,
+      "words": 49,
+      "open_drain": 0,
+      "input_filter": 0
+    },
+    "clear": {
+      "first": 140,
+      "last": 164,
+      "words": 25,
+      "open_drain": 3,
+      "input_filter": 0
+    },
+    "onewire": {
+      "first": 165,
+      "last": 212,
+      "words": 48,
+      "open_drain": 1,
+      "input_filter": 0
+    },
+    "idcode": {
+      "first": 213,
+      "last": 252,
+      "words": 40,
+      "open_drain": 0,
+      "input_filter": 0
+    }
+  }
+}

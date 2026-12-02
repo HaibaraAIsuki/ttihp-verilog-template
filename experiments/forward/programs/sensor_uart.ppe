@@ -1,0 +1,96 @@
+# SCL lane 0, SDA lane 1 (both open drain), UART TX on lane 2.
+DRIVE 4, 4, 0
+DRIVE 4, 4, 4
+# I2C controller, 7-bit address 0x52, 400 kHz class.
+# CONFIG must set open-drain bits 0 and 1. Both lines have external pull-ups.
+WAIT 0, 1, 512
+WAIT 1, 1, 512
+DELAY 70
+DRIVE 2, 0, 2
+DELAY 50
+DRIVE 1, 0, 1
+TXIMM 164
+CALL write_byte
+TXRELOAD
+CALL write_byte
+# Repeated START; write_byte already released SDA.
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+DRIVE 2, 0, 2
+DELAY 50
+DRIVE 1, 0, 1
+TXIMM 165
+CALL write_byte
+DRIVE 2, 2, 2
+COUNT 8
+read_bit:
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+SAMPLE 1, MSB
+DRIVE 1, 0, 1
+LOOP read_bit
+# Final NACK: SDA stays released for the ninth high period.
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+DRIVE 1, 0, 1
+# One iteration falls through to END after STOP.
+COUNT 1
+stop:
+# STOP. Keep both drivers released for the final bus-free interval.
+DRIVE 2, 0, 2
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+DRIVE 2, 2, 2
+WAIT 1, 1, 512
+DELAY 70
+LOOP failure
+JUMP report
+write_byte:
+COUNT 8
+write_bit:
+TXBIT 1, MSB
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+DRIVE 1, 0, 1
+LOOP write_bit
+DRIVE 2, 2, 2
+DELAY 69
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 50
+BRPIN 1, 1, nack
+DRIVE 1, 0, 1
+RET
+
+nack:
+# A receiver NACKed. Finish the ACK clock and issue STOP before reporting it.
+DRIVE 1, 0, 1
+COUNT 2
+JUMP stop
+failure:
+FAIL
+
+report:
+# Send the last complete received byte on a separate GPIO.
+TXFROMRX
+COUNT 8
+DRIVE 4, 0, 4
+DELAY 433
+serial_bit:
+TXBIT 2, LSB
+DELAY 432
+LOOP serial_bit
+DRIVE 4, 4, 4
+DELAY 433
+DRIVE 4, 4, 0
+END

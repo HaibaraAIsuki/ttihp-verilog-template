@@ -22,3 +22,7 @@ The legacy 64-word driver checks only the number of received frames. The current
 Use `python3 -m tools.resident INPUT... --hex image.hex --map windows.json` on a computer. Each program is assembled in its own namespace. Absolute branch operands are interpreted as offsets in the individual program and relocated. The tool rejects branches outside their own program and totals above 256 words. The resulting map gives each program's inclusive bounds. The smaller assembler accepts the 64-word compatibility profile.
 
 Use `CheckedHost` for the 256-word CRC-capable core. A [C99 microcontroller implementation](c/README.md) accepts the same three callbacks. `load(words)` downloads and seals the full image. `select(first,last,open_drain,qualify)` flushes old state, selects a window and sets the pin modes. Use `start(payload)`, `finish(polls)`, and `push(byte)` / `pop()` for streamed bytes. Empty pop returns None; received zero is a valid byte. A stop request acts at a program CHECKPOINT. Use PARK if a noncooperative program or faulty peer prevents a clean exit. Reapply the window and pin modes when changing roles.
+
+## Offline workbench
+
+Use [the nine-word sensor tutorial](../programs/workbench/README.md) to assemble an image, supply finite digital input events and inspect a VCD without an FPGA or a Verilog compiler. The runner reuses the same cycle model that the RTL differential tests use. It can report the difference between a program fault, a host-side observation deadline and a physically conflicting pair of digital drivers.

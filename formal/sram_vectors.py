@@ -163,17 +163,20 @@ def integrity(s,all_bits):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("output",type=Path)
-    p.add_argument("--revision",choices=("4a","4b","4c","4d"),required=True)
+    p.add_argument("--revision",choices=("4a","4b","4c","4d","5","6"),required=True)
     p.add_argument("--seed",type=int,default=1203)
     p.add_argument("--trials",type=int,default=500)
     p.add_argument("--all-bits",action="store_true")
     args=p.parse_args()
     with args.output.open("w") as f:
-        s=Stimulus(f,args.seed,{"4a":4,"4b":5,"4c":6,"4d":7}[args.revision])
+        s=Stimulus(f,args.seed,{"4a":4,"4b":5,"4c":6,"4d":7,"5":7,"6":8}[args.revision])
         resident(s,args.trials)
         s.random_programs(args.trials)
         s.streaming(args.trials)
-        if args.revision in ("4c","4d"): integrity(s,args.all_bits)
+        if args.revision in ("4c","4d","5","6"): integrity(s,args.all_bits)
+        if args.revision=="6":
+            from forward_vectors import forwarding
+            forwarding(s)
         print(f"v{args.revision} seed={args.seed} trials={args.trials} edges={s.edges}")
 
 

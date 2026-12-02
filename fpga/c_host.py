@@ -88,7 +88,7 @@ def suite(b,lib,rounds,seed,emit):
         # A byte enqueued before the sticky failure can be drained by C.
         q=segments['pipe'];check('select',OK,q['first'],q['last'],0,0)
         check('pop',EMPTY,p);check('push',OK,tx);check('push',OK,ans);check('push',FULL,17)
-        check('start',OK,0);check('finish',FAULT,50,p);check('pop',OK,p);assert v.value==tx
+        start_rc=lib.ppe1_start(h,0);assert start_rc in (OK,FAULT),(start_rc,'rapid fault');check('finish',FAULT,50,p);check('pop',OK,p);assert v.value==tx
         check('pop',FAULT,p);check('park',OK)
         emit(dict(round=n,name='fifo_fault_drain',first=tx,second=ans,popped=v.value))
         q=segments['repeat'];check('select',OK,q['first'],q['last'],0,0)

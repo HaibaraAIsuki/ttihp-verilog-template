@@ -1,0 +1,18 @@
+[
+  {
+    "version": "v5",
+    "rtl_sha256": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+    "registers": 233,
+    "mapped_stdcell_area_um2": 27191.052,
+    "standard_cells": 1855,
+    "macro_count": 1
+  },
+  {
+    "version": "v6",
+    "rtl_sha256": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+    "registers": 233,
+    "mapped_stdcell_area_um2": 27992.979,
+    "standard_cells": 1931,
+    "macro_count": 1
+  }
+]

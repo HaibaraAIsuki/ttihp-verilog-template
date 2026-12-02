@@ -32,9 +32,10 @@ def freeze(out):
     dst=out/'source'
     files=list((ROOT/'fpga').glob('*.py'))+list((ROOT/'tools').glob('*.py'))
     files += [ROOT/'experiments/receiver/jtag.py']
-    for version in ('v2','v3','v4','v4b'):
+    for version in ('v2','v3','v4','v4b','forward'):
         path=ROOT/'experiments'/version/'firmware.py'
         if path.exists(): files += [path]
+    files.extend((ROOT/'programs'/'showcase').glob('*'))
     manifest={}
     for f in files:
         rel=f.relative_to(ROOT)

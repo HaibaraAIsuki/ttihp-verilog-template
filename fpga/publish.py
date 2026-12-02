@@ -103,11 +103,46 @@ def main():
     pd=release(root,out)
     cols=['build','run','epoch','seed','random','start_utc','end_utc','passed','failed','tests_ndjson_sha256','suite_order']
     with (out/'epochs.csv').open('w',newline='') as f:
-        w=csv.writer(f);w.writerow(cols);w.writerows(epochs)
+        w=csv.writer(f,lineterminator='\n');w.writerow(cols);w.writerows(epochs)
     meta={'board':'ACZ702 V2.2 / XC7Z010CLG400-1','nominal_clock_hz':50000000,
           'scope':'Volatile Zynq programmable logic. Protocol partners are digital FPGA fixtures. Only the statically input-only survey touches the two PCB I2C lines.',
           'builds':versions,'passive_survey':passive,'release_differential':pd,'campaigns':summaries,
           'checkpoints':{'file':'epochs.csv','sha256':sha(out/'epochs.csv'),'count':len(epochs)}}
+    from measurements import measurements
+    special=measurements(root)
+    stop=root/'v4d/stop-rise-ab/tests.ndjson'
+    if stop.exists():
+        grouped={}
+        for line in stop.open():
+            r=json.loads(line);assert r['ok']
+            key=(r['fixed'],r['khz'],r['nominal_hold'],r['address_nack'])
+            g=grouped.setdefault(key,{'fixed':r['fixed'],'clock_khz':r['khz'],'hold_argument':r['nominal_hold'],'nack':r['address_nack'],
+                                     'cases':0,'status':set(),'actual_delay':[],'free_before_terminal':[]})
+            g['cases']+=1;g['status'].add(r['status'])
+            if r['measured_rise_delay'] is not None:g['actual_delay'].append(r['measured_rise_delay'])
+            if r['bus_free_before_terminal'] is not None:g['free_before_terminal'].append(r['bus_free_before_terminal'])
+        for g in grouped.values():
+            g['status']=sorted(g['status'])
+            for name in ('actual_delay','free_before_terminal'):
+                vals=g[name];g[name]=[min(vals),max(vals)] if vals else []
+        special['i2c_stop_rise_ab']={'raw_evidence_sha256':sha(stop),'groups':list(grouped.values())}
+    tdo=root/'v4d/tdo-aperture/tests.ndjson'
+    if tdo.exists():
+        groups={}
+        for line in tdo.open():
+            r=json.loads(line);assert r['ok']
+            key=(r['moved'],r['filtered']);g=groups.setdefault(key,{'revised':key[0],'filter':key[1],'cases':0,'setup_clocks':r['required_setup'],
+                                                                 'insufficient':0,'exact_or_longer':0})
+            g['cases']+=1;long=r['physical_setup']>=g['setup_clocks'];g['exact_or_longer' if long else 'insufficient']+=1
+            assert r['got']==(r['external_tdo'] if long else r['external_tdo']^255)
+        special['jtag_tdo_aperture_ab']={'raw_evidence_sha256':sha(tdo),'groups':list(groups.values()),'tdo_post_rise_hold_clocks':0}
+    host=[]
+    for p in sorted((root/'v4d/c-host').glob('*/report.json')):
+        rep=read(p);rep['sha256']={Path(f).name:d for f,d in rep.get('sha256',{}).items()}
+        rep['run']=p.parent.name;rep['actual_pin_records_sha256']=sha(p.parent/'cases.ndjson');host.append(rep)
+    if host:special['C99_host_runs']=host
+    dump(out/'protocol-margins.json',special)
+    meta['extended_evidence']={'file':'protocol-margins.json','sha256':sha(out/'protocol-margins.json')}
     active=root/'v4d/parked.json'
     if active.exists():meta['final_board_state']=read(active)
     dump(out/'board-summary.json',meta)

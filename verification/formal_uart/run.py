@@ -9,13 +9,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--task',choices=['bmc','cover'],default='bmc')
     p.add_argument('--arm',type=int,choices=range(510),default=31)
-    p.add_argument('--revision',choices=['v4c','v4d'],default='v4d')
+    p.add_argument('--revision',choices=['v4c','v4d','v5'],default='v4d')
     p.add_argument('--out',type=Path,default=Path('runs/verification/uart-formal'))
     a=p.parse_args();root=Path(__file__).resolve().parents[2];out=(a.out/f'{a.revision}-arm{a.arm}').resolve()
     out.mkdir(parents=True,exist_ok=True)
     words=uart_rx(115200)
     (out/'uart_image.vh').write_text(''.join(f"6'd{i}: image=16'h{w:04x};\n" for i,w in enumerate(words)))
-    core=root/'experiments'/('pad_release' if a.revision=='v4d' else 'sram_c')/'ppe_engine.v'
+    core=root/'experiments'/dict(v4c='sram_c',v4d='pad_release',v5='sram_idle')[a.revision]/'ppe_engine.v'
     tool='btor btormc'
     script=f"""[options]
 mode {a.task}

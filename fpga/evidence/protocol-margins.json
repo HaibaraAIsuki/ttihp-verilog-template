@@ -1,0 +1,1592 @@
+{
+  "fpga_builds": {
+    "v4d": {
+      "bit_sha256": "8dea8dc12a20e69b5d7f33105b1c9e0db4b18b45e5f31506da07d9d6fae56d9e",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 118.72,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2414,
+        "SLICE_FFX": 952,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "b7fc996c92ae177643380c9b1df74c2d54358d9b05d6d98387513ebecd9a431a",
+      "routing_fasm_sha256": "2f3c606e914a150cbb0370353c927bf8ab56ba8ad9406c6a65f1d5a4c90bb5c2"
+    },
+    "v5": {
+      "bit_sha256": "cd630ddecbebc274d97142d0adfc49b82a4bf248bd08de16bfafc38138a52065",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 110.3,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2414,
+        "SLICE_FFX": 952,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "2872f5852e18c4f3860b96d56e83aee20266c33d5357d608d6e1fcb4e3890701",
+      "routing_fasm_sha256": "053a67bf1ad8d1dddc7f8830701980a11591e2ee6580575f9d254918be641a03"
+    },
+    "v6": {
+      "bit_sha256": "fb8557e8daff2d041ef12edbc61aec7b19617c0bed316b7151ba10403de2270d",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 126.52,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2413,
+        "SLICE_FFX": 952,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "13078f80f7f692be2ea30c7923336bb593ee108413b2727efb71a8b234426586",
+      "routing_fasm_sha256": "95c641e3206fb9fa8d6fa0ea14c663a9c98b34812df36f8f3280ae1285c149ee"
+    },
+    "v4d-block": {
+      "bit_sha256": "ffce47cb38937bbab6add7a3de7cf3a7bf71d5781e1c85b65be4718b3ddb2603",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 116.85,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2342,
+        "SLICE_FFX": 936,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.dut.engine.memory.0.0": "RAMB18E1",
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 0,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "5d631d8bf6b516efeb0c5d04365967d070bdb4bbf41b24ff7107473b75b6a1dd",
+      "routing_fasm_sha256": "10362c4e970f36f07d96fd6ea028955506f2cb3af51b4b016ca3fc1bda589506"
+    },
+    "v5-block": {
+      "bit_sha256": "f090918d0b8f76b0362b6cc632d298eccae1ffdf0bc2f4e99d10d39d5228c9ef",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 105.84,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2342,
+        "SLICE_FFX": 936,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.dut.engine.memory.0.0": "RAMB18E1",
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 0,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "5be33c61120fd47fe752b349e248749cd215ac6c33a87ca833448925f93a3c31",
+      "routing_fasm_sha256": "1799c8086c2f430f54f90e7156c1eadaded6fa0449c0a854cc4c5e9eda21103e"
+    },
+    "v4d-probe": {
+      "bit_sha256": "c4ecb60450d7ae9f15f8f808449903eaba1c0ddd7dedaf9a50ef8339b809c0bd",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 112.26,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2558,
+        "SLICE_FFX": 1032,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.dut.engine.memory.0.0": "RAMB18E1",
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 0,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "af620a6a8e1c75a6a8c224ab62ba5b166093fb55423dc75f6ea15d465edf48f2",
+      "routing_fasm_sha256": "75490bde8caa8ccae8d52c78bd8410e5cd0e660e31d4c1fb0e8c2cf598830083",
+      "observation_only_transforms": {
+        "engine": {
+          "source_sha256": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+          "instrumented_sha256": "227efb3f28ab8f844864aee49efd5968028122109ad2bb30d1a5392bfbc59381"
+        },
+        "top": {
+          "source_sha256": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+          "instrumented_sha256": "a8b71330508146082915c7045d9f79f0fb59b505c5c0a6a98b2d3feee35cdeb3"
+        },
+        "harness": {
+          "source_sha256": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+          "instrumented_sha256": "966a3a2469d9cacf2409a61975d17b924f4990538c10c59825935b2c7f3d437e"
+        }
+      }
+    },
+    "v5-probe": {
+      "bit_sha256": "a6fefe2b65656efbaa542795a2d1c3251ab011c1ad4693f0d398cc9534d034ee",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 94.13,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2592,
+        "SLICE_FFX": 1032,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.dut.engine.memory.0.0": "RAMB18E1",
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 0,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "b5be79a2fa1698121bd53db7632713799cca464888d20e905ef74cbaf1ff04a9",
+      "routing_fasm_sha256": "df45869144b01c7e1560dccfcd5c2c6c947677f9d881dd735dea1c1c338ed0f3",
+      "observation_only_transforms": {
+        "engine": {
+          "source_sha256": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+          "instrumented_sha256": "8c78f19e9f0ffd008410e903756956f4025dfa21f66b299472913a1c3329d6fa"
+        },
+        "top": {
+          "source_sha256": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+          "instrumented_sha256": "a8b71330508146082915c7045d9f79f0fb59b505c5c0a6a98b2d3feee35cdeb3"
+        },
+        "harness": {
+          "source_sha256": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+          "instrumented_sha256": "966a3a2469d9cacf2409a61975d17b924f4990538c10c59825935b2c7f3d437e"
+        }
+      }
+    },
+    "v4d-fixture": {
+      "bit_sha256": "9f17ef03f50af388477eb7fd4d00125c575b513f20e46a15aa3bc3624468ce82",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 119.33,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2604,
+        "SLICE_FFX": 1120,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "e96324e635e9993a071dcf1bf7085aef275f2d49a340dbe17090b88a12463db6",
+      "routing_fasm_sha256": "46753da01d8d6c78c5ed58f87479aef5814f12b26a2ae44b7f8da646fb56de19"
+    },
+    "v5-fixture": {
+      "bit_sha256": "4deb4f0d6ac90814cba1a4c606b665c4cf66974101a48f89ffd61a62d10fe834",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 115.31,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2667,
+        "SLICE_FFX": 1120,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "890ee90002dcc9c0a1b40f360fcc9e620424e7cde863f1d2b53ab54f7613c2a1",
+      "routing_fasm_sha256": "e3c79ba5794efe31380b946a6894b9024ecbd9a52103150f12dca902ab96ea84"
+    }
+  },
+  "enable_activity": {
+    "observation": "Read intent sampled at the RAM clock edge. Both observed implementations use a RAMB18E1 for PPE-1 instructions. Identical program, returned byte, active clocks and every resolved protocol pin transition were checked. No power measurement.",
+    "original_trace_sha256": [
+      "d5d94c79c9565d77b4787f7351ce5a5d24cbbfdf3aa334fa10663203a95c8aa3",
+      "0269da88c8347e7e1fac9923755b302e43d8fae9552a3efba40c0df5ad4ff046"
+    ],
+    "cases": [
+      {
+        "case": "UART-TX-9600",
+        "v4d_read_enables": 52085,
+        "v5_read_enables": 43,
+        "matched_run_clocks": 52084,
+        "matched_upload_writes": 14,
+        "status": 162,
+        "result": 0,
+        "signal_transition_count": 11
+      },
+      {
+        "case": "UART-RX-9600",
+        "v4d_read_enables": 49780,
+        "v5_read_enables": 41,
+        "matched_run_clocks": 49779,
+        "matched_upload_writes": 12,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 9
+      },
+      {
+        "case": "UART-TX-115200",
+        "v4d_read_enables": 4345,
+        "v5_read_enables": 33,
+        "matched_run_clocks": 4344,
+        "matched_upload_writes": 11,
+        "status": 162,
+        "result": 0,
+        "signal_transition_count": 11
+      },
+      {
+        "case": "UART-RX-115200",
+        "v4d_read_enables": 4427,
+        "v5_read_enables": 32,
+        "matched_run_clocks": 4426,
+        "matched_upload_writes": 10,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 9
+      },
+      {
+        "case": "SPI-0",
+        "v4d_read_enables": 482,
+        "v5_read_enables": 66,
+        "matched_run_clocks": 481,
+        "matched_upload_writes": 16,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 31
+      },
+      {
+        "case": "SPI-1",
+        "v4d_read_enables": 505,
+        "v5_read_enables": 67,
+        "matched_run_clocks": 504,
+        "matched_upload_writes": 17,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 35
+      },
+      {
+        "case": "SPI-2",
+        "v4d_read_enables": 482,
+        "v5_read_enables": 66,
+        "matched_run_clocks": 481,
+        "matched_upload_writes": 16,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 31
+      },
+      {
+        "case": "SPI-3",
+        "v4d_read_enables": 505,
+        "v5_read_enables": 67,
+        "matched_run_clocks": 504,
+        "matched_upload_writes": 17,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 35
+      },
+      {
+        "case": "I2C-100-stretch0",
+        "v4d_read_enables": 20057,
+        "v5_read_enables": 289,
+        "matched_run_clocks": 20056,
+        "matched_upload_writes": 64,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 112
+      },
+      {
+        "case": "I2C-100-stretch400",
+        "v4d_read_enables": 20459,
+        "v5_read_enables": 289,
+        "matched_run_clocks": 20458,
+        "matched_upload_writes": 64,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 114
+      },
+      {
+        "case": "I2C-400-stretch0",
+        "v4d_read_enables": 5049,
+        "v5_read_enables": 289,
+        "matched_run_clocks": 5048,
+        "matched_upload_writes": 64,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 112
+      },
+      {
+        "case": "I2C-400-stretch400",
+        "v4d_read_enables": 5451,
+        "v5_read_enables": 289,
+        "matched_run_clocks": 5450,
+        "matched_upload_writes": 64,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 114
+      },
+      {
+        "case": "JTAG-1",
+        "v4d_read_enables": 1078,
+        "v5_read_enables": 154,
+        "matched_run_clocks": 1077,
+        "matched_upload_writes": 39,
+        "status": 162,
+        "result": 128,
+        "signal_transition_count": 56
+      },
+      {
+        "case": "JTAG-4",
+        "v4d_read_enables": 1238,
+        "v5_read_enables": 182,
+        "matched_run_clocks": 1237,
+        "matched_upload_writes": 44,
+        "status": 162,
+        "result": 144,
+        "signal_transition_count": 67
+      },
+      {
+        "case": "JTAG-8",
+        "v4d_read_enables": 1450,
+        "v5_read_enables": 218,
+        "matched_run_clocks": 1449,
+        "matched_upload_writes": 44,
+        "status": 162,
+        "result": 105,
+        "signal_transition_count": 81
+      },
+      {
+        "case": "END",
+        "v4d_read_enables": 2,
+        "v5_read_enables": 2,
+        "matched_run_clocks": 1,
+        "matched_upload_writes": 1,
+        "status": 162,
+        "result": 0,
+        "signal_transition_count": 1
+      },
+      {
+        "case": "DELAY4095",
+        "v4d_read_enables": 4098,
+        "v5_read_enables": 3,
+        "matched_run_clocks": 4097,
+        "matched_upload_writes": 2,
+        "status": 162,
+        "result": 0,
+        "signal_transition_count": 1
+      },
+      {
+        "case": "JUMP-self-ABORT",
+        "v4d_read_enables": 1418,
+        "v5_read_enables": 1,
+        "matched_run_clocks": 1417,
+        "matched_upload_writes": 1,
+        "status": 164,
+        "result": 0,
+        "signal_transition_count": 1
+      },
+      {
+        "case": "TXGET-blocked-ABORT",
+        "v4d_read_enables": 1418,
+        "v5_read_enables": 1,
+        "matched_run_clocks": 1417,
+        "matched_upload_writes": 2,
+        "status": 164,
+        "result": 0,
+        "signal_transition_count": 1
+      },
+      {
+        "case": "WAIT-490",
+        "v4d_read_enables": 494,
+        "v5_read_enables": 3,
+        "matched_run_clocks": 493,
+        "matched_upload_writes": 2,
+        "status": 162,
+        "result": 0,
+        "signal_transition_count": 2
+      }
+    ],
+    "old_total": 174823,
+    "new_total": 2135,
+    "relative_reduction_percent": 98.77876480783421
+  },
+  "extended_partners": {
+    "original_trace_sha256": "4ce0c85535bc9813963afcb3f662c22dfb6184e6ac354eee0945a17fd353cb9b",
+    "workload_rows": 300,
+    "nor_recognized_command": 159,
+    "nor_rejected_commands": [
+      0,
+      5
+    ],
+    "nor_rates": [
+      {
+        "half_clocks": 2,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 2,
+        "output_delay_registers": 1,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 2,
+        "output_delay_registers": 2,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 2,
+        "output_delay_registers": 3,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 3,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 3,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 3,
+        "output_delay_registers": 2,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 3,
+        "output_delay_registers": 3,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 4,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 4,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 4,
+        "output_delay_registers": 2,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 4,
+        "output_delay_registers": 3,
+        "matched_ids": 0,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 5,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 5,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 5,
+        "output_delay_registers": 2,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 5,
+        "output_delay_registers": 3,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 6,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 6,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 6,
+        "output_delay_registers": 2,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 6,
+        "output_delay_registers": 3,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 10,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 10,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 10,
+        "output_delay_registers": 2,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 10,
+        "output_delay_registers": 3,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 25,
+        "output_delay_registers": 0,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 25,
+        "output_delay_registers": 1,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 25,
+        "output_delay_registers": 2,
+        "matched_ids": 3,
+        "valid_requests": 3
+      },
+      {
+        "half_clocks": 25,
+        "output_delay_registers": 3,
+        "matched_ids": 3,
+        "valid_requests": 3
+      }
+    ],
+    "idcode_cases": 48,
+    "starting_tap_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "longest_backpressure_gap_clocks_range": [
+      120525,
+      140485
+    ]
+  },
+  "showcase": {
+    "v4d-fixture": {
+      "loaded_words": 253,
+      "crc": "0xbedb",
+      "image_sha256": "6ad3843170ec7ebedc6f69bdc73f110f9c12f6d782f83d04ef3eca0685543f0a",
+      "host_frames": 255,
+      "upload_count": 1,
+      "completed_window_cases": 144,
+      "per_role": {
+        "idcode": 16,
+        "jtag": 16,
+        "uart": 16,
+        "onewire": 16,
+        "spi": 16,
+        "i2c": 32,
+        "clamp": 16,
+        "clear": 16
+      },
+      "source_evidence_sha256": "39d73b491e1c9f3beb73e50f8230cee4a6d8ffecfa4c8ee81099d8047decee07"
+    },
+    "v5-fixture": {
+      "loaded_words": 253,
+      "crc": "0xbedb",
+      "image_sha256": "6ad3843170ec7ebedc6f69bdc73f110f9c12f6d782f83d04ef3eca0685543f0a",
+      "host_frames": 255,
+      "upload_count": 1,
+      "completed_window_cases": 144,
+      "per_role": {
+        "idcode": 16,
+        "jtag": 16,
+        "uart": 16,
+        "onewire": 16,
+        "spi": 16,
+        "i2c": 32,
+        "clamp": 16,
+        "clear": 16
+      },
+      "source_evidence_sha256": "1de2f476828befd6843ded193667df2fc80ec433e9b4e8323d94f2ea0fc43161"
+    }
+  },
+  "i2c_stop_rise_ab": {
+    "raw_evidence_sha256": "5375d168cbd783ba0d457286fdbd4d58e1528c2ce380e77e909ab437b263cc36",
+    "groups": [
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 0,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          248,
+          251
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 0,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          251,
+          257
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 12,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          235,
+          237
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 12,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          251,
+          257
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 100,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          147,
+          150
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 100,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          252,
+          257
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 495,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          -247,
+          -245
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 495,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          252,
+          256
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 520,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -273,
+          -270
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 520,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -8,
+          -6
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": null,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": null,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 0,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          250,
+          251
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 0,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          252,
+          256
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 12,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          235,
+          238
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 12,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          254,
+          257
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 100,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          147,
+          150
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 100,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          253,
+          257
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 495,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          -248,
+          -245
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 495,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          253,
+          254
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": 520,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -273,
+          -272
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": 520,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -8,
+          -5
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 100,
+        "hold_argument": null,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": true,
+        "clock_khz": 100,
+        "hold_argument": null,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 0,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          73,
+          76
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 0,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          77,
+          82
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 12,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          61,
+          63
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 12,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          77,
+          82
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 100,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          -27,
+          -25
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 100,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          77,
+          81
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 495,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          -423,
+          -420
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 495,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          76,
+          82
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 520,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -448,
+          -446
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 520,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -8,
+          -5
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": null,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          162
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": null,
+        "nack": 0,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 0,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          73,
+          74
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 0,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          0,
+          0
+        ],
+        "free_before_terminal": [
+          76,
+          81
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 12,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          60,
+          63
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 12,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          13,
+          13
+        ],
+        "free_before_terminal": [
+          78,
+          81
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 100,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          -28,
+          -28
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 100,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          101,
+          101
+        ],
+        "free_before_terminal": [
+          79,
+          82
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 495,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          -423,
+          -420
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 495,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          496,
+          496
+        ],
+        "free_before_terminal": [
+          77,
+          82
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": 520,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -446,
+          -445
+        ]
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": 520,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [
+          521,
+          521
+        ],
+        "free_before_terminal": [
+          -7,
+          -5
+        ]
+      },
+      {
+        "fixed": false,
+        "clock_khz": 400,
+        "hold_argument": null,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      },
+      {
+        "fixed": true,
+        "clock_khz": 400,
+        "hold_argument": null,
+        "nack": 1,
+        "cases": 4,
+        "status": [
+          164
+        ],
+        "actual_delay": [],
+        "free_before_terminal": []
+      }
+    ]
+  },
+  "jtag_tdo_aperture_ab": {
+    "raw_evidence_sha256": "1a4e6e9b2d4d334f57dd8f31a9d21830d1a06fbb51f8378ad1b54f0233a58829",
+    "groups": [
+      {
+        "revised": false,
+        "filter": false,
+        "cases": 50,
+        "setup_clocks": 5,
+        "insufficient": 20,
+        "exact_or_longer": 30
+      },
+      {
+        "revised": false,
+        "filter": true,
+        "cases": 50,
+        "setup_clocks": 8,
+        "insufficient": 35,
+        "exact_or_longer": 15
+      },
+      {
+        "revised": true,
+        "filter": false,
+        "cases": 50,
+        "setup_clocks": 1,
+        "insufficient": 0,
+        "exact_or_longer": 50
+      },
+      {
+        "revised": true,
+        "filter": true,
+        "cases": 50,
+        "setup_clocks": 4,
+        "insufficient": 15,
+        "exact_or_longer": 35
+      }
+    ],
+    "tdo_post_rise_hold_clocks": 0
+  },
+  "C99_host_runs": [
+    {
+      "seed": 3225,
+      "rounds": 8,
+      "started": "2026-12-02T19:32:04Z",
+      "sha256": {
+        "libppe1.so": "76f0c8aa2306af51c73bbd938032d1d85ad8458145dd9bbeac358a2d9956cafc",
+        "board.bit": "8dea8dc12a20e69b5d7f33105b1c9e0db4b18b45e5f31506da07d9d6fae56d9e",
+        "ppe1.c": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9",
+        "ppe1.h": "b978e5880f24d9332fa03d451aa85a5275d02ca1c3e43b5f9cd988b518f480ea",
+        "c_host.py": "5eea68d2f8567e4dd077c50768eae108ed3fa78dd1725e1937c7bbe15ae15bc2"
+      },
+      "complete_cases": 4,
+      "status": "failed",
+      "error": "AssertionError(('start', 0, 3))",
+      "parked": {
+        "status_result": "0xc5a1a000",
+        "fixture_flags": "0x0",
+        "pin_capture": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "output_enables": 0,
+        "pins": 15,
+        "utc": "2026-12-02T19:32:18Z"
+      },
+      "run": "test01",
+      "actual_pin_records_sha256": "0dab3c05968b8311a29e9f192f433241abf939129bf5cbdc7c67832dbab7aaa2"
+    },
+    {
+      "seed": 3225,
+      "rounds": 32,
+      "started": "2026-12-02T19:32:32Z",
+      "sha256": {
+        "libppe1.so": "76f0c8aa2306af51c73bbd938032d1d85ad8458145dd9bbeac358a2d9956cafc",
+        "board.bit": "8dea8dc12a20e69b5d7f33105b1c9e0db4b18b45e5f31506da07d9d6fae56d9e",
+        "ppe1.c": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9",
+        "ppe1.h": "b978e5880f24d9332fa03d451aa85a5275d02ca1c3e43b5f9cd988b518f480ea",
+        "c_host.py": "a89ed0e1e3492b30445a8900c4b2efcef23e77cdb72682720d4a45a113ba5a40"
+      },
+      "complete_cases": 224,
+      "actual_usb_scans": 2305,
+      "c_host_half_periods": 342289,
+      "usb_symbol_and_return_digest": "a9284eec9251f04ea4b917d975487c741284bd2a45d5acdf9f3377c24ae09ccc",
+      "status": "passed",
+      "parked": {
+        "status_result": "0xc5a1a000",
+        "fixture_flags": "0x0",
+        "pin_capture": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "output_enables": 0,
+        "pins": 15,
+        "utc": "2026-12-02T19:33:14Z"
+      },
+      "run": "test02",
+      "actual_pin_records_sha256": "3f8fdbf249b7b85fc557351e5f0894c97502d50f63f9044cf2870f4fe44828b2"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+[
+  {
+    "case": "UART RX 8N1 9600",
+    "image_words": 12,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 12,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 14
+    },
+    "transaction": {
+      "v4d_read_clocks": 49491,
+      "v5_read_clocks": 41,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 42,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 42,
+      "elapsed_clocks": 62515,
+      "read_reduction_percent": 99.9172
+    }
+  },
+  {
+    "case": "UART TX 8N1 9600",
+    "image_words": 14,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 14,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 16
+    },
+    "transaction": {
+      "v4d_read_clocks": 52085,
+      "v5_read_clocks": 43,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 42,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 42,
+      "elapsed_clocks": 52087,
+      "read_reduction_percent": 99.9174
+    }
+  },
+  {
+    "case": "UART RX 8N1 115200",
+    "image_words": 10,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 10,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 12
+    },
+    "transaction": {
+      "v4d_read_clocks": 4138,
+      "v5_read_clocks": 32,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 24,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 24,
+      "elapsed_clocks": 5224,
+      "read_reduction_percent": 99.2267
+    }
+  },
+  {
+    "case": "UART TX 8N1 115200",
+    "image_words": 11,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 11,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 13
+    },
+    "transaction": {
+      "v4d_read_clocks": 4345,
+      "v5_read_clocks": 33,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 22,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 22,
+      "elapsed_clocks": 4347,
+      "read_reduction_percent": 99.2405
+    }
+  },
+  {
+    "case": "SPI mode 0 one byte",
+    "image_words": 16,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 16,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 18
+    },
+    "transaction": {
+      "v4d_read_clocks": 482,
+      "v5_read_clocks": 66,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 40,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 40,
+      "elapsed_clocks": 484,
+      "read_reduction_percent": 86.3071
+    }
+  },
+  {
+    "case": "SPI mode 1 one byte",
+    "image_words": 17,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 17,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 19
+    },
+    "transaction": {
+      "v4d_read_clocks": 505,
+      "v5_read_clocks": 67,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 42,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 42,
+      "elapsed_clocks": 507,
+      "read_reduction_percent": 86.7327
+    }
+  },
+  {
+    "case": "SPI mode 2 one byte",
+    "image_words": 16,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 16,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 18
+    },
+    "transaction": {
+      "v4d_read_clocks": 482,
+      "v5_read_clocks": 66,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 40,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 40,
+      "elapsed_clocks": 484,
+      "read_reduction_percent": 86.3071
+    }
+  },
+  {
+    "case": "SPI mode 3 one byte",
+    "image_words": 17,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 17,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 19
+    },
+    "transaction": {
+      "v4d_read_clocks": 505,
+      "v5_read_clocks": 67,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 42,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 42,
+      "elapsed_clocks": 507,
+      "read_reduction_percent": 86.7327
+    }
+  },
+  {
+    "case": "I2C register read 100 kHz with 200-clock stretch",
+    "image_words": 64,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 64,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 66
+    },
+    "transaction": {
+      "v4d_read_clocks": 20257,
+      "v5_read_clocks": 289,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 240,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 240,
+      "elapsed_clocks": 20263,
+      "read_reduction_percent": 98.5733
+    }
+  },
+  {
+    "case": "I2C register read 400 kHz with 200-clock stretch",
+    "image_words": 64,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 64,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 66
+    },
+    "transaction": {
+      "v4d_read_clocks": 5249,
+      "v5_read_clocks": 289,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 240,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 240,
+      "elapsed_clocks": 5255,
+      "read_reduction_percent": 94.4942
+    }
+  },
+  {
+    "case": "JTAG four IR and eight DR bits",
+    "image_words": 44,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 44,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 46
+    },
+    "transaction": {
+      "v4d_read_clocks": 1450,
+      "v5_read_clocks": 218,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 114,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 114,
+      "elapsed_clocks": 1452,
+      "read_reduction_percent": 84.9655
+    }
+  },
+  {
+    "case": "JUMP to itself, 4096 clocks then PARK",
+    "image_words": 1,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 1,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 3
+    },
+    "transaction": {
+      "v4d_read_clocks": 4098,
+      "v5_read_clocks": 1,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 2,
+      "elapsed_clocks": 4100,
+      "read_reduction_percent": 99.9756
+    }
+  },
+  {
+    "case": "TXGET empty, 4096 clocks then PARK",
+    "image_words": 1,
+    "upload": {
+      "v4d_read_clocks": 0,
+      "v5_read_clocks": 0,
+      "write_clocks": 1,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 0,
+      "v5_read_transitions": 0,
+      "elapsed_clocks": 3
+    },
+    "transaction": {
+      "v4d_read_clocks": 4098,
+      "v5_read_clocks": 1,
+      "write_clocks": 0,
+      "v4d_MEN_transitions": 2,
+      "v5_MEN_transitions": 2,
+      "v4d_read_transitions": 2,
+      "v5_read_transitions": 2,
+      "elapsed_clocks": 4100,
+      "read_reduction_percent": 99.9756
+    }
+  }
+]

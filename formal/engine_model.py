@@ -9,7 +9,7 @@ from binascii import crc_hqx
 
 class Engine:
     def __init__(self, revision=1):
-        assert revision in (1, 2, 3, 4, 5, 6, 7)
+        assert revision in (1, 2, 3, 4, 5, 6, 7, 8)
         self.revision = revision
         self.samples = [0, 0]
         self.clear()
@@ -132,6 +132,8 @@ class Engine:
             nxt = arg
         elif op == 10 and arg <= 256:
             self.tx = self.staged if arg == 256 else arg
+        elif op == 10 and arg == 257 and self.revision >= 8:
+            self.tx = self.rx
         elif op == 11 and self.base <= arg <= max_pc and self.link is None and nxt <= max_pc:
             self.link, nxt = nxt, arg
         elif op == 12 and arg == 0 and self.link is not None:
@@ -205,7 +207,7 @@ class Engine:
                 self.command(cmd, arg)
             elif self.state == "running":
                 self.retire(sample)
-        if self.revision == 7:
+        if self.revision >= 7:
             if prev_state != "running":
                 self.out = 0
             released = (prev_oe & ~self.oe) if rst_n else 0

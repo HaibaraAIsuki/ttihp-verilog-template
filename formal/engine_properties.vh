@@ -55,6 +55,11 @@ always @(posedge clk) begin
 end
 
 wire wait_match = sampled[wait_lane] == wait_level;
+`ifdef PPE_TXFROMRX
+wire forward_word = imm == 12'h101;
+`else
+wire forward_word = 1'b0;
+`endif
 wire bad_instruction =
     (op == I_END && imm != 0) ||
     (op == I_WAIT && !wait_match && elapsed == {3'b0, wait_limit}) ||
@@ -63,7 +68,7 @@ wire bad_instruction =
     (op == I_COUNT && (imm[11:8] != 0 || count_value == 0)) ||
     (op == I_LOOP && (count == 0 || !target_valid)) ||
     (op == I_JUMP && !target_valid) ||
-    (op == I_TXLOAD && imm[11:8] != 0 && imm != 12'h100) ||
+    (op == I_TXLOAD && imm[11:8] != 0 && imm != 12'h100 && !forward_word) ||
     (op == I_CALL && (!target_valid || link_valid || !return_ok)) ||
     (op == I_RET && (imm != 0 || !link_valid)) ||
 `ifdef PPE_V2
@@ -226,7 +231,8 @@ always @(posedge clk) begin
                 if ($past(op == I_LOOP)) assert(count == $past(count) - 8'd1);
                 if ($past(op == I_COUNT)) assert(count == $past(count_value));
                 if ($past(op == I_TXLOAD))
-                    assert(tx == ($past(imm[8]) ? $past(staged_tx) : $past(imm[7:0])));
+                    assert(tx == ($past(forward_word) ? $past(rx) :
+                                  $past(imm[8]) ? $past(staged_tx) : $past(imm[7:0])));
             end
         end
 `ifdef PPE_V2

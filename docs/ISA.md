@@ -1,6 +1,6 @@
 # PPE-1 instruction set and host interface
 
-This document specifies the V4d candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
+This document specifies the V5 candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
 
 ## Instruction effects
 

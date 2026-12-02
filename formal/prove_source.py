@@ -1,4 +1,4 @@
-"""Run all v4c or v4d induction/cover tasks on the exact nominated RTL files."""
+"""Run all v4c, v4d, or v5 induction/cover tasks on the exact nominated RTL files."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -9,14 +9,14 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("revision", choices=("4c", "4d"))
+    p.add_argument("revision", choices=("4c", "4d", "5", "6"))
     p.add_argument("--rtl", type=Path, required=True)
     p.add_argument("--filter", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     target = a.output.resolve()
     target.mkdir(parents=True, exist_ok=True)
-    config = HERE / ("pad_release_engine.sby" if a.revision == "4d" else "sram_c_engine.sby")
+    config = HERE / {"4c":"sram_c_engine.sby","4d":"pad_release_engine.sby","5":"sram_idle_engine.sby","6":"forward_engine.sby"}[a.revision]
     head, files = config.read_text().split("[files]\n")
     records = []
     lines = []

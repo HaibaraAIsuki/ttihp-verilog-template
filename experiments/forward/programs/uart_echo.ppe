@@ -1,0 +1,27 @@
+# One autonomous UART echo. Wait up to 512 observations to acquire START.
+# RX lane 1 and TX lane 0. Bias idle high. One transaction per host START.
+DRIVE 1, 1, 0
+DRIVE 1, 1, 1
+WAIT 1, 0, 512
+DELAY 216
+EXPECT 1, 0
+COUNT 8
+capture_bit:
+DELAY 432
+SAMPLE 1, LSB
+LOOP capture_bit
+DELAY 432
+EXPECT 1, 1
+# Send the last complete received byte on a separate GPIO.
+TXFROMRX
+COUNT 8
+DRIVE 1, 0, 1
+DELAY 433
+serial_bit:
+TXBIT 0, LSB
+DELAY 432
+LOOP serial_bit
+DRIVE 1, 1, 1
+DELAY 433
+DRIVE 1, 1, 0
+END

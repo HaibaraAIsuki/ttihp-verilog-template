@@ -1,5 +1,5 @@
 /*
- * PPE-1 experimental GPIO turn-around with clocked output-data hold
+ * PPE-1 experimental SRAM read suppression on a held instruction
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -130,8 +130,10 @@ module ppe_engine (
     wire rx_put = execute_queue && imm[11] && queue_ready;
 
     // On a read edge the single-port SRAM registers its data. Present the
-    // address for the *next* retire slot. A held WAIT/DELAY/queue operation
-    // rereads its own word, so the protocol's edge schedule is unchanged.
+    // address for the next retire slot. The macro holds its registered
+    // output while disabled. No read is necessary for a held instruction
+    // or a taken branch to its own address. A START always primes the port,
+    // including a restart at the same address after writes or a prior fault.
     reg [7:0] next_fetch;
     always @* begin
         if (!running)
@@ -151,7 +153,8 @@ module ppe_engine (
         end
     end
     wire launch = cmd_valid && cmd == C_START && !running && !fault;
-    wire memory_enable = rst_n && (append_ok || running || launch);
+    wire fetch_changed = next_fetch != pc[7:0];
+    wire memory_enable = rst_n && (append_ok || launch || (running && fetch_changed));
     wire [7:0] memory_addr = append_ok ? length[7:0] : next_fetch;
 `ifdef PPE_PORTABLE_RAM
     // FPGA/formal substitute implements the vendor model's one-edge read.
@@ -411,7 +414,7 @@ module ppe_engine (
         end
     end
 `ifdef FORMAL
-    `include "pad_release_properties.vh"
+    `include "sram_idle_properties.vh"
 `endif
 endmodule
 `default_nettype wire

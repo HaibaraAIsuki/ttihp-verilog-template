@@ -1,0 +1,164 @@
+{
+  "physical-pad-aligned": {
+    "case": "physical-pad-aligned",
+    "source_sha256": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+    "spef_sha256": "aac69cd068657b1e4aa7b4f0a5e28100165fd2a14745921ec58f4a11b1f3436e",
+    "extracted_layout_spice_sha256": "c14690270a94d6e7a849d9ab8b9e3bf2a80f18e2d21566075752074a00f83c11",
+    "cell_spice_sha256": "7dd7f87104bf1c539be47a7dc2510166bc82e060fc0139d97d8617cdf8f4c5da",
+    "pdk_model_sha256": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "osdi_sha256": "219cbc96edcac18fb9207c0eafb46d2f6fe81a1baa2242336b655c22a5955910",
+    "openvaf_nqs_sha256": "fc7206629db44b14b8a67ecec8b9ad4e30fd865d543dd958d2d33acebd38b63a",
+    "observations": [
+      {
+        "corner": "nom_fast_1p32V_m40C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0231861,
+        "pin_pf": 0.02925741,
+        "sta_input_rise_fall_ns": [
+          0.054437898,
+          0.045573484
+        ],
+        "sta_limit_slew_ns": 0.379999995,
+        "sta_worst_wen_slew_ns": 0.187854141,
+        "wen_rise": 0.143998,
+        "wen_fall": 0.11526
+      },
+      {
+        "corner": "nom_typ_1p20V_25C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0231861,
+        "pin_pf": 0.02743199,
+        "sta_input_rise_fall_ns": [
+          0.08168523,
+          0.063727826
+        ],
+        "sta_limit_slew_ns": 0.476000041,
+        "sta_worst_wen_slew_ns": 0.282068253,
+        "wen_rise": 0.214593,
+        "wen_fall": 0.161172
+      },
+      {
+        "corner": "nom_slow_1p08V_125C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0231861,
+        "pin_pf": 0.02588108,
+        "sta_input_rise_fall_ns": [
+          0.123290688,
+          0.10014113
+        ],
+        "sta_limit_slew_ns": 0.595200002,
+        "sta_worst_wen_slew_ns": 0.421350569,
+        "wen_rise": 0.32024,
+        "wen_fall": 0.257519
+      }
+    ]
+  },
+  "physical-pad-release": {
+    "case": "physical-pad-release",
+    "source_sha256": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+    "spef_sha256": "3ae4f81f2ae47be765af8f818f65e3f38188004f224a1b0989667137715223fd",
+    "extracted_layout_spice_sha256": "185310b0500487e70fdc0138a8016fcd67c150ef5510881a1b858a8f7e5002d7",
+    "cell_spice_sha256": "7dd7f87104bf1c539be47a7dc2510166bc82e060fc0139d97d8617cdf8f4c5da",
+    "pdk_model_sha256": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "osdi_sha256": "219cbc96edcac18fb9207c0eafb46d2f6fe81a1baa2242336b655c22a5955910",
+    "openvaf_nqs_sha256": "fc7206629db44b14b8a67ecec8b9ad4e30fd865d543dd958d2d33acebd38b63a",
+    "observations": [
+      {
+        "corner": "nom_fast_1p32V_m40C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0452658,
+        "pin_pf": 0.02925741,
+        "sta_input_rise_fall_ns": [
+          0.065263033,
+          0.053706627
+        ],
+        "sta_limit_slew_ns": 0.379999995,
+        "sta_worst_wen_slew_ns": 0.263871968,
+        "wen_rise": 0.201268,
+        "wen_fall": 0.160704
+      },
+      {
+        "corner": "nom_typ_1p20V_25C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0452658,
+        "pin_pf": 0.02743199,
+        "sta_input_rise_fall_ns": [
+          0.099765614,
+          0.077589467
+        ],
+        "sta_limit_slew_ns": 0.476000041,
+        "sta_worst_wen_slew_ns": 0.400382191,
+        "wen_rise": 0.303535,
+        "wen_fall": 0.227151
+      },
+      {
+        "corner": "nom_slow_1p08V_125C",
+        "cell": "sg13cmos5l_buf_1",
+        "wire_pf": 0.0452658,
+        "pin_pf": 0.02588108,
+        "sta_input_rise_fall_ns": [
+          0.151354462,
+          0.123110123
+        ],
+        "sta_limit_slew_ns": 0.595200002,
+        "sta_worst_wen_slew_ns": 0.606216371,
+        "wen_rise": 0.457294,
+        "wen_fall": 0.366637
+      }
+    ]
+  },
+  "physical-pad-wen": {
+    "case": "physical-pad-wen",
+    "source_sha256": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+    "spef_sha256": "5116a67632360e5d708d516159635be8b9cf216f87adf9812efa89da5c7790b9",
+    "extracted_layout_spice_sha256": "a37e37a0bd0340d212c8eee0f261ae4ba32621f7d8ebbe5ce9e99dd243781c25",
+    "cell_spice_sha256": "7dd7f87104bf1c539be47a7dc2510166bc82e060fc0139d97d8617cdf8f4c5da",
+    "pdk_model_sha256": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "osdi_sha256": "219cbc96edcac18fb9207c0eafb46d2f6fe81a1baa2242336b655c22a5955910",
+    "openvaf_nqs_sha256": "fc7206629db44b14b8a67ecec8b9ad4e30fd865d543dd958d2d33acebd38b63a",
+    "observations": [
+      {
+        "corner": "nom_fast_1p32V_m40C",
+        "cell": "sg13cmos5l_buf_2",
+        "wire_pf": 0.0460756,
+        "pin_pf": 0.02925741,
+        "sta_input_rise_fall_ns": [
+          0.064707197,
+          0.053344335
+        ],
+        "sta_limit_slew_ns": 0.379999995,
+        "sta_worst_wen_slew_ns": 0.140275732,
+        "wen_rise": 0.107104,
+        "wen_fall": 0.086701
+      },
+      {
+        "corner": "nom_typ_1p20V_25C",
+        "cell": "sg13cmos5l_buf_2",
+        "wire_pf": 0.0460756,
+        "pin_pf": 0.02743199,
+        "sta_input_rise_fall_ns": [
+          0.098785363,
+          0.07649982
+        ],
+        "sta_limit_slew_ns": 0.476000041,
+        "sta_worst_wen_slew_ns": 0.210063994,
+        "wen_rise": 0.159604,
+        "wen_fall": 0.121603
+      },
+      {
+        "corner": "nom_slow_1p08V_125C",
+        "cell": "sg13cmos5l_buf_2",
+        "wire_pf": 0.0460756,
+        "pin_pf": 0.02588108,
+        "sta_input_rise_fall_ns": [
+          0.149267599,
+          0.121231794
+        ],
+        "sta_limit_slew_ns": 0.595200002,
+        "sta_worst_wen_slew_ns": 0.31619823,
+        "wen_rise": 0.2392,
+        "wen_fall": 0.194425
+      }
+    ]
+  }
+}

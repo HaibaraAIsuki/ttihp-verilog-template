@@ -41,3 +41,59 @@ def suite(c,num):
             jtag_check(rows,0x96,ideal)
         run_logged(c,f'jtag_setup/{rx:02x}/filter{int(filt)}/lag{lag}',capture)
     c.last_status=None
+
+
+def aperture(c,num):
+    """Replay exact externally driven validity windows that end on TCK rising."""
+    from tools import programs as fw
+    from tools.jtag_timing import margin_scan_image
+    from peers import drive
+    b=c.b
+    for moved in (False,True):
+      for filt in (False,True):
+        img=margin_scan_image(filtered=filt) if moved else fw.jtag_scan()
+        b.load(img,0x80 if filt else 0)
+        b.peer([hold(64),drive(8,8),0],init=(8,0,0))
+        s,r,f,ref=b.run(0x96)
+        assert s==0xa2
+        tcp=next(rr.t for p,rr in zip(ref,ref[1:]) if not p.pins&8 and rr.pins&8)
+        offset=tcp-64
+        def dr(tr):
+            state=0;dest=[]
+            for p,rr in zip(tr,tr[1:]):
+                if rr.oe&1 and not p.pins&1 and rr.pins&1:
+                    if state==4:dest.append(rr.t)
+                    state=TAP[state][(rr.pins>>1)&1]
+            assert state==1 and len(dest)==8
+            return dest
+        clocks=dr(ref);req=(4 if filt else 1) if moved else (8 if filt else 5)
+        for val in (0,255,0x55,0xaa,0x81):
+          for width in range(1,11):
+            def run(info):
+                events={}
+                for t,bit in zip(clocks,bits(val,8,False)):
+                    events[t-15]=1-bit
+                    events[t-width]=bit
+                    events[t]=1-bit
+                prog=[];cycle=offset;level=0
+                for t,v in sorted(events.items()):
+                    if v==level:continue
+                    assert t>=cycle
+                    if t>cycle:prog+=[hold(t-cycle)]
+                    prog+=[drive(8,v<<3)];cycle=t+1;level=v
+                prog.append(0)
+                b.load(img,0x80 if filt else 0);b.peer(prog,init=(8,0,0))
+                s,r,f,rows=b.run(0x96)
+                observed=dr(rows);assert observed==clocks,(clocks,observed)
+                def wire(t):return (next(z for z in reversed(rows) if z.t<=t).pins>>3)&1
+                for t,v in zip(observed,bits(val,8,False)):
+                    assert [wire(t-width-1),wire(t-width),wire(t-1),wire(t)]==[1-v,v,v,1-v],(t,width)
+                want=val if width>=req else val^255
+                info.update(firmware_words=img,peer_words=prog,moved=moved,filtered=filt,required_setup=req,
+                            physical_setup=width,external_tdo=val,got=r,return_expected=want,
+                            tdo_valid_ends_at='TCK rising',measured_script_offset=offset,dr_rise_cycles=observed,
+                            status=s,flags=f,trace=[[v.t,v.raw] for v in rows])
+                assert s==0xa2 and r==want,(moved,filt,width,r,want)
+                assert not f&((1<<17)|(1<<14))
+            run_logged(c,f'tdo_aperture/{"new" if moved else "old"}/filter{int(filt)}/data{val:02x}/setup{width}',run)
+    c.last_status=None

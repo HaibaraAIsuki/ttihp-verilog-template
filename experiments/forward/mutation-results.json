@@ -1,0 +1,22 @@
+{
+  "clean": {
+    "portable": "matched",
+    "vendor": "matched"
+  },
+  "copy_staged_byte": {
+    "portable": "59",
+    "vendor": "59"
+  },
+  "reverse_byte_bits": {
+    "portable": "125",
+    "vendor": "125"
+  },
+  "accept_A102": {
+    "portable": "33800",
+    "vendor": "33800"
+  },
+  "damage_RX_source": {
+    "portable": "133",
+    "vendor": "133"
+  }
+}

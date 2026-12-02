@@ -31,3 +31,9 @@ ROM-only selectors would prevent adding a completely new protocol. An RV32I engi
 - V4a replaced the flip-flop store with a 256-word IHP macro and added guarded resident program windows. V4b added PARK and firmware-selected stop points to enable bounded recovery without deleting all programs. V4c added an optional upload checksum and per-lane input qualification. They are evaluated candidates. The owner has not approved a permanent ISA, pin allocation, memory or final competition entry.
 
 - V4d retains the instruction encoding and adds a clocked data hold when releasing an output. The guard has a measured project-pin timing improvement. Moving the SRAM to an on-grid location closed capacitance and slew at all three analyzed corners without a new cell-strength hook. The owner still decides whether to adopt this production configuration.
+
+- V5 retains the software interface and skips repeated SRAM reads on held words. It improves estimated active power on long waits and UART, with a small idle-power cost in the newly routed design. The owner has not signed off the ISA or an official competition submission. See the [power study](POWER.md).
+
+## Owner selection on 2026-12-03 (Shanghai)
+
+The owner selected V6 as the preferred competition candidate, contingent on meeting the same acceptance checks as V5. Preserve V5 as the fallback. V6 allows a program to transfer the last received byte to the serializer in one instruction. This enables autonomous UART echo and I²C-to-UART reporting. The first V6 route had a single slow-corner SRAM output capacitance violation. It is not eligible until a corrected route passes. This decision covers the V6 instruction extension and the relative priority of the two prototypes. It does not authorize a final entry or imply general electrical qualification.

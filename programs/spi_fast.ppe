@@ -1,0 +1,20 @@
+# SPI mode 0, 8-bit full duplex, 5 clocks per half-cycle.
+DRIVE 0xb, 8, 0
+DRIVE 0xb, 8, 0xb
+DELAY 5
+DRIVE 8, 0, 8
+DELAY 5
+COUNT 8
+bit:
+TXBIT 1, MSB
+DELAY 2
+DRIVE 1, 1, 1
+SAMPLE 2, MSB
+DELAY 3
+DRIVE 1, 0, 1
+LOOP bit
+DELAY 5
+DRIVE 8, 8, 8
+DELAY 5
+DRIVE 9, 8, 0
+END

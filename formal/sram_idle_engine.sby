@@ -1,0 +1,46 @@
+[tasks]
+prove
+cover
+lastword
+
+[options]
+prove: mode prove
+prove: depth 12
+cover: mode cover
+cover: depth 24
+lastword: mode cover
+lastword: depth 262
+
+[engines]
+smtbmc boolector
+
+[script]
+prove: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C -D PPE_PAD_HOLD ppe_sample_filter.v ppe_engine.v
+cover: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C -D PPE_PAD_HOLD ppe_sample_filter.v ppe_engine.v
+lastword: read -formal -D PPE_PORTABLE_RAM -D PPE_LAST_WORD ppe_sample_filter.v ppe_engine.v
+hierarchy -top ppe_engine
+proc
+flatten
+cd ppe_engine
+prove: connect -set f_live_held \sample_filter.held
+prove: connect -set f_old1 \sample_filter.old1
+prove: connect -set f_old2 \sample_filter.old2
+prove: connect -set f_old3 \sample_filter.old3
+cover: connect -set f_live_held \sample_filter.held
+cover: connect -set f_old1 \sample_filter.old1
+cover: connect -set f_old2 \sample_filter.old2
+cover: connect -set f_old3 \sample_filter.old3
+cd ..
+prep -top ppe_engine
+
+[files]
+../experiments/sram_idle/ppe_engine.v
+sram_properties.vh
+engine_properties.vh
+../experiments/v3/stream_properties.vh
+sram_b_properties.vh
+sram_c_properties.vh
+crc_matrix.vh
+../experiments/filter/ppe_sample_filter.v
+../experiments/pad_release/pad_release_properties.vh
+../experiments/sram_idle/sram_idle_properties.vh

@@ -64,3 +64,21 @@ SPI controller firmware releases CS and SCK while keeping their inactive values 
 [Bus clear](i2c_bus_clear.ppe) follows [NXP UM10204 §3.1.16](https://www.nxp.com/docs/en/user-guide/UM10204.pdf). Use only on an exclusively owned bus. Load the 25-word [generator](../tools/i2c_recovery.py) with SCL on lane 0, SDA on lane 1, and open-drain mask 3. Either 100 or 400 kHz can be selected for a 50 MHz engine. The host must allow the bus inputs to settle before START. No data byte is required.
 
 With both lines initially high, the program waits for bus-free time and returns success without driving a pin. If SCL is high and SDA low, it pulses SCL up to nine times with SDA released. When SDA is observed high, it pulls SCL low, prepares SDA low, releases SCL and waits for it to rise. It then releases SDA, waits for the measured high level and allows bus-free time before ending. The rising SCL edge during STOP preparation is separate from the nine recovery pulses. On the ninth high interval there is one final 512-observation opportunity for SDA to recover before failure. The bus is fully released on every terminal path. DONE has result zero; a timeout or failed final high-level check produces FAULT. An external clamp can prevent a valid STOP. Hardware reset or a power cycle of a stuck target needs hardware outside this image. A second active controller could interpret recovery pulses as traffic.
+
+## JTAG return-data timing option
+
+[The 49-word scan](jtag_margin_scan.ppe) implements the same IR and DR operations as the 44-word canonical scanner. It gives a read bit its own TCK routine so that the synchronized SAMPLE observes the incoming TDO close to the next rising edge. At a 50 MHz clock, the ideal digital bypass requirement measured for these images fell from 5 ticks to 1 (100 ns to 20 ns). With four-sample filtering it fell from 8 ticks to 4 (160 ns to 80 ns). The new result does not require a post-rising hold on TDO in this digital fixture. Required external margin must still include I/O delays and clock uncertainty. Both filter modes use the same machine words. The sample and delay placement cost five additional program words and do not change the silicon.
+
+## Seven resident programs
+
+The [ready-to-load image](showcase/showcase.hex) and [window map](showcase/windows.json) place seven programs in 253 of the 256 words. One host upload suffices for UART RX, SPI mode 3, an I²C register read, JTAG scan, I²C bus clear, 1-Wire READ ROM and 32-bit JTAG IDCODE. The order makes it easy to reproduce the exact multi-protocol verification trace. Each window's open-drain mask is part of its programming contract. The host loads the hexadecimal words as 16-bit values and seals them against CRC BEDB. An independent test can regenerate and check both files.
+
+```sh
+python3 -B -m tools.showcase --verify programs/showcase
+```
+
+## Shorter SPI clock periods and a real command sequence
+
+[The configurable byte program](../tools/spi_burst.py) supports modes 0–3. At 50 MHz, half-periods of 25, 10, 5 and 3 clocks correspond to 1, 2.5, 5 and 8.33 MHz inside an active transfer. A two-clock half-period makes a 12.5 MHz burst by unrolling the byte. It uses 42 program words versus 18 for the five-clock compact program. The external device must deliver data on time. A separately clocked USB host does not sustain these byte rates through its control port.
+
+[The read-only serial NOR example](spi_nor_id.ppe) holds CS low across an entire 0x9F identification command and three response bytes. The program places the first two response bytes in the FIFO and the third in the result register. It requires empty queues at START and does not write, erase, or configure a device. See [Winbond's Read JEDEC ID description](https://www.winbond.com/upload/technical-support/f0f72951-b845-42ea-9010-faaeab26872f.pdf#page=47). The target used here is an FPGA logic model. The board's actual configuration flash was never contacted. At the 12.5 MHz profile, adding a single 20 ns return delay made the nonconstant NOR identification cases fail. Select a lower clock for a slower device and validate board-level timing.

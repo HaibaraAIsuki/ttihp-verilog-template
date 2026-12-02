@@ -44,6 +44,13 @@ module clear_formal(input wire clk);
     ppe_engine e(.clk(clk),.rst_n(rst_n),.cmd_valid(cv),.cmd(cmd),.arg(arg),
                  .pin_in({6'b111111,sda,scl}),.pin_out(out),.pin_oe(oe),
                  .running(running),.done(done),.fault(fault),.result(result));
+    // Carry every intermediate safety violation into a single final assertion.
+    // The reachable bound and the checks performed on each edge are unchanged.
+    reg violated=0;
+    task automatic observe(input condition);
+        if(!condition) violated<=1;
+    endtask
+    always @(posedge clk) if(n==LIMIT+1) assert(!violated);
     always @(posedge clk) begin
         if(!rst_n)begin prev_scl<=KIND!=STUCK_SCL;prev_sda<=KIND==IDLE;prev_md<=0;end
         else begin
@@ -54,53 +61,53 @@ module clear_formal(input wire clk);
                 if(delay_sda==0)begin peer_release<=1;scheduled<=0;end
                 else delay_sda<=delay_sda-1'b1;
             end
-            assert((out&oe)==0 && (oe&8'hfc)==0);
+            observe((out&oe)==0 && (oe&8'hfc)==0);
             if(n>WORDS+12)begin
-                if(KIND==IDLE || KIND==STUCK_SCL)assert(oe==0);
-                if(KIND==STUCK_SDA)assert(!oe[1]);
+                if(KIND==IDLE || KIND==STUCK_SCL)observe(oe==0);
+                if(KIND==STUCK_SDA)observe(!oe[1]);
                 if(oe[1] && !prev_md)begin
-                    assert(!scl && !prev_scl && oe[0]); // STOP preparation cannot create START
+                    observe(!scl && !prev_scl && oe[0]); // STOP preparation cannot create START
                     data_drives<=data_drives+1'b1;
                 end
                 if(!scl && prev_scl)begin
-                    if(last_rise!=0)assert(n-last_rise>=TH);
+                    if(last_rise!=0)observe(n-last_rise>=TH);
                     last_fall<=n;
                 end
                 if(scl && !prev_scl && !fault)begin
-                    assert(last_fall!=0 && n-last_fall>=TL);
-                    if(last_rise!=0)assert(n-last_rise>=TS);
+                    observe(last_fall!=0 && n-last_fall>=TL);
+                    if(last_rise!=0)observe(n-last_rise>=TS);
                     last_rise<=n;
                     if(oe[1])stop_rise<=n;
                     else begin
                         rises<=rises+1'b1;
-                        assert(rises<9);
+                        observe(rises<9);
                         if((KIND==RECOVER || KIND==STUCK_STOP) && rises+1==release_pulse)begin
                             scheduled<=1;delay_sda<=sda_delay;
                         end
                     end
                 end
                 if(!oe[1] && prev_md && !fault)begin
-                    assert(scl && prev_scl && sda && !prev_sda);
-                    assert(stop_rise!=0 && n-stop_rise>=TP);
+                    observe(scl && prev_scl && sda && !prev_sda);
+                    observe(stop_rise!=0 && n-stop_rise>=TP);
                     stop_edges<=stop_edges+1'b1;stop_time<=n;
                 end
                 if(done)begin
-                    assert(KIND==IDLE || KIND==RECOVER);
-                    assert(!running && !fault && oe==0 && result==0 && scl && sda);
+                    observe(KIND==IDLE || KIND==RECOVER);
+                    observe(!running && !fault && oe==0 && result==0 && scl && sda);
                     if(KIND==RECOVER)begin
-                        assert(rises==release_pulse && data_drives==1 && stop_edges==1);
-                        assert(n-stop_time>=TF);
-                    end else assert(rises==0 && data_drives==0 && stop_edges==0);
+                        observe(rises==release_pulse && data_drives==1 && stop_edges==1);
+                        observe(n-stop_time>=TF);
+                    end else observe(rises==0 && data_drives==0 && stop_edges==0);
                 end
                 if(fault)begin
-                    assert(KIND>=STUCK_SDA && !running && !done && oe==0);
-                    if(KIND==STUCK_SDA)assert(rises==9 && data_drives==0);
-                    if(KIND==STUCK_STOP)assert(rises==release_pulse && data_drives==1 && stop_edges==0);
+                    observe(KIND>=STUCK_SDA && !running && !done && oe==0);
+                    if(KIND==STUCK_SDA)observe(rises==9 && data_drives==0);
+                    if(KIND==STUCK_STOP)observe(rises==release_pulse && data_drives==1 && stop_edges==0);
                 end
                 if(n==LIMIT)begin
-                    assert((KIND<=RECOVER)?done:fault);
-                    if(KIND==RECOVER || KIND==STUCK_STOP)cover(release_pulse==(`RELEASE==0?9:`RELEASE) && sda_delay==8);
-                    else cover(done || fault);
+                    observe((KIND<=RECOVER)?done:fault);
+                    if(KIND==RECOVER || KIND==STUCK_STOP)cover(!violated && release_pulse==(`RELEASE==0?9:`RELEASE) && sda_delay==8);
+                    else cover(!violated && (done || fault));
                 end
             end
         end
