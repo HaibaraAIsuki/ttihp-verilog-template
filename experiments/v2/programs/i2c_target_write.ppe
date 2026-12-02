@@ -1,0 +1,64 @@
+# Single-byte I2C target at 0x52. CONFIG = 3. SDA is open-drain.
+# Find a high-to-low SDA transition while SCL stays high. Ignore other addresses.
+idle:
+BRPIN 0, 0, idle
+BRPIN 1, 0, idle
+wait_start:
+BRPIN 0, 0, idle
+BRPIN 1, 1, wait_start
+BRPIN 0, 0, idle
+WAIT 0, 0, 512
+CALL high
+BRPIN 1, 0, idle
+CALL low
+CALL high
+BRPIN 1, 1, idle
+CALL low
+CALL high
+BRPIN 1, 0, idle
+CALL low
+CALL high
+BRPIN 1, 1, idle
+CALL low
+CALL high
+BRPIN 1, 1, idle
+CALL low
+CALL high
+BRPIN 1, 0, idle
+CALL low
+CALL high
+BRPIN 1, 1, idle
+CALL low
+CALL high
+BRPIN 1, 1, idle
+CALL low
+# Acknowledge the matching address and selected transfer direction.
+DRIVE 2, 0, 2
+CALL high
+CALL low
+DRIVE 2, 2, 2
+COUNT 8
+bit:
+CALL high
+SAMPLE 1, MSB
+CALL low
+LOOP bit
+DRIVE 2, 0, 2
+CALL high
+CALL low
+DRIVE 2, 2, 2
+# Controller ends the transfer. Any additional SCL pulse before STOP faults.
+CALL high
+EXPECT 1, 0
+stop:
+BRPIN 0, 0, bad_stop
+BRPIN 1, 0, stop
+END
+bad_stop:
+FAIL
+high:
+WAIT 0, 1, 512
+RET
+low:
+WAIT 0, 0, 512
+RET

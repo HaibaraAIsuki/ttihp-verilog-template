@@ -1,5 +1,5 @@
 /*
- * PPE-1 programmable digital protocol engine
+ * PPE-1 experimental third revision
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -15,15 +15,19 @@ module ppe_engine (
     output reg [7:0] result,
     output reg running,
     output reg done,
-    output reg fault
+    output reg fault,
+    output wire [7:0] fifo_status,
+    output wire [7:0] fifo_head
 );
     localparam C_NOP = 4'h0, C_CLEAR = 4'h1, C_APPEND = 4'h2,
                C_CONFIG = 4'h3, C_DATA = 4'h4, C_START = 4'h5,
-               C_ABORT = 4'h6, C_READ = 4'h7;
+               C_ABORT = 4'h6, C_READ = 4'h7,
+               C_TXPUSH = 4'h8, C_RXPOP = 4'h9;
     localparam I_END = 4'h0, I_DELAY = 4'h1, I_DRIVE = 4'h2,
                I_WAIT = 4'h3, I_SAMPLE = 4'h4, I_TXBIT = 4'h5,
                I_COUNT = 4'h6, I_LOOP = 4'h7, I_EXPECT = 4'h8,
-               I_JUMP = 4'h9, I_TXLOAD = 4'ha, I_CALL = 4'hb, I_RET = 4'hc;
+               I_JUMP = 4'h9, I_TXLOAD = 4'ha, I_CALL = 4'hb, I_RET = 4'hc,
+               I_BRPIN = 4'hd, I_FAIL = 4'he, I_QUEUE = 4'hf;
 
     // length is the validity frontier. Only words previously appended after
     // the latest reset/CLEAR may retire. The RAM needs no reset circuitry.
@@ -62,13 +66,67 @@ module ppe_engine (
     wire _unused = &{1'b0, pin_in[7:4]};
 
     // READ and NOP can coincide with any instruction without stalling pins.
-    wire host_action = cmd_valid && cmd != C_NOP && cmd != C_READ;
+    // Qualified stream commands do not stall the executor. The host and
+    // engine each see the FIFO state from before the active edge.
+    reg [1:0] tx_count, rx_count;
+    reg tx_rd, rx_rd;
+    reg [7:0] tx_a, tx_b, rx_a, rx_b;
+    wire tx_ready = tx_count != 2;
+    wire rx_valid = rx_count != 0;
+    wire [7:0] tx_head = tx_rd ? tx_b : tx_a;
+    assign fifo_head = !rx_valid ? 8'h00 : (rx_rd ? rx_b : rx_a);
+    assign fifo_status = {2'b00, tx_count, rx_count, tx_ready, rx_valid};
+    wire tx_push = rst_n && !fault && cmd_valid && cmd == C_TXPUSH &&
+                   arg[15:8] == 0 && tx_ready;
+    wire rx_pop = rst_n && !fault && cmd_valid && cmd == C_RXPOP &&
+                  arg == 0 && rx_valid;
+    wire host_action = cmd_valid && cmd != C_NOP && cmd != C_READ && !tx_push && !rx_pop;
     wire clearing = cmd_valid && cmd == C_CLEAR;
     wire append_ok = rst_n && !fault && !running && cmd_valid &&
                      cmd == C_APPEND && length < 7'd64;
     always @(posedge clk) begin
         if (append_ok)
             memory[length[5:0]] <= arg;
+    end
+
+    wire execute_queue = rst_n && !fault && !host_action && running &&
+                         pc < length && op == I_QUEUE;
+    wire queue_ready = imm[11] ? (rx_count != 2) : (tx_count != 0);
+    wire queue_forever = imm[10:0] == 11'h7ff;
+    wire queue_expired = !queue_forever && elapsed == {1'b0, imm[10:0]};
+    wire tx_get = execute_queue && !imm[11] && queue_ready;
+    wire rx_put = execute_queue && imm[11] && queue_ready;
+
+    // With two entries, the next write address is read address + occupancy
+    // modulo two. Invalid storage contents are never reported as queued data.
+    always @(posedge clk) begin
+        if (!rst_n || clearing) begin
+            tx_count <= 0;
+            rx_count <= 0;
+            tx_rd <= 0;
+            rx_rd <= 0;
+        end else begin
+            if (tx_push) begin
+                if (tx_rd ^ tx_count[0]) tx_b <= arg[7:0];
+                else tx_a <= arg[7:0];
+            end
+            if (rx_put) begin
+                if (rx_rd ^ rx_count[0]) rx_b <= rx;
+                else rx_a <= rx;
+            end
+            if (tx_get) tx_rd <= !tx_rd;
+            if (rx_pop) rx_rd <= !rx_rd;
+            case ({tx_push, tx_get})
+                2'b10: tx_count <= tx_count + 2'd1;
+                2'b01: tx_count <= tx_count - 2'd1;
+                default: ;
+            endcase
+            case ({rx_put, rx_pop})
+                2'b10: rx_count <= rx_count + 2'd1;
+                2'b01: rx_count <= rx_count - 2'd1;
+                default: ;
+            endcase
+        end
     end
 
     task stop_fault;
@@ -203,6 +261,21 @@ module ppe_engine (
                         else begin
                             pc <= {1'b0, return_pc};
                             link_valid <= 0;
+                        end
+                        I_BRPIN: if (imm[8:6] != 0 || {1'b0, target_pc} >= length)
+                            stop_fault();
+                        else if (sampled[wait_lane] == wait_level)
+                            pc <= {1'b0, target_pc};
+                        // E000 is explicit failure. The E001..EFFF reserved
+                        // forms also trap. All release the pins at this edge.
+                        I_FAIL: stop_fault();
+                        I_QUEUE: if (queue_ready) begin
+                            if (!imm[11]) tx <= tx_head;
+                        end else if (queue_expired)
+                            stop_fault();
+                        else begin
+                            pc <= pc;
+                            if (!queue_forever) elapsed <= elapsed + 1'b1;
                         end
                         I_TXLOAD: if (imm[11:8] == 0)
                             tx <= imm[7:0];

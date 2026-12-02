@@ -1,0 +1,21 @@
+# SPI peripheral, mode 0, single eight-bit transaction.
+# Same wire positions as the controller program. Only MISO (lane 2) is driven.
+# Wait for CS low. External peer guarantees an idle SCK before asserting CS.
+WAIT 3, 0, 512
+EXPECT 0, 0
+COUNT 8
+bit:
+TXBIT 2, MSB
+leading:
+BRPIN 3, 1, short_frame
+BRPIN 0, 0, leading
+SAMPLE 1, MSB
+trailing:
+BRPIN 3, 1, short_frame
+BRPIN 0, 1, trailing
+LOOP bit
+DRIVE 4, 0, 0
+WAIT 3, 1, 512
+END
+short_frame:
+FAIL

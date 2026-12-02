@@ -1,47 +1,12 @@
-# Sample testbench for a Tiny Tapeout project
+# Public-pin regression
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+The same cocotb tests drive the Tiny Tapeout wrapper at RTL and on the functional gate netlist. They exercise the host serial frame, reset, selection, output enables, faults and reloading. Protocol peers observe the visible pins and supply their own data.
 
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+From the test directory, with Icarus Verilog on PATH and requirements.txt installed, run the following commands.
 
 ```sh
 make -B
+python -m cocotb_tools.check_results results.xml
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+The official GDS action provides the matching cell models and copies the project's submission netlist to `gate_level_netlist.v`. To reproduce this step locally, set PDK_ROOT, set PDK to ihp-sg13cmos5l, copy the netlist and run `make -B GATES=yes`. Check `results.xml` as above. Open `tb.fst` to inspect a waveform. Functional gate simulation does not model pad delays.

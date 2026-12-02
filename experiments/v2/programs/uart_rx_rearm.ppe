@@ -1,0 +1,13 @@
+# Search indefinitely and re-arm after a short false start.
+search:
+BRPIN 1, 1, search
+DELAY 216
+BRPIN 1, 1, search
+COUNT 8
+data_bit:
+DELAY 432
+SAMPLE 1, LSB
+LOOP data_bit
+DELAY 432
+EXPECT 1, 1
+END

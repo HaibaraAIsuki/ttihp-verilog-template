@@ -125,3 +125,168 @@ async def incomplete_frame_reset_and_abort(dut):
     await host.level(0, 1)
     await host.level(1, dwell=8)
     host.check_status(0xa0)
+
+
+# Independent pin peers below only see package signals. The same assertions run
+# against the hardened chip's functional gate netlist in the official GL job.
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.programs import uart_rx, spi, i2c_read, jtag_scan
+
+
+async def stage(host, image, data=0, od=0):
+    await host.send(1)
+    for word in image:
+        await host.send(2, word)
+    await host.send(3, od)
+    await host.send(4, data)
+    return len(image)
+
+
+async def bus_transaction(host, nwords, peer, maximum=12000):
+    """The peer changes pins on the falling system edge. It uses observed bus edges."""
+    d = host.dut
+
+    async def monitor():
+        started = False
+        for t in range(maximum):
+            await FallingEdge(d.clk)
+            oe, out = int(d.uio_oe.value), int(d.uio_out.value)
+            assert not oe & 0xf0
+            d.uio_in.value = peer(t, oe, out)
+            status = int(d.uo_out.value)
+            if status == 0xa1:
+                started = True
+            if started and status in (0xa2, 0xa4):
+                assert not oe
+                return status
+        raise AssertionError("peer timed out waiting for terminal status")
+
+    job = cocotb.start_soon(monitor())
+    await host.send(5, nwords)
+    return await job
+
+
+@cocotb.test()
+async def public_pins_uart_receive(dut):
+    host = await reset(dut)
+    dut.uio_in.value = 255
+    n = await stage(host, uart_rx())
+    await host.send(5, n)
+    # A UART independent of the FPGA clock starts at a non-integer cycle.
+    await Timer(37, unit="ns")
+    expected = 0xd2
+    for level in [0] + [(expected >> i) & 1 for i in range(8)] + [1]:
+        dut.uio_in.value = 255 if level else 253
+        await Timer(8830, unit="ns")  # +1.7% sender bit period
+    host.check_status(0xa2)
+    assert await host.read_result() == expected
+
+
+@cocotb.test()
+async def public_pins_spi_transfer(dut):
+    host = await reset(dut)
+    # SPI mode 3. The peripheral launches MISO on the leading edge and
+    # captures MOSI on the trailing edge while selected.
+    n = await stage(host, spi(3), data=0x93)
+    prev = 1
+    reply, sent, miso, edges = 0xb2, [], 1, []
+
+    def peer(t, oe, out):
+        nonlocal prev, miso
+        pins = (out & oe) | (~oe & 255)
+        cs, clk = (pins >> 3) & 1, pins & 1
+        if not cs and clk != prev:
+            edges.append(t)
+            if clk:
+                sent.append((pins >> 1) & 1)
+            else:
+                miso = (reply >> (7-len(sent))) & 1
+        prev = clk
+        return (pins & ~4) | miso << 2
+
+    assert await bus_transaction(host, n, peer) == 0xa2
+    assert len(edges) == 16 and all(b-a == 25 for a,b in zip(edges, edges[1:]))
+    assert sent == [int(x) for x in f"{0x93:08b}"] and await host.read_result() == reply
+
+
+@cocotb.test()
+async def public_pins_i2c_register_read(dut):
+    host = await reset(dut)
+    dut.uio_in.value = 255
+    n = await stage(host, i2c_read(), data=0x39, od=3)
+    old_scl = old_sda = 1
+    active, reading, pull_sda = False, False, False
+    bit, shift, starts, stops = 0, 0, 0, 0
+    received, acknowledgements = [], []
+    read_value = 0x96
+
+    def peer(t, oe, out):
+        nonlocal old_scl, old_sda, active, reading, pull_sda, bit, shift, starts, stops
+        assert not (oe & out & 3), "PPE drove an I2C line high"
+        scl = int(not (oe & 1))
+        if active and old_scl and not scl:
+            if bit == 9:
+                if len(received) == 3:
+                    reading = True
+                bit, shift = 0, 0
+            pull_sda = ((not reading and bit == 8) or
+                        (reading and bit < 8 and not ((read_value >> (7-bit)) & 1)))
+        sda = int(not (oe & 2 or pull_sda))
+        if old_scl and scl and (sda != old_sda):
+            if sda == 0:
+                active, reading, pull_sda = True, False, False
+                bit, shift = 0, 0
+                starts += 1
+            else:
+                active, pull_sda = False, False
+                stops += 1
+        if active and not old_scl and scl:
+            if bit < 8:
+                shift = (shift << 1) | sda
+                if bit == 7:
+                    received.append(shift)
+            else:
+                acknowledgements.append(sda)
+            bit += 1
+        old_scl, old_sda = scl, sda
+        return 252 | scl | sda << 1
+
+    assert await bus_transaction(host, n, peer) == 0xa2
+    assert (starts, stops) == (2, 1)
+    assert received == [0xa4, 0x39, 0xa5, read_value]
+    assert acknowledgements == [0, 0, 0, 1]
+    assert await host.read_result() == read_value
+
+
+@cocotb.test()
+async def public_pins_jtag_tap(dut):
+    host = await reset(dut)
+    n = await stage(host, jtag_scan(), data=0xa6)
+    # TAP state table indexed by TMS. Start in Pause-IR to exercise recovery.
+    next_state = [(1,0), (1,2), (3,9), (4,5), (4,5), (6,8), (6,7), (4,8),
+                  (1,2), (10,0), (11,12), (11,12), (13,15), (13,14), (11,15), (1,2)]
+    state, prev, shift, tdo, reset_seen = 13, 0, 0, 0, False
+    scans = []
+
+    def peer(t, oe, out):
+        nonlocal state, prev, shift, tdo, reset_seen
+        tck = out & oe & 1
+        if tck and not prev:
+            bit, tms = (out >> 2) & 1, (out >> 1) & 1
+            if state == 3: shift = 0x69
+            if state == 10: shift = 1
+            if state == 4: shift = (shift >> 1) | (bit << 7)
+            if state == 11: shift = (shift >> 1) | (bit << 3)
+            if state in (8,15) and reset_seen: scans.append((state, shift))
+            state = next_state[state][tms]
+            if state == 0: reset_seen = True
+        if prev and not tck and state in (4,11):
+            tdo = shift & 1
+        prev = tck
+        return ((out & oe) | (~oe & 0xf7)) & ~8 | tdo << 3
+
+    assert await bus_transaction(host, n, peer) == 0xa2
+    assert scans == [(15,2), (8,0xa6)] and state == 1
+    assert await host.read_result() == 0x69

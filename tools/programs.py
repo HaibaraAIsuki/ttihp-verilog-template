@@ -130,7 +130,7 @@ def i2c_source(read=False, address=0x52, khz=400):
         raise ValueError("expected a 7-bit address at 100 or 400 kHz")
     # Leave sufficient low/high time at the bus. A released SCL must actually
     # rise before starting its high interval. Slow rises and stretch slow SCL.
-    low, high, free = (238, 254, 245) if khz == 100 else (67, 50, 70)
+    low, high, free = (240, 254, 245) if khz == 100 else (69, 50, 70)
     high_clock = f"""DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY {high}

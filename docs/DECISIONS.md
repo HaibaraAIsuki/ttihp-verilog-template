@@ -21,3 +21,9 @@
 | D6 | Clock and sampling contract | Per-role input timing, synchronizer latency, worst-case paths and post-route timing validation plan. |
 
 For a resolution, append the date, owner, chosen option, rationale, supporting measurements, consequences and any decision it supersedes. Carry the accepted contract into SPEC.md and ISA.md as applicable.
+
+## Reversible candidates tested on 2026-12-03
+
+The owner authorized a timed design and FPGA iteration session and publishing a separate development branch. Production approval of D1–D6 remains open. Candidate 1 uses a single sequencer with 64 writable 16-bit words. Candidate 2 adds an input-conditioned branch and explicit fault to complete I²C STOP on NACK. Candidate 3 adds two two-byte queues to exchange bytes while the engine runs. All three retain the same four protocol lanes. Prototype JTAG uses the controller role. UART, SPI and I²C roles are defined per example.
+
+ROM-only selectors would prevent adding a completely new protocol. An RV32I engine would allow general-purpose C code but requires timing and I/O support to provide the same pin-edge contract. The current choice favors counting instructions between edges. A second engine would permit concurrent independent waveforms at additional state and scheduling cost. We have not measured an RV32I or dual-engine implementation here.

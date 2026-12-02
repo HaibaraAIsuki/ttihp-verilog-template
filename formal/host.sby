@@ -1,0 +1,21 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 6
+cover: mode cover
+cover: depth 60
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -D PPE_HOST_FORMAL host_engine_stub.v project.v
+prep -top tt_um_haibara_ppe1
+
+[files]
+../src/project.v
+host_engine_stub.v
+host_properties.vh

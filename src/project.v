@@ -52,15 +52,21 @@ module tt_um_haibara_ppe1 (
         end
     end
 
-    wire [7:0] result, oe;
+    wire [7:0] result, oe, fifo_status, fifo_head;
     wire running, done, fault;
     ppe_engine engine (
         .clk(clk), .rst_n(enabled),
         .cmd_valid(valid), .cmd(command), .arg(frame[15:0]),
         .pin_in(uio_in), .pin_out(uio_out), .pin_oe(oe),
-        .result(result), .running(running), .done(done), .fault(fault)
+        .result(result), .running(running), .done(done), .fault(fault),
+        .fifo_status(fifo_status), .fifo_head(fifo_head)
     );
     assign uio_oe = enabled ? oe : 8'h00;
-    assign uo_out = ui_in[3] ? {5'b10100, fault, done, running} : result;
-    wire _unused = &{1'b0, ui_in[7:4]};
+    assign uo_out = ui_in[4]
+        ? (ui_in[3] ? fifo_head : fifo_status)
+        : (ui_in[3] ? {5'b10100, fault, done, running} : result);
+    wire _unused = &{1'b0, ui_in[7:5]};
+`ifdef PPE_HOST_FORMAL
+    `include "host_properties.vh"
+`endif
 endmodule

@@ -13,7 +13,7 @@ TXRELOAD
 CALL write_byte
 # Repeated START after the host-supplied register byte.
 DRIVE 2, 2, 2
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
@@ -25,7 +25,7 @@ CALL write_byte
 DRIVE 2, 2, 2
 COUNT 8
 read_bit:
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
@@ -33,14 +33,14 @@ SAMPLE 1, MSB
 DRIVE 1, 0, 1
 LOOP read_bit
 # Final NACK: SDA stays released for the ninth high period.
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
 DRIVE 1, 0, 1
 # STOP. Keep both drivers released for the final bus-free interval.
 DRIVE 2, 0, 2
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
@@ -51,14 +51,14 @@ write_byte:
 COUNT 8
 write_bit:
 TXBIT 1, MSB
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
 DRIVE 1, 0, 1
 LOOP write_bit
 DRIVE 2, 2, 2
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50

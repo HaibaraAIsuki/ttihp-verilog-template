@@ -13,7 +13,7 @@ TXRELOAD
 CALL write_byte
 # STOP. Keep both drivers released for the final bus-free interval.
 DRIVE 2, 0, 2
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
@@ -24,14 +24,14 @@ write_byte:
 COUNT 8
 write_bit:
 TXBIT 1, MSB
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
 DRIVE 1, 0, 1
 LOOP write_bit
 DRIVE 2, 2, 2
-DELAY 67
+DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50

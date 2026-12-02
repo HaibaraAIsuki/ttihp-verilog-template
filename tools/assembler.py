@@ -66,7 +66,7 @@ def encode(op, args, labels, length):
     return 0xc000
 
 
-def assemble(source):
+def assemble(source, *, encoder=encode):
     """Return 1..64 words from assembly source, or raise AssemblyError with line."""
     labels = {}
     instructions = []
@@ -87,7 +87,7 @@ def assemble(source):
     words = []
     for line_no, cmd, operands in instructions:
         try:
-            words.append(encode(cmd, operands, labels, len(instructions)))
+            words.append(encoder(cmd, operands, labels, len(instructions)))
         except AssemblyError as exc:
             raise AssemblyError(f"line {line_no}: {exc}") from None
     return words

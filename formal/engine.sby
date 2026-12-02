@@ -12,9 +12,10 @@ cover: depth 20
 smtbmc boolector
 
 [script]
-read -formal ppe_engine.v
+read -formal -D PPE_V2 -D PPE_V3 ppe_engine.v
 prep -top ppe_engine
 
 [files]
 ../src/ppe_engine.v
 engine_properties.vh
+../experiments/v3/stream_properties.vh

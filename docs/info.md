@@ -13,3 +13,7 @@ For a quick pin test, load hexadecimal words 2111, 1FFF and 0000 with CONFIG equ
 ## External hardware
 
 Use a host with compatible digital I/O levels. Connect a common ground. Use external pull-ups on both I²C lines and appropriate idle bias on released peer inputs. The protocol examples use uio[3:0]. UART uses TX and RX on lanes 0 and 1. SPI uses SCLK, MOSI, MISO and active-low select in ascending lane order. I²C uses SCL and SDA on 0 and 1. JTAG uses TCK, TMS, TDI and TDO in ascending order. Pins uio[7:4] are released.
+
+### Streaming and status pages
+
+The third hardware revision adds a two-byte transmit queue and a two-byte receive queue. Each has a single producer and a single consumer. The host sends TXPUSH (8, an unsigned byte) or RXPOP (9, zero argument) while the program keeps running. On ui[4:3], choose page 0 for the last result, 1 for status, 2 for queue status or 3 to peek at the oldest received byte. Keep the selector stable and allow the bus to settle before reading. Queue status bits [5:4] give the transmit count, [3:2] the receive count, [1] room to push and [0] a byte to pop. A full push or empty pop faults and releases the pins. Stop a streaming program with ABORT and use CLEAR to flush the queues before changing protocols.

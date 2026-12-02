@@ -36,7 +36,11 @@ wire bad_instruction =
     (op == I_RET && (imm != 0 || !link_valid)) ||
 `ifdef PPE_V2
     (op == I_BRPIN && (imm[8:6] != 0 || {1'b0, target_pc} >= length)) ||
+`ifdef PPE_V3
+    op == I_FAIL || (op == I_QUEUE && !queue_ready && queue_expired);
+`else
     op >= I_FAIL;
+`endif
 `else
     op > I_RET;
 `endif
@@ -46,7 +50,23 @@ wire branch_taken =
 `else
     1'b0;
 `endif
-wire holding = (op == I_DELAY && elapsed != imm) || (op == I_WAIT && !wait_match);
+wire forever_hold =
+`ifdef PPE_V3
+    op == I_QUEUE && !queue_ready && queue_forever;
+`else
+    1'b0;
+`endif
+wire replace_tx =
+`ifdef PPE_V3
+    tx_get;
+`else
+    1'b0;
+`endif
+wire holding =
+`ifdef PPE_V3
+    (op == I_QUEUE && !queue_ready) ||
+`endif
+    (op == I_DELAY && elapsed != imm) || (op == I_WAIT && !wait_match);
 wire legal_host_write =
     (cmd == C_CONFIG || cmd == C_DATA || append_ok || accepting_start);
 wire host_error = !reset_or_clear && !fault && host_action &&
@@ -100,7 +120,7 @@ always @(posedge clk) begin
             if (!$past(op == I_END || op == I_DRIVE || op == I_TXBIT))
                 assert($stable({drive_value, drive_enable}));
             if (!$past(op == I_SAMPLE)) assert($stable(rx));
-            if (!$past(op == I_TXBIT || op == I_TXLOAD)) assert($stable(tx));
+            if (!$past(op == I_TXBIT || op == I_TXLOAD || replace_tx)) assert($stable(tx));
             if (!$past(op == I_COUNT || op == I_LOOP)) assert($stable(count));
             if (!$past(op == I_CALL || op == I_RET)) assert($stable(link_valid));
             if (!$past(op == I_CALL)) assert($stable(return_pc));
@@ -114,9 +134,11 @@ always @(posedge clk) begin
                 else if ($past(op == I_JUMP || op == I_CALL || branch_taken ||
                                (op == I_LOOP && count > 1)))
                     assert(pc == {1'b0, $past(target_pc)});
-                else if ($past((op == I_DELAY && elapsed != imm) ||
-                               (op == I_WAIT && !wait_match)))
-                    assert(pc == $past(pc) && elapsed == $past(elapsed) + 12'd1);
+                else if ($past(holding)) begin
+                    assert(pc == $past(pc));
+                    if ($past(forever_hold)) assert(elapsed == 0);
+                    else assert(elapsed == $past(elapsed) + 12'd1);
+                end
                 else
                     assert(pc == $past(pc) + 7'd1);
                 if ($past(op == I_DRIVE)) begin
@@ -166,3 +188,6 @@ always @(posedge clk) begin
     if (history[1])
         assert(sampled == $past(pin_in[3:0], 2));
 end
+`ifdef PPE_V3
+`include "stream_properties.vh"
+`endif
