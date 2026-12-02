@@ -17,3 +17,7 @@ The original macro position produced clean route and LVS but a 0.011016 ns slow-
 ## V5 fallback
 
 At the on-grid SRAM location above, the V5 route has 41,408.2 µm² of standard cells and the same 28,127.1 µm² SRAM. Worst extracted setup and hold slack at 50 MHz are +8.059 and +0.095 ns. All ten local Tiny Tapeout prechecks passed. Current estimates of core power by workload are in the [matched power comparison](POWER.md).
+
+## V6 lead
+
+The selected V6 route retains the V5 macro position and uses the same standard flow configuration. Its locally generated GDS SHA-256 is `7a70ccaa66de3471b7eb35e7fd7db778b2e6c636af5573d887ae05dc9cb9cb7e`. Both raw reset and qualified release feed core reset. Upload the complete program after reset, even when old memory data still exists physically. The [results](RESULTS.md) report measured area and extracted timing, including the distinction between a clean layout and a functional four-state execution from power-up.

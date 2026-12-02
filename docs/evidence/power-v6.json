@@ -1,0 +1,122 @@
+{
+  "netlist_sha256": "095b2c5009257563f183e52fb4ee4bd3760eddcf2d0caf1f335fd058e2471f82",
+  "spef_sha256": "79b91dcdc4d32870ba5706d168f608314346f1c23b01be078bea6e1936ec4435",
+  "sdc_sha256": "d0e908eb3a0264aded3a31f970f410f6dc51961ea2e346a578eff1b906350872",
+  "corner": "nom_typ_1p20V_25C",
+  "liberty_sha256": {
+    "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+    "sg13cmos5l_io_typ_1p2V_3p3V_25C.lib": "024eb5be8858aca1416cf7bdccb91b25e5b1951a5ea5b242968047a2bd26d9f3",
+    "RM_IHPSG13_1P_256x16_c2_bm_bist_typ_1p20V_25C.lib": "6f4cca1ed508f879a35bdc15a9de2d027f81ec0eeec0d6c8ab27d05f5edad445"
+  },
+  "samples": 32768,
+  "profiles": {
+    "idle": {
+      "words": 1,
+      "image_sha256": "8982b0e36eb1bacbb400dea0997b13cce756d7a48dbe0b05c560a13c1973afd0",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 0,
+      "pin_changes": 0,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.0008022439433,
+      "switching_W": 0.000174628658,
+      "leakage_W": 7.061571523e-05,
+      "total_W": 0.001047488302,
+      "macro_report": [
+        " 1.492000047e-05 0.000000000e+00 4.950389609e-08 1.496950426e-05 engine.sram"
+      ]
+    },
+    "delay": {
+      "words": 2,
+      "image_sha256": "25a761b7b0f95856c5d8f78f50ef1adf229b2ba5e4d572a6bda832d8e1d7f331",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 0,
+      "pin_changes": 0,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.0008050121251,
+      "switching_W": 0.0001795902208,
+      "leakage_W": 7.061889482e-05,
+      "total_W": 0.001055221306,
+      "macro_report": [
+        " 1.526166488e-05 0.000000000e+00 4.950389609e-08 1.531116868e-05 engine.sram"
+      ]
+    },
+    "queue_wait": {
+      "words": 2,
+      "image_sha256": "db97318c66a16de4ab2539afb813f0ff3203d5c4fe6ac4664438b5cd10faf720",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 0,
+      "pin_changes": 0,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.0008000296075,
+      "switching_W": 0.000174628658,
+      "leakage_W": 7.06190549e-05,
+      "total_W": 0.001045277342,
+      "macro_report": [
+        " 1.492000047e-05 0.000000000e+00 4.950389609e-08 1.496950426e-05 engine.sram"
+      ]
+    },
+    "uart_tx": {
+      "words": 12,
+      "image_sha256": "22e0a61a20cdd2b9be382a129488e2b720780120aeaad4280b4866955e96aaf7",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 30,
+      "pin_changes": 60,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.0008092919597,
+      "switching_W": 0.0001801146864,
+      "leakage_W": 7.061840734e-05,
+      "total_W": 0.001060025068,
+      "macro_report": [
+        " 2.012625737e-05 0.000000000e+00 4.950389609e-08 2.017576116e-05 engine.sram"
+      ]
+    },
+    "spi_5mhz": {
+      "words": 19,
+      "image_sha256": "b5ca6c48af1ae39f58867b7a2991ac8168b31a3d6335c9f09590e18428c1dae0",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 2731,
+      "pin_changes": 8193,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.001265473431,
+      "switching_W": 0.0002257689339,
+      "leakage_W": 7.062072837e-05,
+      "total_W": 0.001561862999,
+      "macro_report": [
+        " 4.534107575e-04 0.000000000e+00 4.950389609e-08 4.534602631e-04 engine.sram"
+      ]
+    },
+    "addr_changing": {
+      "words": 2,
+      "image_sha256": "4adcee6f1991df992e5a4e1baf55c684fde4b8e514bcab5e98b55a6b8c6afd43",
+      "simulation_ps": 655360000,
+      "rising_edges_lane0": 0,
+      "pin_changes": 0,
+      "annotation": [
+        "vcd          9350",
+        "unannotated     0"
+      ],
+      "internal_W": 0.001511089271,
+      "switching_W": 0.000196795474,
+      "leakage_W": 7.062032091e-05,
+      "total_W": 0.001778505044,
+      "macro_report": [
+        " 7.128000143e-04 0.000000000e+00 4.950389609e-08 7.128494908e-04 engine.sram"
+      ]
+    }
+  }
+}

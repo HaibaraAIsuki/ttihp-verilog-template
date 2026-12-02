@@ -1,0 +1,264 @@
+{
+  "route": "physical-v6-raw",
+  "netlist_sha256": "095b2c5009257563f183e52fb4ee4bd3760eddcf2d0caf1f335fd058e2471f82",
+  "spef_sha256": "79b91dcdc4d32870ba5706d168f608314346f1c23b01be078bea6e1936ec4435",
+  "stages": [
+    "_4494_",
+    "_4495_"
+  ],
+  "rst_net": "selected_reset_n",
+  "only_interstage_load_path": [
+    [
+      "hold494",
+      "sg13cmos5l_dlygate4sd3_1"
+    ]
+  ],
+  "placed_origins_um": {
+    "_4494_": [
+      863.04,
+      642.6
+    ],
+    "hold494": [
+      876.0,
+      646.38
+    ],
+    "_4495_": [
+      876.0,
+      642.6
+    ]
+  },
+  "interstage_manhattan_um": 12.96,
+  "corners": [
+    {
+      "corner": "nom_fast_1p32V_m40C",
+      "pulse_fall_slew_ns": [
+        0.0186,
+        0.51636,
+        1.263,
+        2.5074
+      ],
+      "pulse_min_low_ns": [
+        0.0765991,
+        0.852051,
+        2.08496,
+        4.13818
+      ],
+      "stage": {
+        "hold_slack_ns": 0.10725371,
+        "setup_slack_ns": 19.30301476
+      },
+      "raw": {
+        "ena": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.0461602,
+              "liberty_min_low_ns": 0.11953467,
+              "reset_fall_max_ns": 0.30676508,
+              "reset_rise_min_ns": 0.31188679,
+              "calculated_min_project_pin_low_ns": 0.11441296,
+              "constrained_recovery_slack_ns": 15.60920715,
+              "constrained_removal_slack_ns": 3.78038669
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.04616927,
+              "liberty_min_low_ns": 0.1195488,
+              "reset_fall_max_ns": 0.30692673,
+              "reset_rise_min_ns": 0.31201649,
+              "calculated_min_project_pin_low_ns": 0.11445904,
+              "constrained_recovery_slack_ns": 15.60889053,
+              "constrained_removal_slack_ns": 3.78067732
+            }
+          },
+          "oe_fall_max_ns": [
+            0.87393665,
+            0.90074301,
+            0.76738119,
+            0.78647852
+          ]
+        },
+        "rst_n": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.0461602,
+              "liberty_min_low_ns": 0.11953467,
+              "reset_fall_max_ns": 0.31025076,
+              "reset_rise_min_ns": 0.30505991,
+              "calculated_min_project_pin_low_ns": 0.12472552,
+              "constrained_recovery_slack_ns": 15.61553764,
+              "constrained_removal_slack_ns": 3.77355981
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.04616927,
+              "liberty_min_low_ns": 0.1195488,
+              "reset_fall_max_ns": 0.31041193,
+              "reset_rise_min_ns": 0.30518961,
+              "calculated_min_project_pin_low_ns": 0.12477112,
+              "constrained_recovery_slack_ns": 15.61522198,
+              "constrained_removal_slack_ns": 3.7738502
+            }
+          },
+          "oe_fall_max_ns": [
+            0.87742186,
+            0.90422821,
+            0.77086639,
+            0.78996372
+          ]
+        }
+      }
+    },
+    {
+      "corner": "nom_slow_1p08V_125C",
+      "pulse_fall_slew_ns": [
+        0.0186,
+        0.51636,
+        1.263,
+        2.5074
+      ],
+      "pulse_min_low_ns": [
+        0.166321,
+        0.852051,
+        2.08496,
+        4.13818
+      ],
+      "stage": {
+        "hold_slack_ns": 0.60368228,
+        "setup_slack_ns": 18.67613411
+      },
+      "raw": {
+        "ena": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.10182371,
+              "liberty_min_low_ns": 0.280972629,
+              "reset_fall_max_ns": 0.74593067,
+              "reset_rise_min_ns": 0.7542758,
+              "calculated_min_project_pin_low_ns": 0.272627499,
+              "constrained_recovery_slack_ns": 15.34042072,
+              "constrained_removal_slack_ns": 3.92202902
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.10182662,
+              "liberty_min_low_ns": 0.280976638,
+              "reset_fall_max_ns": 0.74607706,
+              "reset_rise_min_ns": 0.75439739,
+              "calculated_min_project_pin_low_ns": 0.272656308,
+              "constrained_recovery_slack_ns": 15.34012413,
+              "constrained_removal_slack_ns": 3.92231011
+            }
+          },
+          "oe_fall_max_ns": [
+            2.10678101,
+            2.17530155,
+            1.86255646,
+            1.90360975
+          ]
+        },
+        "rst_n": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.10182371,
+              "liberty_min_low_ns": 0.280972629,
+              "reset_fall_max_ns": 0.75290298,
+              "reset_rise_min_ns": 0.75273943,
+              "calculated_min_project_pin_low_ns": 0.281136179,
+              "constrained_recovery_slack_ns": 15.33969784,
+              "constrained_removal_slack_ns": 3.92049241
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.10182662,
+              "liberty_min_low_ns": 0.280976638,
+              "reset_fall_max_ns": 0.75304985,
+              "reset_rise_min_ns": 0.75286102,
+              "calculated_min_project_pin_low_ns": 0.281165468,
+              "constrained_recovery_slack_ns": 15.33940125,
+              "constrained_removal_slack_ns": 3.92077351
+            }
+          },
+          "oe_fall_max_ns": [
+            2.1137538,
+            2.18227434,
+            1.86952925,
+            1.91058254
+          ]
+        }
+      }
+    },
+    {
+      "corner": "nom_typ_1p20V_25C",
+      "pulse_fall_slew_ns": [
+        0.0186,
+        0.51636,
+        1.263,
+        2.5074
+      ],
+      "pulse_min_low_ns": [
+        0.111847,
+        0.852051,
+        2.08496,
+        4.13818
+      ],
+      "stage": {
+        "hold_slack_ns": 0.28507024,
+        "setup_slack_ns": 19.07966995
+      },
+      "raw": {
+        "ena": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.06483623,
+              "liberty_min_low_ns": 0.180603514,
+              "reset_fall_max_ns": 0.45690107,
+              "reset_rise_min_ns": 0.47745943,
+              "calculated_min_project_pin_low_ns": 0.160045154,
+              "constrained_recovery_slack_ns": 15.51088524,
+              "constrained_removal_slack_ns": 3.83300281
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.06484173,
+              "liberty_min_low_ns": 0.180611693,
+              "reset_fall_max_ns": 0.45705462,
+              "reset_rise_min_ns": 0.47758484,
+              "calculated_min_project_pin_low_ns": 0.160081473,
+              "constrained_recovery_slack_ns": 15.51058006,
+              "constrained_removal_slack_ns": 3.83328938
+            }
+          },
+          "oe_fall_max_ns": [
+            1.29448318,
+            1.33569908,
+            1.14225721,
+            1.16857576
+          ]
+        },
+        "rst_n": {
+          "stages": {
+            "_4494_": {
+              "reset_pin_max_fall_slew_ns": 0.06483623,
+              "liberty_min_low_ns": 0.180603514,
+              "reset_fall_max_ns": 0.46189499,
+              "reset_rise_min_ns": 0.4731164,
+              "calculated_min_project_pin_low_ns": 0.169382104,
+              "constrained_recovery_slack_ns": 15.51403713,
+              "constrained_removal_slack_ns": 3.82866025
+            },
+            "_4495_": {
+              "reset_pin_max_fall_slew_ns": 0.06484173,
+              "liberty_min_low_ns": 0.180611693,
+              "reset_fall_max_ns": 0.46204805,
+              "reset_rise_min_ns": 0.47324181,
+              "calculated_min_project_pin_low_ns": 0.169417933,
+              "constrained_recovery_slack_ns": 15.5137291,
+              "constrained_removal_slack_ns": 3.82894659
+            }
+          },
+          "oe_fall_max_ns": [
+            1.2994771,
+            1.340693,
+            1.14725161,
+            1.17356968
+          ]
+        }
+      }
+    }
+  ]
+}

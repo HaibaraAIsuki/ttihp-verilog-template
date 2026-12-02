@@ -50,6 +50,34 @@ def one(rec):
         must_fail(lambda:uart_check(rows,val^1,period))
         must_fail(lambda:uart_check(rows,val,period+1))
         return 2
+    if title.startswith('Autonomous'):
+        from forward import uart_frame
+        meta=rec['evidence'];sensor='sensor' in title
+        byte0=meta['expected_sensor' if sensor else 'input_byte'];lane=2 if sensor else 0
+        got=uart_frame(rows,lane,round(50e6/meta['baud']));assert got[0]==rec['result']==byte0
+        if sensor:
+            ev=i2c_decode(rows);assert ev[-2:]==[(byte0,1),'P']
+        return 0
+    if title=='Nine-clock bus recovery':
+        edges=[rr for p,rr in zip(rows,rows[1:]) if not p.pins&1 and rr.pins&1]
+        assert len(edges)==10 and not any(v.oe&2 for v in edges[:-1]) and edges[-1].oe&2
+    if title=='Read-only NOR identification':
+        from fast_spi import edges,realized
+        x,pins=edges(rows,0);times=[r.t for r in pins]
+        assert byte([v.pins>>1&1 for v in pins[:8]],True)==0x9f
+        data=realized(rows,times,False);assert byte(data[8:],True)==rec['evidence']['identity']
+        for j in range(4):
+            k=x[j*16:j*16+16];assert all(r.t-p.t==2 for p,r in zip(k,k[1:]))
+    if title=='32-bit TAP identification':
+        st=rec['evidence']['initial_tap'];tdo=[]
+        for p,r in zip(rows,rows[1:]):
+            if not p.pins&1 and r.pins&1 and r.oe&1:
+                if st==4:tdo.append(r.pins>>3&1)
+                st=TAP[st][r.pins>>1&1]
+        assert st==1 and byte(tdo[-32:],False)==int(rec['evidence']['identity'],16)
+    if title=='Sub-cycle deselection':
+        assert rec['status']==0xa0 and rec['evidence']['stale_start_status']==0xa4 and rec['evidence']['async_emission_latch']==1
+        assert not any(r.pins&8 for r in rows) and any(r.oe&1 for r in rows)
     if title.startswith('Output release'):
         def staged(tr):
             i=next(i for i in range(1,len(tr)) if tr[i-1].oe==15 and tr[i].oe==0)

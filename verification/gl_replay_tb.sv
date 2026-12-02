@@ -31,7 +31,7 @@ module ppe_pin_replay;
                     if ((data & ~want_oe) !== (want_data & ~want_oe)) begin
                         raw_diff_cycles=raw_diff_cycles+1;
                         raw_diff_lanes=raw_diff_lanes | ((data ^ want_data) & ~want_oe);
-                        if ($test$plusargs("STRICT_RAW")) $fatal(1,"raw high-Z data mismatch at cycle %0d",cycles);
+                        if ($test$plusargs("STRICT_RAW")) $fatal(1,"raw high-Z mismatch line=%0d cycle=%0d expected=%h observed=%h",lines,cycles,{want_uo,want_data,want_oe},{uo,data,oe});
                     end
                     if ({uo,(data & oe),oe} !== {want_uo,(want_data & want_oe),want_oe})
                         $fatal(1,"line=%0d cycle=%0d expected=%h observed=%h",lines,cycles,

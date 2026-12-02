@@ -20,3 +20,5 @@ For the larger SRAM candidate, use `python3 -m tools.resident programs/uart_rx.p
 ![Actual trace of I²C STOP and release after NACK](docs/figures/i2c-nack.svg)
 
 The [253-word resident image](programs/showcase/) contains seven selectable windows. Rebuild it with `python3 -m tools.showcase --verify programs/showcase`. The [power study](docs/POWER.md) separates routed power estimates from measured FPGA memory read counts.
+
+Start with [the competition write-up](docs/ENTRY.md) for the design story, including a sensor read that produces a UART response entirely in firmware. Use the [offline workbench](programs/workbench/README.md) to supply your own pin events. The owner selected V6 as the lead candidate. The [V5 fallback](https://github.com/HaibaraAIsuki/ttihp-verilog-template/tree/c83a61123746562314bbb9c83d1f9a411365b8f9) is preserved.

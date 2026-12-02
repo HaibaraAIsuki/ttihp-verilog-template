@@ -42,10 +42,10 @@ def random_strobe(rng,byte,filtered):
     return e
 
 
-def campaign(library,rounds):
+def campaign(library,rounds,isa):
     counts=Counter();mirror=Mirror(library);rng=random.Random(0xb311ca)
     def case(label,words,events,expected,result=None,**opts):
-        r=run(words,events,mirror=mirror.tick,**opts)
+        r=run(words,events,mirror=mirror.tick,isa=isa,**opts)
         assert r.status==expected,(label,r)
         if result is not None:assert r.result==result,(label,r)
         counts[label]+=1;return r
@@ -86,6 +86,27 @@ def campaign(library,rounds):
     case('shared_low',assemble('DRIVE 1,0,1\nDELAY 5\nDRIVE 1,1,1\nEND'),{0:Event(1,0)},'done',0,od=1,bias=0)
     r=case('bad_open_drain_peer',assemble('DRIVE 1,0,1\nEND'),{0:Event(1,1)},'contention',od=1)
     assert r.contentions==1
+    if isa=='v6':
+        from experiments.forward.check_services import UartCapture
+        echo=read_image(ROOT/'programs/uart_echo.ppe',isa='v6')
+        for b in (0,1,0x55,0xaa,0x69,0x80,0x81,0xff):
+            events={0:Event(2,2)};n=16
+            for bit in [0]+[(b>>k)&1 for k in range(8)]+[1]:
+                events[n]=Event(2,bit*2);n+=rng.randrange(426,442)
+            cap=UartCapture(0)
+            def see(j,high,s):
+                if high:cap.see(j+1,s.out|(s.oe<<8))
+            r=case('autonomous_uart',echo,events,'done',b,data=b^0xd3,limit=10000,sink=see)
+            cap.check(b,434,r.cycles)
+        p=ROOT/'programs/workbench'
+        cap=UartCapture(2)
+        def see_sensor(j,high,s):
+            if high:cap.see(j+1,s.out|(s.oe<<8))
+        r=case('autonomous_sensor_uart',read_image(ROOT/'programs/sensor_uart.ppe',isa='v6'),read_events(p/'sensor_b6.csv'),
+               'done',0xb6,data=0x27,od=3,limit=15000,sink=see_sensor)
+        cap.check(0xb6,434,r.cycles)
+    else:
+        case('later_opcode_rejected',[0xa101,0],{},'fault')
     mirror.d.close();print('PASS workbench RTL differential',dict(counts),'total',sum(counts.values()),'matched edges',mirror.edges)
     return counts,mirror.edges
 
@@ -115,9 +136,10 @@ def cli():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--library',type=Path,default=Path('runs/verification/suite-v5/v5/engine/engine.so'))
+    p.add_argument('--library',type=Path,default=Path('runs/verification/suite-v6/v6/engine/engine.so'))
+    p.add_argument('--isa',choices=['v5','v6'],default='v6')
     p.add_argument('--rounds',type=int,default=256)
-    a=p.parse_args();campaign(a.library,a.rounds);cli()
+    a=p.parse_args();campaign(a.library,a.rounds,a.isa);cli()
 
 
 if __name__=='__main__':main()

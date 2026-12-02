@@ -82,3 +82,13 @@ python3 -B -m tools.showcase --verify programs/showcase
 [The configurable byte program](../tools/spi_burst.py) supports modes 0–3. At 50 MHz, half-periods of 25, 10, 5 and 3 clocks correspond to 1, 2.5, 5 and 8.33 MHz inside an active transfer. A two-clock half-period makes a 12.5 MHz burst by unrolling the byte. It uses 42 program words versus 18 for the five-clock compact program. The external device must deliver data on time. A separately clocked USB host does not sustain these byte rates through its control port.
 
 [The read-only serial NOR example](spi_nor_id.ppe) holds CS low across an entire 0x9F identification command and three response bytes. The program places the first two response bytes in the FIFO and the third in the result register. It requires empty queues at START and does not write, erase, or configure a device. See [Winbond's Read JEDEC ID description](https://www.winbond.com/upload/technical-support/f0f72951-b845-42ea-9010-faaeab26872f.pdf#page=47). The target used here is an FPGA logic model. The board's actual configuration flash was never contacted. At the 12.5 MHz profile, adding a single 20 ns return delay made the nonconstant NOR identification cases fail. Select a lower clock for a slower device and validate board-level timing.
+
+## V6 autonomous services
+
+| Source | Inputs and outputs | Host intervention |
+|---|---|---|
+| [UART echo](uart_echo.ppe) | 8N1 input on lane 1, reply on lane 0 | One START per request. A missing start, invalid start midpoint or bad stop faults. |
+| [I²C sensor report](sensor_uart.ppe) | Repeated-START register read at 400 kHz on lanes 0–1, then a 115,200-baud frame on lane 2 | Stage a register and issue START. No host intervention between the two protocols. |
+| [Persistent UART echo](uart_service.ppe) | 8N1 at 115,200 baud. Separate RX and TX lanes, request followed by response. | One START arms the service. Wait for the reply and turnaround before sending the next request. False starts and invalid stop levels yield no reply. REQUEST asks the program to finish at a checkpoint. |
+
+Use `python3 -m tools.resident` to build these files. They require V6 for TXFROMRX. Only the host and selected program decide pin roles.

@@ -11,7 +11,7 @@ def sha(p):
 
 def measurements(root):
     res={};devices={}
-    for build in ('v4d','v5','v6','v4d-block','v5-block','v4d-probe','v5-probe','v4d-fixture','v5-fixture','v6-fixture'):
+    for build in ('v4d','v5','v6','v4d-block','v5-block','v4d-probe','v5-probe','v4d-fixture','v5-fixture','v6-fixture','v6-guard','v6-guard-devices','v6-guard-traffic','v6-short-pulse','v6-guard-pulse','v6-valid','v6-valid-devices','v6-valid-traffic','v6-half-old','v6-half-valid','selected-build01'):
         p=root/build
         if not (p/'board.bit').exists():continue
         cells=json.loads((p/'board.json').read_text())['modules']['board']['cells']
@@ -55,13 +55,45 @@ def measurements(root):
              'nor_recognized_command':159,'nor_rejected_commands':[0,5],
              'nor_rates':[{'half_clocks':t,'output_delay_registers':l,'matched_ids':v[0],'valid_requests':v[1]} for (t,l),v in sorted(rates.items())],
              'idcode_cases':len(gaps),'starting_tap_states':sorted(ids),'longest_backpressure_gap_clocks_range':[min(gaps),max(gaps)]}
-    for name in ('v4d-fixture','v5-fixture','v6-fixture'):
+    for name in ('v4d-fixture','v5-fixture','v6-fixture','v6-guard-devices','v6-valid-devices'):
         path=root/name/'showcase-confirm/tests.ndjson'
         if not path.exists():continue
-        rows=[json.loads(l) for l in path.open()];assert all(r['ok'] for r in rows)
+        rows=[r for l in path.open() if (r:=json.loads(l))['name'].startswith('showcase/')];assert all(r['ok'] for r in rows)
+        if not rows:continue
         upload=rows[0]
         res.setdefault('showcase',{})[name]={'loaded_words':upload['words'],'crc':upload['crc'],
               'image_sha256':upload['sha256_msb_first_words'],'host_frames':upload['upload_frames'],'upload_count':1,
               'completed_window_cases':len(rows)-1,'per_role':dict(Counter(r['protocol'] for r in rows[1:])),
               'source_evidence_sha256':sha(path)}
+    records=root/'v5/uart-ppm/tests.ndjson'
+    if records.exists():
+        bands={}
+        for r in map(json.loads,records.open()):
+            assert r['ok']
+            k=(r['baud'],r['requested_width_permille'],r['realized_bit_clocks'])
+            x=bands.setdefault(k,Counter());x[r['outcome']]+=1
+        res['uart_bit_width_sweep']={'trace_sha256':sha(records),'conditions':'One 8N1 frame followed by high idle. Fixed-width digital partner at the nominal 50 MHz board clock. Each point tests 256 payloads. A positive offset means longer transmitted bits.',
+            'points':[{'baud':baud,'requested_width_permille':p,'actual_bit_clocks':t,**dict(counts)}
+                      for (baud,p,t),counts in sorted(bands.items())]}
+    values=root/'v5/all-byte-values/tests.ndjson'
+    if values.exists():
+        roles={}
+        for r in map(json.loads,values.open()):
+            assert r['ok'];roles.setdefault(r['role'],set()).add(r['tx'])
+        res['byte_value_sweep']={'trace_sha256':sha(values),'distinct_values_per_case_family':{k:len(v) for k,v in roles.items()},
+             'coverage':'Each family exercised every possible one-byte value. Independent paired values were tx XOR A5. This is not the Cartesian product of both bytes.'}
+    for label,kind,suite in [('unguarded_USB','v6-short-pulse','phase-sweep'),('guarded_USB','v6-guard-pulse','phase-sweep'),
+                            ('unguarded_half','v6-half-old','half'),('raw_qualified_half','v6-half-valid','half')]:
+        p=root/kind/suite/'tests.ndjson'
+        if not p.exists():continue
+        groups={}
+        for r in map(json.loads,p.open()):
+            if not r['ok']:continue
+            k=(r['event'],r.get('phase',str(r.get('adapter_divider'))))
+            g=groups.setdefault(k,dict(event=k[0],injection_phase_or_divider=k[1],tests=0,emissions=0,
+                                          old_image_invalidated=0,synchronous_observer_saw_pulse=0,
+                                          nominal_pulse_ns=r.get('nominal_pulse_ns',r.get('inferred_pulse_ns'))))
+            g['tests']+=1;g['emissions']+=r['async_emission_latch'];g['old_image_invalidated']+=r['reset_detected']
+            g['synchronous_observer_saw_pulse']+=bool(r['sampled_pulse_widths'])
+        res.setdefault('reset_and_deselect',{})[label]=dict(local_controls=True,raw_evidence_sha256=sha(p),groups=list(groups.values()))
     return res

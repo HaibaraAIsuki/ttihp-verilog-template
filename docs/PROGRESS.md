@@ -45,3 +45,17 @@ The RC test fixture first applied a supposedly temporary clamp longer than the f
 ## V5 memory activity
 
 The integrated V5 core SHA-256 is `bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724`. The only change to the normal program contract is internal. Held words remain available from the SRAM output latch without another read. The local GDS passed all ten TT prechecks, and its extracted netlist passed the ten public-pin tests with Tiny Tapeout Icarus 13 and cocotb 2.0.1. Native V5 and V4d generated identical public traces over 783,792 clocks across four long captures, including a 411,242-clock seven-program session. Strict replay of the same vectors also passed against the V5 routed netlist. The complete January competition entry is still subject to owner review.
+
+## V6 candidate and four-state reset regression
+
+The owner selected V6 as lead with V5 held at c83a61123746. V6 core SHA-256 is `fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae`. The preferred wrapper hash is `da73fd4e05c50aca8ed6edb9781bfd35f3a6db2ea08947bf755b1a98130a4938`. The experimental core and retained historical sources are not listed as extra top-level ASIC sources in info.yaml.
+
+| Local trial | Distinguishing observation | Disposition |
+|---|---|---|
+| Original V6, unguarded wrapper | One slow-corner SRAM output exceeded 0.064 pF. All old legal opcode cases stayed compatible in the binary equivalence checks. | Keep as a diagnosed experiment. |
+| V6 with moved SRAM and more repair margin | Corrected capacitance and timing. Five strict functional traces passed on two four-state simulators. It still requires select loss to span an active clock to revoke the context. | Additional fallback. |
+| First two-stage guarded wrapper | All three timing corners and output-enable masking passed. All twelve gate simulations failed. In the mapped four-state simulation, word-count bit 1 and CRC bits remained unknown through reset. A binary register-equivalence proof cannot rule this out. | Reject this layout. |
+| Separate word-count process | The three-word checksum was still unknown in functional gates; changing just the count update did not qualify it. | Reject this layout. |
+| Raw reset jointly gated with qualified release | The 276-word cold-start, checksum and execution test passed. All twelve Icarus 13 port-level simulations then passed on the mapped netlist and again after routing. The initial 10 ns FPGA fixture pulses and digital limits are recorded separately. | Preferred V6 build. |
+
+The single-run full-circuit UART service campaign used `python3 -m verification.uart_service` against the corresponding Verilator Tiny Tapeout top. Seeds 41209/41210 produced 704 challenged intervals and 59,319,124 engine clocks across two rates. The independent peer checked all 512 replies and 192 deliberately ignored malformed requests or pulses. No host frame was sent between the first START and final REQUEST at each rate. See [results](RESULTS.md).

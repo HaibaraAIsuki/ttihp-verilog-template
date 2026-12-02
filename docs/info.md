@@ -2,7 +2,7 @@
 
 PPE-1 is a programmable digital protocol engine. A host can upload 256 16-bit instruction words after power-up. One sequencer controls four pins, takes timed samples and exchanges bytes with the host. One SRAM image can contain several programs. The host selects where each program starts and ends. Instructions define the protocol and its timing.
 
-The example clock is 50 MHz. UART, SPI, I²C, JTAG and a 1-Wire single-device ROM read have software examples. Each covers the roles and modes named in the project documentation. Two entries in each byte queue decouple the host from transfers in progress. New pin sequences can be assembled without changing this chip.
+The example clock is 50 MHz. UART, SPI, I²C, JTAG and a 1-Wire single-device ROM read have software examples. Each covers the roles and modes named in the project documentation. Two entries in each byte queue decouple the host from transfers in progress. V6 firmware can read an I²C register, release the bus, and send the returned value on a third pin as a UART frame without an intervening host command. New pin sequences can be assembled without changing this chip.
 
 ## How to test
 

@@ -249,6 +249,52 @@
         "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
         "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
       }
+    },
+    "v6": {
+      "bit_sha256": "fb8557e8daff2d041ef12edbc61aec7b19617c0bed316b7151ba10403de2270d",
+      "rtl_and_constraints": {
+        "experiments/forward/ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+        "experiments/v3/project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v6-guard": {
+      "bit_sha256": "d4a17088167792ed2970c1094454e5f0f7949148b60d63e540a5a97ba154f849",
+      "rtl_and_constraints": {
+        "experiments/forward/ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+        "experiments/reset_guard/project.v": "677c16568bb48c1a0cb7a0ac80fdfe19a4124933024c915fb1550557cb84e697",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
+    },
+    "v6-guard-devices": {
+      "bit_sha256": "70c875c19c6c2b9cc0c115bfc59044c389340790399d9b94ffbe8e8eb8832af1",
+      "rtl_and_constraints": {
+        "experiments/forward/ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+        "experiments/reset_guard/project.v": "677c16568bb48c1a0cb7a0ac80fdfe19a4124933024c915fb1550557cb84e697",
+        "experiments/filter/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+        "fpga/serial_master.v": "4f88330df1439d6fb823f68dd78fc07060498c32ad520b0167854489ae501e3a",
+        "fpga/peer.v": "01b586743497c7a0a0005cc1225c8fe4aca28e64ea35f73c564a639a869b58a3",
+        "fpga/onewire_target.v": "cb1278b2318ac3d1c1fbe560e098bb1e56f13f21d5468ffa1868cfe014d63424",
+        "fpga/peripheral.v": "162aaf8a486765ba421150b9b694e6d7c67da461f070823f3b94cb9f4e434d52",
+        "fpga/harness.v": "dd23eb48e5a249847e0ea8e6d6f89edcc209bed8d6be55ec05fd4d8138aa1371",
+        "fpga/board.v": "560dcd451b0d939d76efb09a4057ac40c8c1f4158635a61882cb59d77c1c3fd9",
+        "fpga/lab_devices.v": "9686a8e74cea2b49948cbfb6b5dd146dd5685c3474a6b9eecc9f093dfd70bef2",
+        "experiments/receiver/board.xdc": "90b42b175745a3c32c1d693fc1ed9e372a3974ab216c066df6008b8433f866af"
+      }
     }
   },
   "passive_survey": {
@@ -1183,6 +1229,22 @@
     },
     {
       "build": "v5",
+      "run": "all-byte-values",
+      "seed": 598,
+      "passed": 3328,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:47:11Z",
+      "finish_utc": "2026-12-02T19:47:49Z",
+      "raw_summary_sha256": "3afdae996f1e28243592ef42197c4f85fa74579eb9d5d98dbcd68304bdb69343",
+      "evidence_sha256": "07fb896c75a0a384f7cd5eb59a2d1af9f814d8cf83fa2a7b6e2b4663f00bd453",
+      "families": {
+        "all_bytes": 3328
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5",
       "run": "crc-exhaustive",
       "seed": 24229,
       "passed": 4097,
@@ -1239,6 +1301,37 @@
         "usb_spi": 40,
         "usb_spike": 60,
         "usb_uart": 40
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v5",
+      "run": "soak01",
+      "seed": 131685,
+      "passed": 21844,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:45:12+00:00",
+      "finish_utc": "2026-12-02T19:50:40+00:00",
+      "raw_summary_sha256": "d6d9e845b21f36cac35f4c083b298de7867f9f9a16c0db99962705d556a30373",
+      "epochs": 8,
+      "last_complete_epoch_utc": "2026-12-02T19:50:40+00:00",
+      "stop_on_error": false,
+      "frozen_script_manifest_sha256": "31ddaf1d1f0b8c47c26c30dd791c70b71ba25c2a0a7999c9da922f6142e9e0e9",
+      "fixture_status_on_exit": "0xc5a1a000"
+    },
+    {
+      "build": "v5",
+      "run": "uart-ppm",
+      "seed": 2695,
+      "passed": 6656,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:46:11Z",
+      "finish_utc": "2026-12-02T19:46:53Z",
+      "raw_summary_sha256": "5404f12c964a32b74659776b8093e74105c93d8a98be391f9a123770354a3bf1",
+      "evidence_sha256": "cd67d529eba00a85f203c509de993b0de9dd54b16444b8ea11f5259cefa07963",
+      "families": {
+        "uart_clock_error": 6656
       },
       "failures": [],
       "suite_exception": null
@@ -1329,15 +1422,144 @@
       },
       "failures": [],
       "suite_exception": null
+    },
+    {
+      "build": "v6",
+      "run": "forward-new",
+      "seed": 24833,
+      "passed": 140,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:44:19Z",
+      "finish_utc": "2026-12-02T19:44:39Z",
+      "raw_summary_sha256": "86592e4b29b8a8a5375ce4750efcb488894935ddfd1383e5f13142835f5ff126",
+      "evidence_sha256": "7440fd74f0de1ffec824ad60b450012f3d7d78348f0383fff6466946a96e39e3",
+      "families": {
+        "autonomous_sensor": 80,
+        "autonomous_uart": 60
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v6",
+      "run": "qualify",
+      "seed": 20481,
+      "passed": 2283,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:44:44Z",
+      "finish_utc": "2026-12-02T19:45:12Z",
+      "raw_summary_sha256": "7d51a2bfdd4b3c428cbbd075d4fa2b52d646685dc9cfb1fca38ed0b087c8e90d",
+      "evidence_sha256": "8cbef3b73868368327bf981b330d95d66a8ea2a5ba01b9caef2f1cff2e39d492",
+      "families": {
+        "bus_clear": 72,
+        "disturb": 36,
+        "fast_jedec": 30,
+        "fast_spi": 384,
+        "fifo": 26,
+        "filter": 100,
+        "host": 26,
+        "i2c": 54,
+        "i2c_target": 64,
+        "jtag": 56,
+        "jtag_setup": 84,
+        "margin": 133,
+        "mixed": 32,
+        "onewire": 16,
+        "pad_release": 110,
+        "pulse": 12,
+        "resident": 141,
+        "seal": 24,
+        "spi": 40,
+        "spi_target": 40,
+        "stop_rise": 192,
+        "stream": 32,
+        "system": 5,
+        "tap": 128,
+        "tap_pause": 28,
+        "tdo_aperture": 200,
+        "uart": 54,
+        "usb_i2c": 24,
+        "usb_spi": 40,
+        "usb_spike": 60,
+        "usb_uart": 40
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v6-guard",
+      "run": "qualify",
+      "seed": 48859,
+      "passed": 2399,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:50:41Z",
+      "finish_utc": "2026-12-02T19:51:27Z",
+      "raw_summary_sha256": "0a967af34bbf36695d9432a3e3a0b59dc474593973f8663ca44567ec47ca2cad",
+      "evidence_sha256": "40d2b40551341a9d314a200e3b135ad3a2c707fafd9843279ba61889c9edfc27",
+      "families": {
+        "autonomous_sensor": 64,
+        "autonomous_uart": 52,
+        "bus_clear": 72,
+        "disturb": 36,
+        "fast_jedec": 30,
+        "fast_spi": 384,
+        "fifo": 26,
+        "filter": 100,
+        "host": 26,
+        "i2c": 54,
+        "i2c_target": 64,
+        "jtag": 56,
+        "jtag_setup": 84,
+        "margin": 133,
+        "mixed": 32,
+        "onewire": 16,
+        "pad_release": 110,
+        "pulse": 12,
+        "resident": 141,
+        "seal": 24,
+        "spi": 40,
+        "spi_target": 40,
+        "stop_rise": 192,
+        "stream": 32,
+        "system": 5,
+        "tap": 128,
+        "tap_pause": 28,
+        "tdo_aperture": 200,
+        "uart": 54,
+        "usb_i2c": 24,
+        "usb_spi": 40,
+        "usb_spike": 60,
+        "usb_uart": 40
+      },
+      "failures": [],
+      "suite_exception": null
+    },
+    {
+      "build": "v6-guard-devices",
+      "run": "showcase-confirm",
+      "seed": 48859,
+      "passed": 445,
+      "failed": 0,
+      "start_utc": "2026-12-02T19:51:27Z",
+      "finish_utc": "2026-12-02T19:51:57Z",
+      "raw_summary_sha256": "818caa9cb3fb7a8d08339262d8936be09915d923caef93e48c21557571fa2c62",
+      "evidence_sha256": "7835323084755204a9697bed7f7b545b711d023d14e34968ce9c6da6273290be",
+      "families": {
+        "idcode": 48,
+        "nor": 252,
+        "showcase": 145
+      },
+      "failures": [],
+      "suite_exception": null
     }
   ],
   "checkpoints": {
     "file": "epochs.csv",
-    "sha256": "6605b6e6c313819c00c7bd56ecfb3fd174e29a7c490ffbdc06266e67d92c3703",
-    "count": 54
+    "sha256": "bd3b0101c3ec1664464f8f927058e4327527d866cc661b7aeb7b6598a2d7a3e2",
+    "count": 62
   },
   "extended_evidence": {
     "file": "protocol-margins.json",
-    "sha256": "9d34ce208ac17db4a0a292aec7d7fb2c155a95e92545c9dd4005e430d6554c39"
+    "sha256": "a56d29b8751d57628daf3040156efde7d6063b5b946dc2a18f9cf9dc6d300c58"
   }
 }

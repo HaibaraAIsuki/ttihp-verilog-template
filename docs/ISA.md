@@ -1,6 +1,6 @@
 # PPE-1 instruction set and host interface
 
-This document specifies the V5 candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
+This document specifies the V6 competition candidate. The owner selected V6 as the lead and V5 as a fallback. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
 
 ## Instruction effects
 
@@ -17,6 +17,7 @@ An instruction normally takes one rising edge. Timed operations below count thei
 | EXPECT lane,level | 8000 + level[2] + lane[1:0] | Mismatch faults. |
 | JUMP target | 90tt | Set PC to the target. |
 | TXIMM byte / TXRELOAD | A0nn / A100 | Replace TX with a literal or the staged host byte. |
+| TXFROMRX | A101 | On the issue edge, copy the pre-edge 8-bit RX value to TX. This consumes one clock and leaves RX, the FIFOs and GPIO unchanged. V5 treats this word as illegal. |
 | CALL target / RET | B0tt / C000 | One saved return PC. Nested calls, a return without CALL, or a return address outside the window fault. |
 | BRPIN lane,level,target | Dxxx, lane [11:10], level [9], zero [8], target [7:0] | Branch on a pin. The target is validated even if the branch will fall through. |
 | FAIL / CHECKPOINT | E000 / E001 | FAIL faults. CHECKPOINT releases all lanes, publishes RX and sets DONE only when STOP was requested, including on the same edge. Otherwise it advances. |
@@ -53,3 +54,12 @@ Read page 0 for the most recent completed RX result; page 1 for A0 idle, A1 runn
 CRC-16/CCITT-FALSE uses seed FFFF, polynomial 1021, no reflection or final XOR. Process the high byte of each instruction first. Sealing is optional in hardware and enabled by the checked driver. It protects the uploaded data from accidental errors, excluding runtime control and payloads. The image and host are trusted.
 
 The host and assembler live in [tools](../tools/README.md). The ordinary six-bit assembler targets the compatible 64-word subset. Use [the resident linker](../tools/resident.py) for up to 256 words, relocation and CHECKPOINT. Earlier encoding notes are in the [planning archive](history/early-ISA.md).
+
+
+## Choosing an instruction version
+
+Use `python3 -m tools.resident programs/uart_echo.ppe programs/sensor_uart.ppe --hex image.hex --map windows.json` for the V6 resident image. Add `--isa v5` when targeting the fallback. The older legal words retain their encoding. The one-byte UART echo and I²C register-to-UART bridge need no host transfers between START and DONE. The persistent [UART service](../programs/uart_service.ppe) handles separate request/response transactions in a loop until a CHECKPOINT observes REQUEST.
+
+## Selection and restart
+
+Hold reset low for several running system clocks after power-up or selection. The V6 wrapper clears two release stages when either selection or reset goes low. A qualified enable requires two rising clock edges after both inputs return high. The raw input and qualified stage jointly isolate the engine and its pin enables. The engine sees reset on those recovery edges. Supply idle-high CS, reload the image and reapply configuration before START. A normal host PARK retains the loaded image. Actual shuttle power loss never permits RAM retention to be assumed. Digital simulations of subclock pulses do not specify the analog minimum pulse at a package pin.

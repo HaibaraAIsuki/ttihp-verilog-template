@@ -448,3 +448,68 @@ async def i2c_stop_requires_actual_high(dut):
             assert stop_at is not None and stop_at>=clamp_at+hold
             assert completed_at-stop_at>=65
         else: assert stop_at is None
+
+
+@cocotb.test()
+async def forward_received_byte_on_the_wire(dut):
+    """The host starts each transaction with a deliberately wrong staged byte."""
+    from tools.resident import link
+    image, _ = link([("echo", (Path(__file__).resolve().parents[1] /
+                               "programs/uart_echo.ppe").read_text())])
+    assert len(image) == 22 and image.count(0xa101) == 1
+    h = await reset(dut)
+    samples_per_bit = 434
+    for byte, valid_stop in ((0x00, True), (0xff, True), (0xa6, True),
+                             (0x59, True), (0xff, False)):
+        dut.uio_in.value = 255
+        n = await stage(h, image, data=byte ^ 255)
+        t0 = tx_start = None
+        high = 1
+        decoded = []
+        frame = [0] + [(byte >> i) & 1 for i in range(8)] + [int(valid_stop)]
+
+        def peer(t, oe, raw):
+            nonlocal t0, tx_start, high
+            assert not oe & 0xfe
+            if t0 is None and int(dut.uo_out.value) == 0xa1:
+                t0 = t + 19
+            rx = 1
+            if t0 is not None and 0 <= t-t0 < len(frame)*samples_per_bit:
+                rx = frame[(t-t0)//samples_per_bit]
+            tx = raw & 1 if oe & 1 else 1
+            if high and not tx and tx_start is None:
+                tx_start = t
+            if tx_start is not None:
+                delta = t - tx_start
+                if delta % samples_per_bit == samples_per_bit//2 and len(decoded) < 10:
+                    decoded.append(tx)
+            high = tx
+            return 0xfc | (rx << 1) | tx
+
+        assert await bus_transaction(h, n, peer, maximum=12000) == (0xa2 if valid_stop else 0xa4)
+        if valid_stop:
+            assert decoded == frame and await h.read_result() == byte
+        else:
+            assert tx_start is None and not decoded
+
+
+@cocotb.test()
+async def deselect_between_clock_edges_invalidates_the_image(dut):
+    """A pulse wholly between two active edges must quarantine the old image."""
+    h = await reset(dut)
+    for control in (dut.ena, dut.rst_n):
+        await h.load([0x2111, 0x9001])
+        assert int(dut.uio_oe.value) == 1
+        await FallingEdge(dut.clk)
+        await Timer(1, unit="ns")
+        control.value = 0
+        await Timer(4, unit="ns")
+        assert not int(dut.uio_oe.value)
+        control.value = 1
+        await Timer(3, unit="ns")
+        assert not int(dut.uio_oe.value)
+        await h.level(1, dwell=10)
+        h.check_status(0xa0)
+        await h.send(5, 2)
+        h.check_status(0xa4)
+        assert not int(dut.uio_oe.value)

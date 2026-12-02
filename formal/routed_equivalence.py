@@ -76,13 +76,16 @@ def cut(out):
     both={}
     for side in ('gold','gate'):
         m=json.loads((out/f'{side}.json').read_text())['modules'][side]
-        dff={}; names={}
+        dff={}; names={}; resets={}
         for k,x in m['cells'].items():
-            if x['type']=='$_DFF_P_':
+            if x['type'] in ('$_DFF_P_','$_DFF_PN0_','$_DFF_PP0_'):
                 c=x['connections']
                 require(c['C']==m['ports']['clk']['bits'],f'{k} has an unpaired clock')
                 require(len(c['Q'])==len(c['D'])==1 and c['Q'][0] not in dff,'Invalid state bit')
                 dff[c['Q'][0]]=c['D'][0]
+                if x['type']!='$_DFF_P_':
+                    require(len(c['R'])==1,'Invalid asynchronous reset')
+                    resets[c['Q'][0]]=(c['R'][0],x['type']=='$_DFF_PP0_')
             else:
                 require(x['type'] in COMB,f'Unknown residual cell: {x["type"]}')
         for data in (m['netnames'],m['ports']):
@@ -93,7 +96,7 @@ def cut(out):
             p=m['ports']['engine.sram.'+n]
             require(len(p['bits'])==width and p['direction']==('input' if n=='A_DOUT' else 'output'),
                     f'Incomplete exposed memory interface {side}/{n}')
-        both[side]=(m,dff,names)
+        both[side]=(m,dff,names,resets)
     g,h=both.values(); mapping={}; inverse={}; labels={}
     for n in sorted(g[2].keys()&h[2].keys(),key=lambda name:(not name.startswith('engine.'),name)):
         a,b=g[2][n],h[2][n]
@@ -101,14 +104,41 @@ def cut(out):
         mapping[a]=b;inverse[b]=a;labels.setdefault(a,n)
     require(len(mapping)==len(g[1])==len(h[1]) and len(mapping)>0,'Incomplete register bijection')
     order=sorted(mapping,key=lambda b:labels[b])
-    records=[dict(i=i,name=labels[b],gold=b,gate=mapping[b]) for i,b in enumerate(order)]
+    require(all((b in g[3])==(mapping[b] in h[3]) for b in order),'Mismatched asynchronous resets')
+    records=[dict(i=i,name=labels[b],gold=b,gate=mapping[b],async_clear=(b in g[3])) for i,b in enumerate(order)]
     (out/'state-map.json').write_text(json.dumps(records,indent=2)+'\n')
     cuts={}
-    for side,(module,dff,names) in both.items():
+    for side,(module,dff,names,resets) in both.items():
         m=copy.deepcopy(module)
-        m['cells']={k:c for k,c in m['cells'].items() if c['type']!='$_DFF_P_'}
+        m['cells']={k:c for k,c in m['cells'].items() if c['type'] not in ('$_DFF_P_','$_DFF_PN0_','$_DFF_PP0_')}
         ids=order if side=='gold' else [mapping[b] for b in order]
-        for port,direction,bits in [('CUT_STATE','input',ids),('CUT_NEXT','output',[dff[i] for i in ids])]:
+        # An asserted asynchronous reset both clears Q without a clock and
+        # overrides D at a clock. Normal flops hold on such an event. Observe
+        # the actual reset source as well as both complete transition types.
+        nexts=[dff[i] for i in ids]; async_reset=[]; async_q=[]
+        new=max(b for v in m['netnames'].values() for b in v['bits'] if isinstance(b,int))+1
+        for j,i in enumerate(ids):
+            if i not in resets:continue
+            reset,positive=resets[i]
+            if positive:
+                name=f'$cut_reset_invert_{j}'
+                m['cells'][name]={'hide_name':0,'type':'$_NOT_','parameters':{},'attributes':{},
+                    'port_directions':{'A':'input','Y':'output'},'connections':{'A':[reset],'Y':[new]}}
+                m['netnames'][name+'_out']={'hide_name':0,'bits':[new],'attributes':{}}
+                reset=new; new+=1
+            async_reset.append(reset)
+            for k,v in [('clk',dff[i]),('event',i)]:
+                name=f'$cut_clear_{k}_{j}'
+                m['cells'][name]={'hide_name':0,'type':'$_AND_','parameters':{},'attributes':{},
+                    'port_directions':{'A':'input','B':'input','Y':'output'},
+                    'connections':{'A':[reset],'B':[v],'Y':[new]}}
+                m['netnames'][name+'_out']={'hide_name':0,'bits':[new],'attributes':{}}
+                if k=='clk':nexts[j]=new
+                else:async_q.append(new)
+                new+=1
+        ports=[('CUT_STATE','input',ids),('CUT_NEXT','output',nexts)]
+        if async_reset:ports.extend([('CUT_ASYNC_RESET_N','output',async_reset),('CUT_ASYNC_Q','output',async_q)])
+        for port,direction,bits in ports:
             m['ports'][port]={'direction':direction,'bits':bits}
             m['netnames'][port]={'hide_name':0,'bits':bits,'attributes':{}}
         cuts[side]=m
@@ -127,7 +157,10 @@ def run_exact(out,cuts,timeout,negative):
     if not negative:return
     # Inject errors after lowering the real routed circuit. No assumptions are
     # changed. Each counterexample must be found, serialized and retained.
-    for test,port in [('wrong_gpio_enable','uio_oe'),('wrong_write_address','engine.sram.A_ADDR'),('wrong_next_state','CUT_NEXT')]:
+    mutations=[('wrong_gpio_enable','uio_oe'),('wrong_write_address','engine.sram.A_ADDR'),('wrong_next_state','CUT_NEXT')]
+    if 'CUT_ASYNC_RESET_N' in cuts['gate']['ports']:
+        mutations.extend([('wrong_guard_reset','CUT_ASYNC_RESET_N'),('wrong_async_q','CUT_ASYNC_Q')])
+    for test,port in mutations:
         m=copy.deepcopy(cuts['gate'])
         all_ids=[bit for obj in m['netnames'].values() for bit in obj['bits'] if isinstance(bit,int)]
         new=max(all_ids)+1; old=m['ports'][port]['bits'][0]
@@ -214,9 +247,10 @@ def main():
     run_exact(out,cuts,a.timeout,a.negative)
     relational(out,cuts,names,count_,a.timeout)
     version=subprocess.check_output(['yosys','-V'],text=True).strip()
-    evidence=dict(yosys=version,state_bits=count_,sram_ports=RAM_PORTS,transition='proved for every binary state and input',
+    async_count=len(cuts['gold']['ports'].get('CUT_ASYNC_Q',{}).get('bits',[]))
+    evidence=dict(yosys=version,state_bits=count_,async_clear_bits=async_count,sram_ports=RAM_PORTS,transition='proved for every binary state and input',
         startup='two consecutive reset edges, independently arbitrary initial state and macro word',
-        inactive_fifo_bytes='permitted to differ for all subsequent steps',negative_controls=3 if a.negative else 0,
+        inactive_fifo_bytes='permitted to differ for all subsequent steps',negative_controls=(5 if async_count else 3) if a.negative else 0,
         inputs_sha256=inputs)
     (out/'results.json').write_text(json.dumps(evidence,indent=2)+'\n')
     print(f'PASS {count_} next-state bits, public outputs, {len(RAM_PORTS)} memory ports, independent power-up and FIFO induction')

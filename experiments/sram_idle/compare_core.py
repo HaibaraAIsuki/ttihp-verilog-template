@@ -18,7 +18,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--reference',type=Path,default=ROOT/'experiments/pad_release/ppe_engine.v')
     p.add_argument('--candidate',type=Path,default=ROOT/'experiments/sram_idle/ppe_engine.v')
-    p.add_argument('--project',type=Path,default=ROOT/'src/project.v')
+    p.add_argument('--project',type=Path,default=ROOT/'experiments/v3/project.v')
     p.add_argument('--filter',type=Path,default=ROOT/'src/ppe_sample_filter.v')
     p.add_argument('--output',type=Path,default=ROOT/'runs/engine/v5-transition')
     a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)

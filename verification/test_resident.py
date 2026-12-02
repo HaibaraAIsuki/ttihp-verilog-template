@@ -18,6 +18,16 @@ class LinkingAndTransport(unittest.TestCase):
         for bad in [[],[("x","END"),("x","END")],[("a","CALL 1"),("b","END")],[("x","END\n"*257)],[("x","JUMP after\nEND\nafter:")]]:
             with self.assertRaises(AssemblyError): link(bad)
 
+    def test_forward_version_and_backwards_compatibility(self):
+        words, windows = link([("echo", "TXFROMRX\nEND")], isa="v6")
+        self.assertEqual(words, [0xa101, 0])
+        self.assertEqual(windows, {"echo": {"first": 0, "last": 1}})
+        for isa, program in [("v5", "TXFROMRX"), ("v6", "TXFROMRX 0"), ("v7", "END")]:
+            with self.assertRaises(AssemblyError):
+                link([("program", program)], isa=isa)
+        program = [("legacy", "COUNT 2\nLOOP 0\nEND")]
+        self.assertEqual(link(program), link(program, isa="v5"))
+
     def test_crc_single_bit_errors_and_byte_order(self):
         rng=random.Random(0x29b1)
         # Verify every single-bit perturbation of this complete 256-word image.

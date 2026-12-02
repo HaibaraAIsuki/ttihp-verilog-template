@@ -61,14 +61,19 @@ def read_events(path):
     return events
 
 
-def read_image(path):
+def read_image(path,isa="v6"):
     path=Path(path)
     if path.suffix.lower()=='.hex':
         words=read_hex(path)
         if not 1<=len(words)<=256 or any(not 0<=w<=65535 for w in words):
             raise ValueError('hex file must contain 1..256 unsigned 16-bit words')
         return words
-    return assemble(path.read_text(),encoder=encode_v4,limit=256)
+    if isa=="v6":
+        from tools.resident import encode_v6
+        encoder=encode_v6
+    elif isa=="v5":encoder=encode_v4
+    else:raise ValueError("unknown ISA profile")
+    return assemble(path.read_text(),encoder=encoder,limit=256)
 
 
 def resolved(out,oe,mask,value,bias):
@@ -122,14 +127,15 @@ class VCD:
 
 
 def run(words,events,*,limit=100000,data=0,od=0,qualify=0,bias=15,window=None,
-        sink=None,mirror=None):
-    """Use the checked V4d architectural model, also shared by V5. No serial-host timing."""
+        sink=None,mirror=None,isa="v6"):
+    """Use the checked V4d/V5 or V6 model. No serial-host timing."""
     if not 1<=limit<=10_000_000:raise ValueError('cycle budget must be within 1..10000000')
     if any(not 0<=x<=15 for x in (od,qualify,bias)) or not 0<=data<=255:raise ValueError('lane mask or data outside range')
     if not 1<=len(words)<=256 or any(not 0<=w<=65535 for w in words):raise ValueError('invalid image')
     first,last=window or (0,len(words)-1)
     if not 0<=first<=last<len(words):raise ValueError('window outside image')
-    m=Engine(7)
+    if isa not in ("v5","v6"):raise ValueError("unknown ISA profile")
+    m=Engine(8 if isa=="v6" else 7)
     zero=events.get(0,Event())
     ext_mask=0 if zero.mask is None else zero.mask
     ext_value=0 if zero.value is None else zero.value
@@ -179,6 +185,7 @@ def run(words,events,*,limit=100000,data=0,od=0,qualify=0,bias=15,window=None,
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('program',type=Path,help='assembly source or .hex word list')
+    p.add_argument('--isa',choices=('v5','v6'),default='v6',help='select V6 (default) or V4d/V5 compatibility')
     p.add_argument('--events',type=Path,help='clock-indexed external pins and optional host commands')
     p.add_argument('--max-cycles',type=int,default=100000)
     p.add_argument('--data',type=number,default=0);p.add_argument('--open-drain',type=number,default=0)
@@ -193,11 +200,11 @@ def main(argv=None):
         if a.expect is not None and not 0<=a.expect<=255:raise ValueError('expected byte outside range')
         if a.vcd and a.vcd.resolve() in {z.resolve() for z in (a.program,a.events) if z}:
             raise ValueError('VCD output must differ from input files')
-        words=read_image(a.program);events=read_events(a.events)
+        words=read_image(a.program,a.isa);events=read_events(a.events)
         with ExitStack() as stack:
             writer=VCD(stack.enter_context(a.vcd.open('w')),a.clock_hz) if a.vcd else None
             r=run(words,events,limit=a.max_cycles,data=a.data,od=a.open_drain,qualify=a.filter,
-                  bias=a.bias,window=a.window,sink=writer.sample if writer else None)
+                  bias=a.bias,window=a.window,isa=a.isa,sink=writer.sample if writer else None)
         if a.json:print(json.dumps(asdict(r),sort_keys=True))
         else:
             word='none' if r.last_word is None else f'0x{r.last_word:04x}'

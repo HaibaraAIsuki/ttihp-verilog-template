@@ -220,6 +220,132 @@
       },
       "yosys_netlist_sha256": "890ee90002dcc9c0a1b40f360fcc9e620424e7cde863f1d2b53ab54f7613c2a1",
       "routing_fasm_sha256": "e3c79ba5794efe31380b946a6894b9024ecbd9a52103150f12dca902ab96ea84"
+    },
+    "v6-guard": {
+      "bit_sha256": "d4a17088167792ed2970c1094454e5f0f7949148b60d63e540a5a97ba154f849",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 124.52,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2381,
+        "SLICE_FFX": 954,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "06a5c30f78869c8da91d93ffac95522c6a4ddace771d20cdbd3e2b6a398b7d5a",
+      "routing_fasm_sha256": "4db7f30f0116b977050dc1d4aad809766a2ab8e832833246966906f8ba8c3a4d"
+    },
+    "v6-guard-devices": {
+      "bit_sha256": "70c875c19c6c2b9cc0c115bfc59044c389340790399d9b94ffbe8e8eb8832af1",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 109.23,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2639,
+        "SLICE_FFX": 1122,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "975e9b7a9da733573ea05628d24642c69ab7572841c06e559cbacb33d9c48999",
+      "routing_fasm_sha256": "07ae5b17697724f7e4b70e05ba2176da1c6d2960768857ab99c7619d552adc8b"
+    },
+    "v6-guard-traffic": {
+      "bit_sha256": "3c2d4ed941bc987d5994c960edb7857fb936b815f85f81783b486838e33b9cb9",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 126.6,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2842,
+        "SLICE_FFX": 1095,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "b57182231c63ba8a13728335efde4ac6d9580e4350ad397991acae757127ab36",
+      "routing_fasm_sha256": "0081410a45396e336673cabcf99ab4d0ef0ea2a3a0e22897f5abab37263b18bf"
+    },
+    "v6-short-pulse": {
+      "bit_sha256": "52d4992ad504fda395ef828a13a52fd732fb9ec44b6cc935adde4a052c50602b",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 111.38,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2309,
+        "SLICE_FFX": 923,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "fd3b312ff0f8db089f8b0bc1352b1def09917004b43b153c17af97257367ea67",
+      "routing_fasm_sha256": "8767336beefad8aaf8cdb79b18a5c4ba4f04941d2c94a514f8ceed056842eedf"
+    },
+    "v6-guard-pulse": {
+      "bit_sha256": "ab0d6ca186521077650e7e139ff4f3da2f88c614b21183f909aa21fcc840e1ab",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 124.01,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2350,
+        "SLICE_FFX": 925,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "bd38592d065de50d2faf78585974a40511554600d50d5877201444a4f2f5c0d1",
+      "routing_fasm_sha256": "980873d0a9ea079d085a9bd0f0c057e36cc3524ab5a820aae02eb71e56689ee8"
+    },
+    "selected-build01": {
+      "bit_sha256": "7e35a09a75e415a3d29d7b02ed3c6955b5e343bbd1c65b8463dd7ee1ff2e4d37",
+      "device": "xc7z010clg400-1",
+      "target_mhz": 50,
+      "routed_estimate_mhz": 123.9,
+      "whole_lab_resources": {
+        "SLICE_LUTX": 2367,
+        "SLICE_FFX": 952,
+        "IOB33_INBUF_EN": 1,
+        "BSCAN": 2
+      },
+      "block_rams": {
+        "bench.trace.0.0": "RAMB36E1"
+      },
+      "engine_distributed_bit_rams": 16,
+      "user_pads": {
+        "IBUF": 1
+      },
+      "yosys_netlist_sha256": "4979d1c2625e8d8569bf7f880571f586f2272be3701aaddc30f859208c7c0b61",
+      "routing_fasm_sha256": "0e88d246af1447a9e6f612fff5c564248e09e9488e51fbfb215d504acc9a4463"
     }
   },
   "enable_activity": {
@@ -674,7 +800,217 @@
         "clear": 16
       },
       "source_evidence_sha256": "1de2f476828befd6843ded193667df2fc80ec433e9b4e8323d94f2ea0fc43161"
+    },
+    "v6-guard-devices": {
+      "loaded_words": 253,
+      "crc": "0xbedb",
+      "image_sha256": "6ad3843170ec7ebedc6f69bdc73f110f9c12f6d782f83d04ef3eca0685543f0a",
+      "host_frames": 255,
+      "upload_count": 1,
+      "completed_window_cases": 144,
+      "per_role": {
+        "jtag": 16,
+        "spi": 16,
+        "uart": 16,
+        "onewire": 16,
+        "idcode": 16,
+        "i2c": 32,
+        "clamp": 16,
+        "clear": 16
+      },
+      "source_evidence_sha256": "7835323084755204a9697bed7f7b545b711d023d14e34968ce9c6da6273290be"
     }
+  },
+  "uart_bit_width_sweep": {
+    "trace_sha256": "cd67d529eba00a85f203c509de993b0de9dd54b16444b8ea11f5259cefa07963",
+    "conditions": "One 8N1 frame followed by high idle. Fixed-width digital partner at the nominal 50 MHz board clock. Each point tests 256 payloads. A positive offset means longer transmitted bits.",
+    "points": [
+      {
+        "baud": 9600,
+        "requested_width_permille": -70,
+        "actual_bit_clocks": 4843,
+        "silent_wrong": 192,
+        "correct": 64
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": -60,
+        "actual_bit_clocks": 4896,
+        "silent_wrong": 128,
+        "correct": 128
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": -55,
+        "actual_bit_clocks": 4922,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": -50,
+        "actual_bit_clocks": 4948,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": -45,
+        "actual_bit_clocks": 4974,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": -40,
+        "actual_bit_clocks": 5000,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 0,
+        "actual_bit_clocks": 5208,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 40,
+        "actual_bit_clocks": 5416,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 45,
+        "actual_bit_clocks": 5442,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 50,
+        "actual_bit_clocks": 5468,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 55,
+        "actual_bit_clocks": 5494,
+        "correct": 256
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 60,
+        "actual_bit_clocks": 5520,
+        "framing_fault": 128,
+        "correct": 128
+      },
+      {
+        "baud": 9600,
+        "requested_width_permille": 70,
+        "actual_bit_clocks": 5573,
+        "framing_fault": 128,
+        "silent_wrong": 64,
+        "correct": 64
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -70,
+        "actual_bit_clocks": 404,
+        "silent_wrong": 192,
+        "correct": 64
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -60,
+        "actual_bit_clocks": 408,
+        "silent_wrong": 128,
+        "correct": 128
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -55,
+        "actual_bit_clocks": 410,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -50,
+        "actual_bit_clocks": 412,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -45,
+        "actual_bit_clocks": 414,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": -40,
+        "actual_bit_clocks": 417,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 0,
+        "actual_bit_clocks": 434,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 40,
+        "actual_bit_clocks": 451,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 45,
+        "actual_bit_clocks": 454,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 50,
+        "actual_bit_clocks": 456,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 55,
+        "actual_bit_clocks": 458,
+        "correct": 256
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 60,
+        "actual_bit_clocks": 460,
+        "framing_fault": 128,
+        "correct": 128
+      },
+      {
+        "baud": 115200,
+        "requested_width_permille": 70,
+        "actual_bit_clocks": 464,
+        "framing_fault": 128,
+        "silent_wrong": 64,
+        "correct": 64
+      }
+    ]
+  },
+  "byte_value_sweep": {
+    "trace_sha256": "07fb896c75a0a384f7cd5eb59a2d1af9f814d8cf83fa2a7b6e2b4663f00bd453",
+    "distinct_values_per_case_family": {
+      "UART-TX-9600": 256,
+      "UART-RX-9600": 256,
+      "UART-TX-115200": 256,
+      "UART-RX-115200": 256,
+      "SPI-0": 256,
+      "SPI-1": 256,
+      "SPI-2": 256,
+      "SPI-3": 256,
+      "I2C-W-100": 256,
+      "I2C-R-100": 256,
+      "I2C-W-400": 256,
+      "I2C-R-400": 256,
+      "JTAG-DR8": 256
+    },
+    "coverage": "Each family exercised every possible one-byte value. Independent paired values were tx XOR A5. This is not the Cartesian product of both bytes."
   },
   "i2c_stop_rise_ab": {
     "raw_evidence_sha256": "5375d168cbd783ba0d457286fdbd4d58e1528c2ce380e77e909ab437b263cc36",

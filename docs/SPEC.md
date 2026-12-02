@@ -1,6 +1,6 @@
 # PPE-1 candidate specification
 
-The competition target is a programmable digital protocol emulator on IHP CMOS5L. The integrated V5 evaluation uses the official Tiny Tapeout Verilog interface, an 8 × 4 tile footprint, one execution engine and a writable 256 × 16 instruction SRAM. The owner authorized implementation and testing of this candidate. Production choices await human review.
+The competition target is a programmable digital protocol emulator on IHP CMOS5L. The integrated V6 evaluation uses the official Tiny Tapeout Verilog interface, an 8 × 4 tile footprint, one execution engine and a writable 256 × 16 instruction SRAM. The owner selected V6 as the lead candidate, with V5 held in reserve. Production choices await human review.
 
 ## What a user can program
 
@@ -10,6 +10,7 @@ The competition target is a programmable digital protocol emulator on IHP CMOS5L
 | SPI | Eight-bit, MSB-first, full-duplex controller transfers. Modes 0–3 at 1 MHz. A separate program serves as a peripheral. | Peripheral SCK and CS must meet the documented input timing. A peer can clock too fast for an edge-polled program. |
 | I²C | Single-controller 7-bit write and repeated-START register read, targeting 100 and 400 kHz. Separate one-byte target programs. | Open-drain lines and external pull-ups. Digital tests cover ACK/NACK, stretch and stuck lines. No multi-controller arbitration, ten-bit addressing or electrical compliance claim. |
 | JTAG | Controller drives TCK, TMS and TDI and samples TDO. Scan IR and DR, exit to idle, or stream a 32-bit IDCODE with a dedicated program. | Program assumes a known chain/IR width and a target meeting the sampling contract. The ASIC contains no JTAG-specific hardware. |
+| Autonomous programs | UART echo and I²C register read followed by UART transmit. One extra instruction transfers the received byte to the transmit shift register. | The sequencer executes one instruction at a time. The two protocol phases in the sensor bridge are sequential. |
 | Additional workloads | Pulse-width decoding and standard-speed 1-Wire single-device READ ROM with host-side CRC-8 | The 1-Wire program does not discover a multi-drop bus, power a parasitic load or read a temperature. |
 
 A program may contain arbitrary bounded waits, conditional branches on observed levels, masked GPIO updates, counted loops and one-level subroutines. New waveforms are software changes. The host may retain multiple programs at once. One selected program executes at any instant.

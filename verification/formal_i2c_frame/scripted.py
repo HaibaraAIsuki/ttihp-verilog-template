@@ -81,6 +81,8 @@ def main():
     p.add_argument('--khz',type=int,choices=(100,400),default=400)
     p.add_argument('--jitter',type=int,choices=range(46),default=0,
                    help='arbitrary external SDA chatter for this many low-phase clocks after target transitions')
+    p.add_argument('--compact-memory',action='store_true',
+                   help='prove address/data of every upload write and specialize verified initialized words')
     p.add_argument('--solver',choices=['btor','abc'],default='btor')
     p.add_argument('--stretch',type=int,choices=range(507),default=0)
     p.add_argument('--stretch-at',type=int,choices=range(1,41),default=12)
@@ -105,19 +107,23 @@ def main():
     tag=f'{a.core.parent.name}-{"read" if a.read else "write"}-{a.khz}-n{a.nack}-s{a.stretch}at{a.stretch_at}-f{int(a.filtered)}-{a.mutant}'
     if a.jitter:tag+=f'-j{a.jitter}'
     if a.solver!='btor':tag+='-'+a.solver
+    if a.compact_memory:tag+='-rom'
     out=(a.out/tag).resolve();out.mkdir(parents=True,exist_ok=True)
     (out/'wave.vh').write_text(table)
     (out/'image.vh').write_text(''.join(f"6'd{i}: image=16'h{w:04x};\n" for i,w in enumerate(words)))
     target=len(words)+5+length+4
     print(f'17 scored basis frames, {length} data clocks, {records} segments, {target} BMC steps',flush=True)
     print(hashlib.sha256(table.encode()).hexdigest(),flush=True)
+    memory=Path(__file__).resolve().with_name('uploaded_rom.sv')
+    read=(f'read -formal -sv -D WORDS={len(words)} uploaded_rom.sv\nread_verilog ppe_sample_filter.v ppe_engine.v'
+          if a.compact_memory else 'read_verilog -D PPE_PORTABLE_RAM ppe_sample_filter.v ppe_engine.v')
     sby=f"""[options]
 mode {a.task}
 depth {target}
 [engines]
 {'btor btormc' if a.solver=='btor' else 'abc bmc3'}
 [script]
-read_verilog -D PPE_PORTABLE_RAM ppe_sample_filter.v ppe_engine.v
+{read}
 read -formal -sv -D WORDS={len(words)} -D LENGTH={length} -D FILTER={int(a.filtered)} scripted.sv
 prep -flatten -top i2c_scripted
 [files]
@@ -126,6 +132,7 @@ prep -flatten -top i2c_scripted
 {Path(__file__).resolve().with_name('scripted.sv')}
 {out/'image.vh'}
 {out/'wave.vh'}
+{str(memory) if a.compact_memory else ''}
 """
     cfg=out/(a.task+'.sby');cfg.write_text(sby)
     subprocess.run(['sby','-f','-d',str(out/a.task),str(cfg)],check=True)

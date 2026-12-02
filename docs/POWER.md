@@ -22,3 +22,7 @@ For a direct hardware cross-check, a separate ACZ702 fixture observed the enable
 The enable predicate adds a compare on the path to SRAM MEN. Slow-corner input setup slack at the enable fell from +12.391 ns to +8.644 ns. The complete V5 layout remained within the 20 ns clock period. Two upper-bound controls are visible in the table. A running clock still costs power in idle, and a program that changes address on every instruction cannot save fetches.
 
 The [evidence file](evidence/power-v4d-v5.json) includes the netlist, SPEF, clock constraints, Liberty and program digests, workload durations, primary pin transitions, annotation counts and power components. [The runner](../verification/power/estimate.py) accepts the local physical-flow directory and an Icarus 13 binary directory. Its gate model asserts completion of reset and the expected starting and ending workload state. The [paired enable model](../experiments/sram_idle/activity.py) records the SRAM-access predicate separately.
+
+## V6 lead candidate
+
+The same six stimuli and 50 MHz clock on the V6 raw-plus-qualified reset layout yield 1.047 mW idle, 1.055 mW in the delay loop, 1.045 mW waiting for a queue, 1.060 mW for UART, 1.562 mW for 5 MHz SPI and 1.779 mW for alternating jumps. Each window again covers 32,768 clocks. [V6 evidence](evidence/power-v6.json) names the actual SPEF and netlist, and records every workload and annotation count. These are model estimates at nominal voltage and temperature. They do not measure energy consumed by a physical chip.

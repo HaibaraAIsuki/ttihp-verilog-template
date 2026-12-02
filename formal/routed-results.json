@@ -103,5 +103,201 @@
       "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
       "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
     }
+  },
+  "physical-v5": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "state_bits": 233,
+    "sram_ports": {
+      "A_CLK": 1,
+      "A_MEN": 1,
+      "A_WEN": 1,
+      "A_REN": 1,
+      "A_ADDR": 8,
+      "A_DIN": 16,
+      "A_DLY": 1,
+      "A_DOUT": 16,
+      "A_BM": 16,
+      "A_BIST_CLK": 1,
+      "A_BIST_EN": 1,
+      "A_BIST_MEN": 1,
+      "A_BIST_WEN": 1,
+      "A_BIST_REN": 1,
+      "A_BIST_ADDR": 8,
+      "A_BIST_DIN": 16,
+      "A_BIST_BM": 16
+    },
+    "transition": "proved for every binary state and input",
+    "startup": "two consecutive reset edges, independently arbitrary initial state and macro word",
+    "inactive_fifo_bytes": "permitted to differ for all subsequent steps",
+    "negative_controls": 3,
+    "inputs_sha256": {
+      "tt_um_haibara_ppe1.nl.v": "abc2cc9833a0ae964df7e806072df154d61ce9394ea94a8a33913eb41224edad",
+      "project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+      "ppe_engine.v": "bb4bba10f4f6c0c0ae3a09b57cd017d92414a020c7f0f6d901965324b839a724",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
+    }
+  },
+  "physical-v6": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "state_bits": 233,
+    "sram_ports": {
+      "A_CLK": 1,
+      "A_MEN": 1,
+      "A_WEN": 1,
+      "A_REN": 1,
+      "A_ADDR": 8,
+      "A_DIN": 16,
+      "A_DLY": 1,
+      "A_DOUT": 16,
+      "A_BM": 16,
+      "A_BIST_CLK": 1,
+      "A_BIST_EN": 1,
+      "A_BIST_MEN": 1,
+      "A_BIST_WEN": 1,
+      "A_BIST_REN": 1,
+      "A_BIST_ADDR": 8,
+      "A_BIST_DIN": 16,
+      "A_BIST_BM": 16
+    },
+    "transition": "proved for every binary state and input",
+    "startup": "two consecutive reset edges, independently arbitrary initial state and macro word",
+    "inactive_fifo_bytes": "permitted to differ for all subsequent steps",
+    "negative_controls": 3,
+    "inputs_sha256": {
+      "tt_um_haibara_ppe1.nl.v": "ef9994d7ce978088d3cd43734dee4234beadb04dde06b99b52a9f8f15e1b427b",
+      "project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+      "ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
+    }
+  },
+  "physical-v6-load": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "state_bits": 233,
+    "async_clear_bits": 0,
+    "sram_ports": {
+      "A_CLK": 1,
+      "A_MEN": 1,
+      "A_WEN": 1,
+      "A_REN": 1,
+      "A_ADDR": 8,
+      "A_DIN": 16,
+      "A_DLY": 1,
+      "A_DOUT": 16,
+      "A_BM": 16,
+      "A_BIST_CLK": 1,
+      "A_BIST_EN": 1,
+      "A_BIST_MEN": 1,
+      "A_BIST_WEN": 1,
+      "A_BIST_REN": 1,
+      "A_BIST_ADDR": 8,
+      "A_BIST_DIN": 16,
+      "A_BIST_BM": 16
+    },
+    "transition": "proved for every binary state and input",
+    "startup": "two consecutive reset edges, independently arbitrary initial state and macro word",
+    "inactive_fifo_bytes": "permitted to differ for all subsequent steps",
+    "negative_controls": 3,
+    "inputs_sha256": {
+      "tt_um_haibara_ppe1.nl.v": "51e2efb6fccf2ba4f559621ec1e7e2d15b58cffa06f322b0b9dcea3a8729d12e",
+      "project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+      "ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
+    },
+    "cold_length_queries": {
+      "first_may_be_nonzero": "UNSAT",
+      "second_nonzero": "UNSAT",
+      "third_nonzero": "UNSAT",
+      "initially_different": "SAT"
+    }
+  },
+  "physical-v6-guard": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "state_bits": 235,
+    "async_clear_bits": 2,
+    "sram_ports": {
+      "A_CLK": 1,
+      "A_MEN": 1,
+      "A_WEN": 1,
+      "A_REN": 1,
+      "A_ADDR": 8,
+      "A_DIN": 16,
+      "A_DLY": 1,
+      "A_DOUT": 16,
+      "A_BM": 16,
+      "A_BIST_CLK": 1,
+      "A_BIST_EN": 1,
+      "A_BIST_MEN": 1,
+      "A_BIST_WEN": 1,
+      "A_BIST_REN": 1,
+      "A_BIST_ADDR": 8,
+      "A_BIST_DIN": 16,
+      "A_BIST_BM": 16
+    },
+    "transition": "proved for every binary state and input",
+    "startup": "two consecutive reset edges, independently arbitrary initial state and macro word",
+    "inactive_fifo_bytes": "permitted to differ for all subsequent steps",
+    "negative_controls": 5,
+    "inputs_sha256": {
+      "tt_um_haibara_ppe1.nl.v": "23f9059eaccf4041b54278d5409032286a2c9daacb56aba387422f076f768528",
+      "project.v": "677c16568bb48c1a0cb7a0ac80fdfe19a4124933024c915fb1550557cb84e697",
+      "ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
+    },
+    "cold_length_queries": {
+      "first_may_be_nonzero": "SAT",
+      "second_nonzero": "UNSAT",
+      "third_nonzero": "UNSAT",
+      "initially_different": "SAT"
+    }
+  },
+  "physical-v6-raw": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "state_bits": 235,
+    "async_clear_bits": 2,
+    "sram_ports": {
+      "A_CLK": 1,
+      "A_MEN": 1,
+      "A_WEN": 1,
+      "A_REN": 1,
+      "A_ADDR": 8,
+      "A_DIN": 16,
+      "A_DLY": 1,
+      "A_DOUT": 16,
+      "A_BM": 16,
+      "A_BIST_CLK": 1,
+      "A_BIST_EN": 1,
+      "A_BIST_MEN": 1,
+      "A_BIST_WEN": 1,
+      "A_BIST_REN": 1,
+      "A_BIST_ADDR": 8,
+      "A_BIST_DIN": 16,
+      "A_BIST_BM": 16
+    },
+    "transition": "proved for every binary state and input",
+    "startup": "two consecutive reset edges, independently arbitrary initial state and macro word",
+    "inactive_fifo_bytes": "permitted to differ for all subsequent steps",
+    "negative_controls": 5,
+    "inputs_sha256": {
+      "tt_um_haibara_ppe1.nl.v": "095b2c5009257563f183e52fb4ee4bd3760eddcf2d0caf1f335fd058e2471f82",
+      "project.v": "da73fd4e05c50aca8ed6edb9781bfd35f3a6db2ea08947bf755b1a98130a4938",
+      "ppe_engine.v": "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053"
+    },
+    "cold_length_queries": {
+      "first_may_be_nonzero": "UNSAT",
+      "second_nonzero": "UNSAT",
+      "third_nonzero": "UNSAT",
+      "initially_different": "SAT"
+    }
   }
 }

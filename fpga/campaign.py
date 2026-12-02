@@ -218,6 +218,30 @@ class Campaign:
         from extra import fifo_suite
         fifo_suite(self,num)
 
+    def uart_service(self,num):
+        from uart_service import suite
+        suite(self,num)
+
+    def half_old(self,num):
+        from short_reset import half_cycles
+        half_cycles(self,num,False)
+
+    def half_guarded(self,num):
+        from short_reset import half_cycles
+        half_cycles(self,num,True)
+
+    def traffic(self,num):
+        from traffic import suite
+        suite(self,num)
+
+    def short_unguarded(self,num):
+        from short_reset import suite
+        suite(self,num,False)
+
+    def short_guarded(self,num):
+        from short_reset import suite
+        suite(self,num,True)
+
     def all_bytes(self,num):
         from all_bytes import suite
         suite(self,num)

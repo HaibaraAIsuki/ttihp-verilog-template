@@ -1,0 +1,31 @@
+# Persistent UART echo, 8N1, 115200 baud at a 50 MHz system clock.
+# Separate RX lane 1 and TX lane 0. One request at a time. Wait for the echo
+# before sending again. CHECKPOINT may stop the service at a frame boundary.
+DRIVE 1, 1, 0
+DRIVE 1, 1, 1
+need_idle:
+CHECKPOINT
+BRPIN 1, 0, need_idle
+listen:
+CHECKPOINT
+BRPIN 1, 1, listen
+DELAY 216
+BRPIN 1, 1, listen
+COUNT 8
+receive:
+DELAY 432
+SAMPLE 1, LSB
+LOOP receive
+DELAY 432
+BRPIN 1, 0, need_idle
+TXFROMRX
+COUNT 8
+DRIVE 1, 0, 1
+DELAY 433
+transmit:
+TXBIT 0, LSB
+DELAY 432
+LOOP transmit
+DRIVE 1, 1, 1
+DELAY 433
+JUMP need_idle

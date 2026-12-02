@@ -14,7 +14,9 @@ module i2c_frame_formal(input wire clk);
             default:image=0;
         endcase end
     endfunction
-    (* anyconst *) reg [7:0] from_host, from_target;
+    (* anyconst *) reg [7:0] host_symbol, target_symbol;
+    wire [7:0] from_host=`HOST_BYTE<0?host_symbol:`HOST_BYTE;
+    wire [7:0] from_target=`TARGET_BYTE<0?target_symbol:`TARGET_BYTE;
     reg cv;reg[3:0] cmd;reg[15:0] arg;
     always @* begin
         cv=1;cmd=0;arg=0;

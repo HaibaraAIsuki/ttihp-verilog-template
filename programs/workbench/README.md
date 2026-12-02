@@ -1,6 +1,6 @@
 # Run a new protocol on your computer
 
-Python 3.10 or newer is enough for the offline workbench. It assembles up to 256 words, loads and seals the image, applies an optional resident window and executes the clocked [reference model](../../formal/engine_model.py) shared by the V4d and V5 candidates. You can open its VCD output in GTKWave or another digital waveform viewer.
+Python 3.10 or newer is enough for the offline workbench. It assembles up to 256 words, loads and seals the image, applies an optional resident window and executes the clocked [reference model](../../formal/engine_model.py) for V6 or the V4d/V5 compatibility profile. You can open its VCD output in GTKWave or another digital waveform viewer.
 
 ## A sensor handshake in nine words
 
@@ -44,3 +44,22 @@ Useful options include `--data 0x93` for the staged byte, `--window FIRST LAST` 
 | 6 | An explicit PARK or reset returned to idle. |
 
 The workbench simulates the architectural command port. It does not reproduce the serial host's download time or asynchronous analog behavior. A time-indexed CSV describes a scripted digital device; an adaptive target or a physical device may react differently. See [the independent tests](../../verification/README.md) for actual RTL and FPGA comparisons.
+
+## Autonomous replies on V6
+
+V6 adds TXFROMRX, which moves a received byte into the transmit shift register. The default workbench profile accepts it. Use `--isa v5` to check programs against the older V4d/V5 profile. The cycle model is selected together with the assembler profile. Loading a raw .hex image still permits testing how an older engine faults on an illegal word.
+
+The [UART echo](../uart_echo.ppe) receives the byte from lane 1 and sends it back on lane 0. The supplied CSV contains one 115200-baud frame. The following run returns 0x69 after 8,486 execution clocks.
+
+```sh
+python3 -B -m tools.workbench programs/uart_echo.ppe \
+  --events programs/workbench/uart_69.csv --expect 0x69 --vcd echo.vcd
+```
+
+The [sensor report](../sensor_uart.ppe) reads register 0x27 from I²C address 0x52 and sends the returned 0xb6 as an 8N1 UART frame on lane 2. The [scripted external device](sensor_b6.csv) uses open-drain ACK and data and stretches one SCL phase. These events were captured from an independent bus decoder following the 400 kHz program. A program with different delay counts needs a correspondingly retimed CSV or an adaptive peripheral. This run finishes in 9,569 clocks and uses no host commands between START and END.
+
+```sh
+python3 -B -m tools.workbench programs/sensor_uart.ppe \
+  --events programs/workbench/sensor_b6.csv --open-drain 3 --data 0x27 \
+  --expect 0xb6 --vcd sensor.vcd
+```

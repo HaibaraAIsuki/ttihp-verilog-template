@@ -1,5 +1,5 @@
 /*
- * PPE-1 experimental SRAM read suppression on a held instruction
+ * PPE-1 experimental generic RX-to-TX byte transfer
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -405,6 +405,8 @@ module ppe_engine (
                             tx <= imm[7:0];
                         else if (imm == 12'h100)
                             tx <= staged_tx;
+                        else if (imm == 12'h101)
+                            tx <= rx;
                         else
                             stop_fault();
                         default: stop_fault();
@@ -414,7 +416,7 @@ module ppe_engine (
         end
     end
 `ifdef FORMAL
-    `include "sram_idle_properties.vh"
+    `include "forward_properties.vh"
 `endif
 endmodule
 `default_nettype wire

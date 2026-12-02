@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "baud": 9600,
+      "seed": 41209,
+      "words": 29,
+      "crc": "52D2",
+      "transactions": 352,
+      "valid_replies": 256,
+      "no_reply": 96,
+      "first_start_to_reply_ticks": [
+        49482,
+        49483
+      ],
+      "engine_clocks": 54710707,
+      "host_commands_during_series": 0
+    },
+    {
+      "baud": 115200,
+      "seed": 41210,
+      "words": 24,
+      "crc": "4DE7",
+      "transactions": 352,
+      "valid_replies": 256,
+      "no_reply": 96,
+      "first_start_to_reply_ticks": [
+        4129,
+        4130
+      ],
+      "engine_clocks": 4608417,
+      "host_commands_during_series": 0
+    }
+  ],
+  "library_sha256": "de832fe09417d53173fcfd54f563193d2a4008d8050e984922e790e33e262b0c"
+}

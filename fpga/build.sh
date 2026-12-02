@@ -38,6 +38,10 @@ for file in "${sources[@]}" "$xdc"; do
     mkdir -p "$out/input/$(dirname "$file")"
     cp "$file" "$out/input/$file"
 done
+if [[ ${PPE_GUARD_PULSE:-0} == 1 ]]; then
+    [[ ${PPE_PASSIVE_I2C:-0} == 0 ]] || { echo "Guard probe uses an idle survey page" >&2; exit 2; }
+    python3 -B fpga/guard_probe.py "$out/input" "$out/guard-probe-manifest.json"
+fi
 if [[ ${PPE_TRAFFIC_HOST:-0} == 1 ]]; then
     [[ ${PPE_MEMORY_COUNTERS:-0} == 0 ]] || { echo "The two probes use the same debug pages" >&2; exit 2; }
     python3 -B fpga/traffic_probe.py "$out/input" "$out/traffic-manifest.json"
