@@ -1,6 +1,6 @@
 # PPE-1 candidate specification
 
-The competition target is a programmable digital protocol emulator on IHP CMOS5L. The integrated V4c evaluation uses the official Tiny Tapeout Verilog interface, an 8 × 4 tile footprint, one execution engine and a writable 256 × 16 instruction SRAM. The owner authorized implementation and testing of this candidate. Production choices await human review.
+The competition target is a programmable digital protocol emulator on IHP CMOS5L. The integrated V4d evaluation uses the official Tiny Tapeout Verilog interface, an 8 × 4 tile footprint, one execution engine and a writable 256 × 16 instruction SRAM. The owner authorized implementation and testing of this candidate. Production choices await human review.
 
 ## What a user can program
 

@@ -218,6 +218,34 @@ class Campaign:
         from extra import fifo_suite
         fifo_suite(self,num)
 
+    def jtag_margin(self,num):
+        from jtag_margin import suite
+        suite(self,num)
+
+    def stop_rise(self,num):
+        from stop_release import suite
+        suite(self,num)
+
+    def recovery(self,num):
+        from recovery import suite
+        suite(self,num)
+
+    def margins(self,num):
+        from margins import suite
+        suite(self,num)
+
+    def release_hold(self,num):
+        from pads import suite
+        suite(self,num,True)
+
+    def release_reference(self,num):
+        from pads import suite
+        suite(self,num,False)
+
+    def system(self,num):
+        from system_demo import suite
+        suite(self,num)
+
     def spikes(self,num):
         from spikes import suite
         suite(self,num)
@@ -278,7 +306,7 @@ def main():
           'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'bit':str(a.bit) if a.bit else None}
     if a.bit: meta['bit_sha256']=hashlib.sha256(a.bit.read_bytes()).hexdigest()
     meta['scripts']={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
-                     for f in [ROOT/'fpga'/s for s in ('link.py','peers.py','campaign.py','async_link.py','extra.py','stream.py','resident.py','host_bus.py','v4c.py','onewire.py','tap.py','spikes.py')]+
+                     for f in [ROOT/'fpga'/s for s in ('link.py','peers.py','campaign.py','async_link.py','extra.py','stream.py','resident.py','host_bus.py','v4c.py','onewire.py','tap.py','spikes.py','system_demo.py','pads.py','margins.py','recovery.py','stop_release.py','jtag_margin.py')]+
                      [ROOT/'tools'/s for s in ('programs.py','assembler.py')]}
     with closing(LabLink()) as link:
         if a.bit: link.configure(a.bit)
@@ -287,6 +315,9 @@ def main():
         c.rev=a.revision
         try:
             for s in a.suites:
+                # Start each independent suite at the documented fixture reset.
+                # In-suite handovers intentionally retain the live DUT and queues.
+                c.b.words([0x10000000]); c.b.image=None; c.last_status=None
                 print('Running',s,flush=True)
                 getattr(c,s)(a.random)
         except Exception:

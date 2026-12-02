@@ -382,3 +382,69 @@ async def boundaries_queues_and_filtered_glitches(dut):
     await host.send(11)
     host.check_status(0xa0)
     assert await read_page(host,2)==2
+
+
+@cocotb.test()
+async def sampled_gpio_handoff(dut):
+    """Guard the digital boundary even for firmware that omits an explicit idle preload."""
+    host=await reset(dut)
+    # On END, only previously driven bits may persist on the disconnected
+    # data wires for the first high-Z cycle. Check the clock on both sides.
+    for endpoint in (0x0000, 0xe000):  # natural END and an immediate fault
+        n=await stage(host,[0x2f5f,0x101f,endpoint])
+        await host.send(5,n)
+        assert int(dut.uio_oe.value)==15
+        previous=0
+        for _ in range(45):
+            await FallingEdge(dut.clk)
+            en,raw=int(dut.uio_oe.value),int(dut.uio_out.value)
+            if en==0:
+                assert previous==5 and raw==previous
+                break
+            assert (en,raw)==(15,5)
+            previous=raw
+        else: raise AssertionError("no pin release observed")
+        await FallingEdge(dut.clk)
+        assert (int(dut.uio_oe.value),int(dut.uio_out.value))==(0,0)
+        host.check_status(0xa2 if endpoint==0 else 0xa4)
+
+
+@cocotb.test()
+async def i2c_stop_requires_actual_high(dut):
+    """A peer may keep SDA low at STOP even after ACKing both transmitted bytes."""
+    from tools.programs import i2c_write
+    host=await reset(dut)
+    for hold,expected in ((260,0xa2), (10000,0xa4)):
+        dut.uio_in.value=255
+        words=await stage(host,i2c_write(address=0x39,khz=400),data=0x52,od=3)
+        prior_c=prior_d=1
+        active=False
+        bits=complete=0
+        clamp_at=stop_at=completed_at=None
+        ack=False
+
+        def peer(t,oe,raw):
+            nonlocal active,prior_c,prior_d,bits,complete,clamp_at,stop_at,completed_at,ack
+            assert (oe & ~3)==0 and not (oe&raw&3)
+            c=int(not oe&1)
+            if active and prior_c and not c:
+                if bits==9:
+                    complete+=1;bits=0
+                    if complete==2: clamp_at=t
+                ack=complete<2 and bits==8
+            clamp=clamp_at is not None and t-clamp_at<hold
+            s=int(not(oe&2 or ack or clamp))
+            if c and prior_c and s!=prior_d:
+                if not s: active=True
+                elif active: stop_at=t;active=False
+            if active and c and not prior_c: bits+=1
+            if int(dut.uo_out.value)==expected and clamp_at is not None: completed_at=t
+            prior_c,prior_d=c,s
+            return 252|c|(s<<1)
+
+        assert await bus_transaction(host,words,peer,maximum=15000)==expected
+        assert complete==2 and clamp_at is not None and completed_at is not None
+        if expected==0xa2:
+            assert stop_at is not None and stop_at>=clamp_at+hold
+            assert completed_at-stop_at>=65
+        else: assert stop_at is None

@@ -1,8 +1,10 @@
 # Verification and implementation record
 
-## Current candidate, 2026-12-03 (Shanghai)
+## Timed prototype session, 2026-12-03 (Shanghai)
 
-The integrated V4c core has SHA-256 `07b8f95ed76ac5279d24945e6650d5fc6503431d82ff0e98d507a1c7caa23ea2`. Silicon does not yet exist for this design. FPGA runs use a synchronous on-chip FPGA memory; ASIC runs use the IHP macro. See [protocol test methods](../verification/README.md), [the physical design notes](PHYSICAL.md), and [the chronological record through V3](history/early-PROGRESS.md).
+The integrated V4d core SHA-256 is `c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d`. See [candidate results and known limitations](RESULTS.md), [hardware evidence](../fpga/evidence/board-summary.json), and [physical implementation](PHYSICAL.md).
+
+The previous integrated V4c core has SHA-256 `07b8f95ed76ac5279d24945e6650d5fc6503431d82ff0e98d507a1c7caa23ea2`. Silicon does not yet exist for this design. FPGA runs use a synchronous on-chip FPGA memory; ASIC runs use the IHP macro. See [protocol test methods](../verification/README.md), [the physical design notes](PHYSICAL.md), and [the chronological record through V3](history/early-PROGRESS.md).
 
 | Revision | Change and observed result | Limits / consequence |
 |---|---|---|
@@ -35,3 +37,7 @@ The [formal inputs](../formal/) and [independent peers](../verification/) descri
 ## AI and human review
 
 The owner set the learning and competition objectives, identified the target board, authorized a public development branch and set the test window. AI drafted the candidate RTL, assembler/linker, host driver, program examples, reference models, formal properties, test fixtures, physical scripts and documentation. AI executed local and board runs and inspected the results. Independent checking here refers to separately implemented decoder/model/test logic. These results do not imply an independent human audit. Final ISA, memory, pinout, roles and entry submission remain for owner review.
+
+The V4d local release passed ten ordinary RTL tests with Icarus 12/cocotb 2.0.1, the same ten tests on the extracted functional netlist with the official Icarus 13 release/cocotb 2.0.1, and all ten Tiny Tapeout precheck items on that GDS. [Machine-readable evidence](evidence/v4d-local.json) names the outputs, tests and inputs. Earlier local gate attempts using Icarus 12 left some PDK delayed pins unknown. A development cocotb/Icarus 14 pair printed ten passes but crashed on simulator teardown. Those command runs do not count as passes. We reproduced the CI tool combination by extracting Tiny Tapeout's Icarus 13 package into a private build directory and checking the test XML and exit status.
+
+The RC test fixture first applied a supposedly temporary clamp longer than the firmware's 512-observation deadline. We bounded the temporary case and kept a separate permanently held test. An assembler fixture initially imported the latest I²C source for a historical V2 file; it now references the preserved V2 generator. Both failures remain distinguishable from the actual old firmware STOP defect.

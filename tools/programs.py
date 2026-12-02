@@ -194,7 +194,7 @@ RET
     return prefix + (repeat_read if read else "") + stop + write_byte
 
 
-def i2c_source(read=False, address=0x52, khz=400):
+def i2c_source_v2(read=False, address=0x52, khz=400):
     """Use a common STOP routine for success and NACK within 64 instructions."""
     base = legacy_i2c_source(read, address, khz)
     # START establishes all drivers released. No need to repeat the release.
@@ -215,6 +215,19 @@ failure:
 FAIL
 """
 
+
+
+def i2c_source(read=False, address=0x52, khz=400):
+    """Confirm an actual SDA high after STOP before starting the bus-free timer."""
+    source = i2c_source_v2(read, address, khz)
+    # write_byte returns while SCL is low and SDA is already released.
+    source = source.replace(
+        "# Repeated START after the host-supplied register byte.\nDRIVE 2, 2, 2\n",
+        "# Repeated START; write_byte already released SDA.\n")
+    begin, end = source.index("# STOP."), source.index("write_byte:")
+    stop = source[begin:end].replace(
+        "DRIVE 2, 2, 2\nDELAY", "DRIVE 2, 2, 2\nWAIT 1, 1, 512\nDELAY")
+    return source[:begin]+stop+source[end:]
 
 
 def legacy_i2c_write(address=0x52, khz=400):

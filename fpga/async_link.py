@@ -28,18 +28,21 @@ def uart(data,baud,symbol_core_clocks,ppm=0,phase=0,glitch=False,bad_stop=False)
     # This adapter quantizes TCK rates. Use measured recorder timestamps.
     sample_rate=50e6/symbol_core_clocks
     slots=sample_rate/baud*(1+ppm*1e-6)
-    out=[0x22]*(24+phase)
+    out=[0,2,2]+[0x22]*(24+phase)
     if glitch:
         out+=[0x20]*max(1,int(slots*.17))+[0x22]*round(slots*2)
     for i,v in enumerate([0]+bits(data,8,False)+[int(not bad_stop)]):
         out += [0x20|(v<<1)] * (round(slots*(i+1))-round(slots*i))
-    return out+[0x22]*16
+    return out+[0x22]*16+[2]*3
 
 
 def spi(mode,tx,half=3,short=0):
     idle,pha=mode>>1,mode&1
     def cmd(cs,clk,mosi): return 0xb0 | cs<<3 | clk | mosi<<1
-    out=[0]*4+[cmd(1,idle,0)]*8
+    # Preload CS_n and CPOL as undriven data before enabling the peer.
+    # Updating OE and a high data value together can generate a real runt on
+    # the resolved fabric wire despite nominally identical idle levels.
+    out=[0]*4+[cmd(1,idle,0)&15]*3+[cmd(1,idle,0)]*8
     start=len(out)
     out += [cmd(0,idle,0)]*half
     sample=[]
@@ -53,7 +56,7 @@ def spi(mode,tx,half=3,short=0):
             sample.append(len(out)-1)
             out += [cmd(0,1-idle,v)]*half
     if not pha: out+=[cmd(0,idle,0)]*half
-    out += [cmd(1,idle,0)]*12
+    out += [cmd(1,idle,0)]*12+[cmd(1,idle,0)&15]*3
     return out,sample
 
 

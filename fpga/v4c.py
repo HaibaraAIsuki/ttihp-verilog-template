@@ -57,7 +57,8 @@ def seals(c,num,exhaustive=False):
         b.words([b.frame(13,digest),b.frame(13,digest)])
         assert b.status()==(0xa0,0) and b.page(7)&0x8000
         b.words([b.frame(10,0),b.frame(5,256)])
-        assert b.status()==(0xa2,0)
+        info['after_window_start']=list(b.status())
+        assert info['after_window_start']==[0xa2,0],info['after_window_start']
         assert b.page(7)&0x8000
         b.words([b.frame(2,0)])
         assert b.status()==(0xa4,0)

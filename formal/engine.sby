@@ -15,8 +15,8 @@ lastword: depth 262
 smtbmc boolector
 
 [script]
-prove: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C ppe_sample_filter.v ppe_engine.v
-cover: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C ppe_sample_filter.v ppe_engine.v
+prove: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C -D PPE_PAD_HOLD ppe_sample_filter.v ppe_engine.v
+cover: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 -D PPE_V4B -D PPE_V4C -D PPE_PAD_HOLD ppe_sample_filter.v ppe_engine.v
 lastword: read -formal -D PPE_PORTABLE_RAM -D PPE_LAST_WORD ppe_sample_filter.v ppe_engine.v
 hierarchy -top ppe_engine
 proc
@@ -42,3 +42,4 @@ sram_b_properties.vh
 sram_c_properties.vh
 crc_matrix.vh
 ../src/ppe_sample_filter.v
+../experiments/pad_release/pad_release_properties.vh

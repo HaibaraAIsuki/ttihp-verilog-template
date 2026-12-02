@@ -35,7 +35,7 @@ def calibrate(c,divisor):
     b=c.b
     b.load([0x9000]); b.peer([]); b.words([0xa0000004]); b.begin(0)
     # Toggle every eight TCK. Measure elapsed time across the settled portion.
-    symbols=[0]*12+([0x10,0x11]*32)+[0]*4
+    symbols=[0]*12+([0x10,0x11]*32)+[1]*4+[0]*4
     cap=async_link.send(b.link,symbols,divisor)
     _,_,_,rows=b.finish()
     interesting=[r for r in rows if r.peer==1]
@@ -74,7 +74,7 @@ def async_suite(c,num):
             assert all(row.oe==0 for row in rows)
         run_logged(c,f'usb_uart/rx/{baud}/div{div}/{data:02x}/ppm{ppm}/glitch{glitch}/stop{not bad}',one)
         def txcase(info):
-            syms=[0x22]*16+[0x20]*(int(50e6/(clocks[div]*baud)*12)+20)+[0x22]*16
+            syms=[0,2,2]+[0x22]*16+[0x20]*(int(50e6/(clocks[div]*baud)*12)+20)+[0x22]*16+[2]*3
             img=assemble('arm:\nBRPIN 1, 1, arm\n'+fw.uart_tx_source(baud))
             s,r,rows,cap=transfer(info,img,data,syms,div,(0,0,15),0)
             assert (s,r)==(0xa2,0),(s,r)

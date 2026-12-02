@@ -1,0 +1,162 @@
+{
+  "scope": "Local V4d candidate. Local GDS bytes and reports are identified separately from any hosted job. Procedures in docs/PHYSICAL.md and docs/RESULTS.md.",
+  "inputs_outputs_sha256": {
+    "project.v": "38317983f4835a98a7e450cc137983e6a70b99250b4d48fbb5b66298d16ba3ba",
+    "ppe_engine.v": "c8384834d3d53240f06e0ed2f93cfb80c4e1867cee728865edc16811ed7dbf0d",
+    "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+    "config.json": "e9e35ee1cc4e72c21020c8fd9581dcc19d136972970f84fc1dd13e16c8a26824",
+    "tt_um_haibara_ppe1.gds": "cc201db7bdd836d308d76c5d499aa78ae46afa90d561c68a55abe9a7f3d0f338",
+    "tt_um_haibara_ppe1.v": "19adc4847b31495e1916d39d44dc78fe3b1c24c075747d589c5853818907f1cc",
+    "tt_um_haibara_ppe1.nom.spef": "aac69cd068657b1e4aa7b4f0a5e28100165fd2a14745921ec58f4a11b1f3436e",
+    "tt_um_haibara_ppe1.lef": "ce6de8c8dfb7f7379eb01ddacdc8e6a1065e49d8d5336966bd48e432c42ae9d6"
+  },
+  "tools": {
+    "LibreLane": "3.1.0.dev4",
+    "tt_support_tools": "76fd03a5b3f83f2dedb358d35bf6daa1874f5e4c",
+    "PDK": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008"
+  },
+  "local_metrics": {
+    "timing__setup__ws": 8.226151548333727,
+    "timing__hold__ws": 0.10645334914883084,
+    "timing__setup_vio__count": 0,
+    "timing__hold_vio__count": 0,
+    "design__max_slew_violation__count": 0,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0,
+    "design__instance__area__stdcell": 42090.5,
+    "design__instance__area__macros": 28127.1,
+    "design__lvs_error__count": 0,
+    "route__drc_errors": 0,
+    "antenna__violating__nets": 0
+  },
+  "local_precheck_passed": [
+    "KLayout pin label overlapping drawing",
+    "KLayout SG13CMOS5L DRC",
+    "KLayout zero area",
+    "KLayout Checks",
+    "Pin check",
+    "Boundary check",
+    "Layer check",
+    "Cell name check",
+    "Analog pin check",
+    "Verilog syntax check"
+  ],
+  "local_rtl_cocotb_2_0_1_iverilog_12": [
+    "download_execute_reload_and_mask",
+    "incomplete_frame_reset_and_abort",
+    "public_pins_uart_receive",
+    "public_pins_spi_transfer",
+    "public_pins_i2c_register_read",
+    "public_pins_jtag_tap",
+    "resident_upper_word_and_crc",
+    "boundaries_queues_and_filtered_glitches",
+    "sampled_gpio_handoff",
+    "i2c_stop_requires_actual_high"
+  ],
+  "local_gate_cocotb_2_0_1_tinytapeout_iverilog_13": [
+    "download_execute_reload_and_mask",
+    "incomplete_frame_reset_and_abort",
+    "public_pins_uart_receive",
+    "public_pins_spi_transfer",
+    "public_pins_i2c_register_read",
+    "public_pins_jtag_tap",
+    "resident_upper_word_and_crc",
+    "boundaries_queues_and_filtered_glitches",
+    "sampled_gpio_handoff",
+    "i2c_stop_requires_actual_high"
+  ],
+  "i2c_rc_sweep": {
+    "seed": 29637,
+    "examples": 672,
+    "counts": {
+      "initial": {
+        "ordinary": 672,
+        "temporary_clamp": 672,
+        "stuck_at_stop": 672,
+        "missed_bus_free": 1064,
+        "false_completion": 192,
+        "min_bus_free_ticks": {
+          "100": 67,
+          "400": 24
+        },
+        "min_period_ticks": {
+          "100": 500,
+          "400": 125
+        }
+      },
+      "wait for SDA": {
+        "ordinary": 672,
+        "temporary_clamp": 672,
+        "stuck_at_stop": 672,
+        "missed_bus_free": 0,
+        "false_completion": 0,
+        "min_bus_free_ticks": {
+          "100": 250,
+          "400": 75
+        },
+        "min_period_ticks": {
+          "100": 500,
+          "400": 125
+        }
+      }
+    }
+  },
+  "c_host_runs": [
+    {
+      "status": "pass",
+      "seed": 7193,
+      "rounds": 64,
+      "system_clocks": 13551910,
+      "decoded_24_bit_host_frames": 31872,
+      "wait_ticks": [
+        4,
+        17
+      ],
+      "framing_errors": 0,
+      "bus_conflicts": 0,
+      "c_driver_sha256": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9"
+    },
+    {
+      "status": "pass",
+      "seed": 16983,
+      "rounds": 64,
+      "system_clocks": 13729568,
+      "decoded_24_bit_host_frames": 32289,
+      "wait_ticks": [
+        4,
+        17
+      ],
+      "framing_errors": 0,
+      "bus_conflicts": 0,
+      "c_driver_sha256": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9"
+    },
+    {
+      "status": "pass",
+      "seed": 37427,
+      "rounds": 64,
+      "system_clocks": 13596401,
+      "decoded_24_bit_host_frames": 31980,
+      "wait_ticks": [
+        4,
+        17
+      ],
+      "framing_errors": 0,
+      "bus_conflicts": 0,
+      "c_driver_sha256": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9"
+    },
+    {
+      "status": "pass",
+      "seed": 58027,
+      "rounds": 64,
+      "system_clocks": 13844409,
+      "decoded_24_bit_host_frames": 32559,
+      "wait_ticks": [
+        4,
+        17
+      ],
+      "framing_errors": 0,
+      "bus_conflicts": 0,
+      "c_driver_sha256": "6f4ea90d0aecc35e205fd434e684e5232772d503af8905fb8fe2980e73186af9"
+    }
+  ]
+}

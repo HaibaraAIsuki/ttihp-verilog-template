@@ -67,7 +67,11 @@ module harness(input wire clk, strobe, input wire [31:0] request,
         else if(strobe && opcode==10 && request[27:24]==0) async_enable<=request[3:0]==4;
     // The script may add a third-party stretch/glitch while a target is active.
     assign peer_drive = script_drive | target_drive | async_drive | {3'b0,onewire_pull} | raw_mask;
-    assign peer_value = (~script_drive | script_value) & (~target_drive | target_value) & (~async_drive | async_val) & {3'b111,!onewire_pull} & (~raw_mask | raw_value) & peer_drive;
+    wire [3:0] peer_low=(script_drive & ~script_value) | (target_drive & ~target_value) |
+                        (async_drive & ~async_val) | {3'b0,onewire_pull} | (raw_mask & ~raw_value);
+    wire [3:0] peer_high=(script_drive & script_value) | (target_drive & target_value) |
+                         (async_drive & async_val) | (raw_mask & raw_value);
+    assign peer_value=peer_high & ~peer_low;
     wire [31:0] target0, target1, target2;
     peripheral partner(.clk(clk),.reset(reset_fixture),
         .config_write(strobe && opcode==10 && request[27:24]==0),
@@ -75,9 +79,16 @@ module harness(input wire clk, strobe, input wire [31:0] request,
         .config_data(request[23:0]),.pins(pins),.drive(target_drive),.value(target_value),
         .detail0(target0),.detail1(target1),.detail2(target2));
     reg [3:0] idle_drive = 0, idle_value = 0, pulls = 4'hf;
-    wire collision = |(oe[3:0] & peer_drive & (out[3:0] ^ peer_value));
+    // Only the script can coexist with a selected target. Compare separate
+    // drivers directly so transitions within one source do not self-collide.
+    wire [3:0] peer_clash=(script_drive & target_drive & (script_value ^ target_value)) |
+                          (script_drive & async_drive & (script_value ^ async_val)) |
+                          (script_drive & raw_mask & (script_value ^ raw_value)) |
+                          (script_drive & script_value & {3'b0,onewire_pull});
+    wire collision = |((oe[3:0] & out[3:0] & peer_low) |
+                        (oe[3:0] & ~out[3:0] & peer_high) | peer_clash);
     // Wired-low resolution, direction strobes recorded for the decoder.
-    assign pins = (~oe[3:0] | out[3:0]) & (~peer_drive | peer_value) &
+    assign pins = (~oe[3:0] | out[3:0]) & (~peer_low) &
                   (oe[3:0] | peer_drive | pulls);
 
     wire cs_n, sclk, mosi, busy, finished;

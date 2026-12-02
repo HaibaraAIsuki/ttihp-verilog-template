@@ -66,3 +66,54 @@ A separate host-port test returned 64 distinct 32-bit IDCODE trials (seed 70801)
 Actual post-route gate replay, when recorded, uses `gl_traces.py` to generate run-length-compressed public-pin transactions after the independent host/device scoreboards have passed. The [four-state replay bench](gl_replay_tb.sv) then supplies those external inputs to the independently compiled netlist and compares the 24 visible output, GPIO data and GPIO-enable bits on every clock. See the main progress record for the tested netlist, tool versions and timing limitations.
 
 Fourteen intentional program mutations provide negative controls for the peer scoreboards. Run `python3 -B -m verification.mutations --library runs/verification/v3/engine.so`. Each unmodified image passed before introducing a single program change. The checks distinguished a missing UART stop check, changed CS/data release ordering, a one-clock SPI timing error, reversed shifting, a missing I²C stretch wait, a too-short low period, the wrong final ACK, too few JTAG reset edges, an incorrect TAP exit, and two invalid 1-Wire waveforms. These are selected faults, not an estimate of overall coverage.
+
+The two V4c local post-route candidates named `physical-release` and `physical-center` both passed these additional four-state functional gate replays. Each netlist matched all checked outputs for 32,244 IDCODE clocks and 336,708 1-Wire clocks. Icarus used the IHP CMOS5L standard-cell, UDP and 256 × 16 SRAM behavioral models. No SDF was annotated. The netlist SHA-256 values were `a4d1639911ba672483d18e6b37302c8161b91e40ec7eb5387da0d2da7072669a` (release) and `a147f580bd2b6e10ff13b194acae2c7d22251d03c7785a0f8fad22039d19b2d0` (center). The JTAG and 1-Wire stimulus vector SHA-256 values were `426776fcab1f42826cd5decd7dcc2fb4233917c856964e6f6469dea3d69ccacc` and `d48c5155c765d6bfb7257ae9716a8e88f7e9cd507fc412a023497ffdced285d5`.
+
+```sh
+bash verification/build_top.sh runs/verification/top-v4c experiments/sram_c/ppe_engine.v experiments/v3/project.v
+python3 -B -m verification.gl_traces --library runs/verification/top-v4c/top.so --out runs/verification/replay --checked
+# Set PDK_PROCESS_DIR to the pinned ihp-sg13cmos5l directory.
+bash verification/replay_netlist.sh "$NETLIST" "$PDK_PROCESS_DIR" test/sram_model runs/verification/replay
+```
+
+### Released-pin observations
+
+The physical output contract compares all dedicated output bits, every GPIO enable, and data on each enabled GPIO. A disabled driver disconnects the raw output latch from the pin. The v4d experiment can preserve that latch's former value to separate data changes from enable deassertion. A valid high-impedance release can consequently disagree with v4c on an unconnected internal data value. The replay bench reports the number of such cycles and a lane mask separately. Pass `+STRICT_RAW` directly to the compiled replay when both designs promise the same raw internal behavior. A mismatch in enable, driven data or a dedicated output always fails. Static timing and an external measurement are still needed to characterize pad-level skew.
+
+### Symbolic SPI verification and negative controls
+
+The [bounded SPI harness](formal_spi/check.sv) loads the actual assembled program into the complete RTL using its command port. An independent peripheral samples MOSI on the selected clock edges and independently schedules each MISO bit. The host and peripheral bytes are arbitrary and independent. Reset precedes loading, the host is quiescent during the frame, pins have ideal digital bias and the filter is bypassed. A transfer must select exactly once, generate sixteen clock transitions separated by 25 clocks, deliver both bytes in order, deassert select and release the pins. There are 548 checked time steps.
+
+With the [V4c engine](../experiments/sram_c/ppe_engine.v), BTORMC passed all four modes for any per-bit additional launch lag from 0–22 clocks after the peer's clock-edge observation. In this synchronous peer, observation and updating MISO add an initial clock relative to the DUT pin transition. Allowing 23 additional clocks yielded a mode-0 counterexample. An intentionally reversed MISO sampling instruction also yielded a counterexample. The complete mode-0 transaction with different bytes and a 21-clock lag reached its cover at step 546. The first monitor incorrectly retained an arbitrary pre-reset chip-select sample and reported an impossible deselection immediately after reset. Clearing the monitor's preceding levels on reset fixed this testbench error without changing the core.
+
+```sh
+source ~/opt/oss-cad-suite/environment
+for mode in 0 1 2 3; do
+    python3 -B -m verification.formal_spi.run "$mode" --revision v4c --lag-max 22
+done
+python3 -B -m verification.formal_spi.run 0 --revision v4c --task cover --lag-max 21
+```
+
+These are bounded full-frame protocol checks with a specified digital peer. They do not prove arbitrary SPI programs, asynchronous analog timing, or an indefinitely running stream.
+
+## Additional digital timing checks on V4d
+
+The updated SPI full-frame bounded checks passed all four modes on V4d at the same 0–22-clock additional lag. [UART RX](formal_uart/check.sv) fixed the first falling edge and allowed arbitrary payload, 425–443 clocks independently per bit, an immediately following start, and arbitrary chatter between all timing windows in which a bit is guaranteed stable. While the sender may jitter independently, it must stay at the specified value in each interior. Each checked frame completed and matched its byte with relative arming offsets 0, 31, 501, 504, 505 and 506. Offset 507 yielded a start-timeout counterexample. Offset is relative to the harness's `WORDS+7` anchor, not the raw WAIT operand. Byte 0x5a reached the arm-31 cover. These are bounded proofs of one complete frame.
+
+An independent [16-state JTAG TAP](formal_jtag/check.sv) accepted all symbolic starting states, independent host/target bytes and independently varying TDO launch lags of 0–22 additional clocks with the complete IR4/DR8 image. The 1,533-step BMC required five reset clocks to work from any TAP state, exactly one four-bit IR update to instruction 2 and one eight-bit DR update, both correctly ordered bytes, TCK half-period at least 25 clocks and an exit to Run-Test/Idle. Increasing the lag allowance to 23 or removing one reset clock generated counterexamples. The cover reached Pause-IR at power-up followed by a completed transaction with different payloads. As in SPI, the synchronous monitor contributes one observation/update clock, so a physical wire test must state its own edge reference.
+
+```sh
+source ~/opt/oss-cad-suite/environment
+python3 -B -m verification.formal_uart.run --revision v4d --arm 506
+python3 -B -m verification.formal_uart.run --revision v4d --arm 31 --task cover
+python3 -B -m verification.formal_jtag.run --max-lag 22
+python3 -B -m verification.formal_jtag.run --max-lag 19 --task cover
+```
+
+In a separate [UART sweep](margins.py), all 256 bytes, four quantized sender phases and two jitter patterns were tested at 13 average bit periods for each of 9600 and 115200 baud. In 53,248 two-frame trials, all ±2% cases completed correctly. At −5.5% bit period every trial failed. The other excursions are stress measurements for the specified model and clock, not guaranteed baud-tolerance limits.
+
+## Bus-clear peer and false-positive controls
+
+`python3 -B -m verification.i2c_recovery --library runs/verification/suite/v4d/engine/engine.so` passed 472 directed pin-level cases and detected ten intentional firmware mutations. The controller never actively drove high. The peer exercised 100 and 400 kHz, bypass and filtered inputs, release during either phase of every one of the nine recovery pulses, stretch on recovery clocks and STOP, delayed final SDA, an idle bus, initial SCL held low, persistent SDA, and a late ninth-clock release. It independently counted resolved edges and checked minimum low, high, period, STOP setup and post-STOP bus-free times. Deliberate controller STOP was checked separately from an SDA rise caused by the target itself. A timeout can release the lines without a valid protocol ending.
+
+Without stretch the recovery rising-edge spacing was 503/128 ticks for the standard/fast images, or 506/131 with filtering. At the modeled SCL release phase, 509 extra ticks passed and 510 failed with bypass, or 506 passed and 507 failed with filtering. A permanently low SDA produced nine rising recovery edges, zero controller SDA drives and FAULT at 5,042/1,667 ticks with bypass or 5,069/1,694 filtered. Each image is 25 words. On an otherwise idle digital bus the controller made no transitions. See the [separate firmware contract](../programs/README.md#i²c-bus-recovery). An external electrical short is outside the controller's ability to repair.

@@ -2,7 +2,7 @@
 
 ## Start here
 
-The integrated V4c candidate in [src](src/) uses one 256 × 16 IHP SRAM, one sequencer and four bidirectional protocol lanes. A portable synchronous memory substitutes for the macro during FPGA evaluation. The official ASIC top is tt_um_haibara_ppe1. The original four Tiny Tapeout workflows are retained.
+The integrated V4d candidate in [src](src/) uses one 256 × 16 IHP SRAM, one sequencer and four bidirectional protocol lanes. A portable synchronous memory substitutes for the macro during FPGA evaluation. The official ASIC top is tt_um_haibara_ppe1. The original four Tiny Tapeout workflows are retained.
 
 Read [the specification](docs/SPEC.md), [instruction and host contract](docs/ISA.md), [decision record](docs/DECISIONS.md) and [execution evidence](docs/PROGRESS.md). Architectural choices are candidates under owner review. Do not overwrite the user's main branch, submit a competition form or publish vendor manuals. Generated layout files, waveforms and board bitstreams are local outputs or workflow artifacts.
 

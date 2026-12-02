@@ -1,4 +1,4 @@
-"""Run the portable host library against the public pins of the V4c RTL model."""
+"""Run the portable host library against the public bus of the selected RTL revision."""
 import argparse
 import binascii
 import ctypes as C
@@ -19,7 +19,7 @@ class Lab:
         for name, result, args in [
             ("read",C.c_uint8,[]),("oe",C.c_uint8,[]),("cycle",C.c_uint64,[]),
             ("ticks",None,[C.c_int]),("errors",C.c_int,[]),("write",None,[C.c_uint8]),
-            ("peer",None,[C.c_uint8,C.c_uint8]),("drop",None,[])]:
+            ("control",None,[C.c_uint8,C.c_uint8]),("peer",None,[C.c_uint8,C.c_uint8]),("drop",None,[])]:
             f=getattr(self.api,"lab_"+name); f.argtypes=[ptr,*args]; f.restype=result
             setattr(self,name,lambda *a, f=f:f(self.obj,*a))
         self.host=CheckedHost(self.write,self.read,lambda:self.ticks(4))

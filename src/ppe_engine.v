@@ -1,5 +1,5 @@
 /*
- * PPE-1 experimental resident programs and cooperative protocol switching
+ * PPE-1 experimental GPIO turn-around with clocked output-data hold
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -42,6 +42,10 @@ module ppe_engine (
     reg [3:0] drive_value, drive_enable;
     assign pin_out = {4'b0000, drive_value};
     assign pin_oe = {4'b0000, drive_enable};
+    // A released pad must not see its data latch change in the same cycle
+    // as output-enable deassertion. Old data on a high-Z lane is observable
+    // at the dedicated debug bus but is electrically disconnected.
+    wire [3:0] terminal_value = drive_value & drive_enable;
 
     wire [15:0] insn;
     wire [3:0] op = insn[15:12];
@@ -49,6 +53,8 @@ module ppe_engine (
     wire [3:0] mask = insn[11:8];
     wire [3:0] value = insn[7:4];
     wire [3:0] enable = insn[3:0];
+    wire [3:0] next_enable = enable & ~(open_drain & value);
+    wire [3:0] data_mask = mask & ~(drive_enable & ~next_enable);
     wire [1:0] lane = insn[1:0];
     wire direction = insn[2];
     wire [7:0] target_pc = insn[7:0];
@@ -204,12 +210,14 @@ module ppe_engine (
             done <= 1'b0;
             fault <= 1'b1;
             stop_requested <= 0;
-            drive_value <= 4'b0;
+            drive_value <= terminal_value;
             drive_enable <= 4'b0;
         end
     endtask
 
     always @(posedge clk) begin
+        // Housekeeping is one full clock after release; no host/ISA latency.
+        if (!running) drive_value <= 0;
         if (!rst_n || clearing || parking || selecting) begin
             // Reset/CLEAR invalidate storage. PARK and valid WINDOW retain it.
             if (!rst_n || clearing) begin
@@ -237,7 +245,9 @@ module ppe_engine (
             running <= 0;
             done <= 0;
             fault <= 0;
-            drive_value <= 0;
+            // TT masks OE combinationally while rst_n/ena are low. Normal
+            // host operations instead preserve data during a release edge.
+            drive_value <= !rst_n ? 4'b0 : terminal_value;
             drive_enable <= 0;
         end else if (!fault) begin
             if (request) stop_requested <= 1;
@@ -298,7 +308,7 @@ module ppe_engine (
                             stop_requested <= 0;
                             done <= 1;
                             result <= rx;
-                            drive_value <= 0;
+                            drive_value <= terminal_value;
                             drive_enable <= 0;
                         end else
                             stop_fault();
@@ -307,10 +317,9 @@ module ppe_engine (
                             pc <= pc;
                         end
                         I_DRIVE: begin
-                            drive_value <= (drive_value & ~mask) |
-                                           (mask & value & ~open_drain[3:0]);
-                            drive_enable <= (drive_enable & ~mask) |
-                                            (mask & enable & ~(open_drain[3:0] & value));
+                            drive_value <= (drive_value & ~data_mask) |
+                                           (data_mask & value & ~open_drain);
+                            drive_enable <= (drive_enable & ~mask) | (mask & next_enable);
                         end
                         I_WAIT: if (sampled[wait_lane] != wait_level) begin
                             if (elapsed == {3'b0, wait_limit})
@@ -377,7 +386,7 @@ module ppe_engine (
                                 done <= 1;
                                 stop_requested <= 0;
                                 result <= rx;
-                                drive_value <= 0;
+                                drive_value <= terminal_value;
                                 drive_enable <= 0;
                             end
                         end else stop_fault();
@@ -402,7 +411,7 @@ module ppe_engine (
         end
     end
 `ifdef FORMAL
-    `include "sram_c_properties.vh"
+    `include "pad_release_properties.vh"
 `endif
 endmodule
 `default_nettype wire

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 365" role="img"><title>Routed GPIO output-data transition relative to output-enable release</title><desc>Left panel models a same-cycle release. Right panel models one cycle of data hold.</desc>
+<rect width="1020" height="365" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#102338">
+<text x="30" y="38" font-size="24" font-weight="700">When does output data change after release?</text>
+<text x="30" y="65" font-size="15">Nanoseconds at the project boundary. Intervals span all four lanes and both data directions.</text>
+<text x="30" y="109" font-size="18" font-weight="700">v4c · Same-cycle update</text>
+<text x="30" y="155" font-size="14">fast</text>
+<line x1="115" x2="485" y1="150" y2="150" stroke="#e1e6eb"/>
+<line x1="324.30" x2="445.04" y1="150" y2="150" stroke="#ab4d17" stroke-width="6" stroke-linecap="round"/>
+<text x="384.67" y="139" text-anchor="middle" font-size="13">-0.411 to -0.042</text>
+<text x="30" y="207" font-size="14">typical</text>
+<line x1="115" x2="485" y1="202" y2="202" stroke="#e1e6eb"/>
+<line x1="258.16" x2="453.14" y1="202" y2="202" stroke="#ab4d17" stroke-width="6" stroke-linecap="round"/>
+<text x="355.65" y="191" text-anchor="middle" font-size="13">-0.613 to -0.017</text>
+<text x="30" y="259" font-size="14">slow</text>
+<line x1="115" x2="485" y1="254" y2="254" stroke="#e1e6eb"/>
+<line x1="141.99" x2="465.08" y1="254" y2="254" stroke="#ab4d17" stroke-width="6" stroke-linecap="round"/>
+<text x="303.54" y="243" text-anchor="middle" font-size="13">-0.968 to 0.019</text>
+<line x1="131.37" x2="131.37" y1="274" y2="281" stroke="#8091a0"/>
+<text x="131.37" y="299" text-anchor="middle" font-size="13">-1</text>
+<line x1="213.23" x2="213.23" y1="274" y2="281" stroke="#8091a0"/>
+<text x="213.23" y="299" text-anchor="middle" font-size="13">-0.75</text>
+<line x1="295.09" x2="295.09" y1="274" y2="281" stroke="#8091a0"/>
+<text x="295.09" y="299" text-anchor="middle" font-size="13">-0.5</text>
+<line x1="376.95" x2="376.95" y1="274" y2="281" stroke="#8091a0"/>
+<text x="376.95" y="299" text-anchor="middle" font-size="13">-0.25</text>
+<line x1="458.81" x2="458.81" y1="274" y2="281" stroke="#8091a0"/>
+<text x="458.81" y="299" text-anchor="middle" font-size="13">0</text>
+<text x="530" y="109" font-size="18" font-weight="700">v4d · Registered hold</text>
+<text x="530" y="155" font-size="14">fast</text>
+<line x1="615" x2="985" y1="150" y2="150" stroke="#e1e6eb"/>
+<line x1="849.45" x2="945.47" y1="150" y2="150" stroke="#08766c" stroke-width="6" stroke-linecap="round"/>
+<text x="897.46" y="139" text-anchor="middle" font-size="13">19.450 to 19.840</text>
+<text x="530" y="207" font-size="14">typical</text>
+<line x1="615" x2="985" y1="202" y2="202" stroke="#e1e6eb"/>
+<line x1="783.17" x2="914.25" y1="202" y2="202" stroke="#08766c" stroke-width="6" stroke-linecap="round"/>
+<text x="848.71" y="191" text-anchor="middle" font-size="13">19.182 to 19.713</text>
+<text x="530" y="259" font-size="14">slow</text>
+<line x1="615" x2="985" y1="254" y2="254" stroke="#e1e6eb"/>
+<line x1="659.04" x2="846.82" y1="254" y2="254" stroke="#08766c" stroke-width="6" stroke-linecap="round"/>
+<text x="752.93" y="243" text-anchor="middle" font-size="13">18.679 to 19.440</text>
+<line x1="615.00" x2="615.00" y1="274" y2="281" stroke="#8091a0"/>
+<text x="615.00" y="299" text-anchor="middle" font-size="13">18.5</text>
+<line x1="738.33" x2="738.33" y1="274" y2="281" stroke="#8091a0"/>
+<text x="738.33" y="299" text-anchor="middle" font-size="13">19</text>
+<line x1="861.67" x2="861.67" y1="274" y2="281" stroke="#8091a0"/>
+<text x="861.67" y="299" text-anchor="middle" font-size="13">19.5</text>
+<line x1="985.00" x2="985.00" y1="274" y2="281" stroke="#8091a0"/>
+<text x="985.00" y="299" text-anchor="middle" font-size="13">20</text>
+<text x="30" y="338" font-size="14">Negative values mean data can change while OE is still active. Positive values mean data follows OE. Each panel uses its own axis.</text>
+</g></svg>

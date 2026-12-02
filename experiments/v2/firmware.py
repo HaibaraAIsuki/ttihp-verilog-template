@@ -1,6 +1,6 @@
 """Experimental v2 firmware. Base encodings and programs remain compatible."""
 from tools import assembler
-from tools.programs import i2c_source, bit_period, delays
+from tools.programs import i2c_source_v2 as i2c_source, bit_period, delays
 
 
 encode_v2 = assembler.encode_v2

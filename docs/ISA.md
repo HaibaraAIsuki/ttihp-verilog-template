@@ -1,6 +1,6 @@
 # PPE-1 instruction set and host interface
 
-This document specifies the V4c candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
+This document specifies the V4d candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
 
 ## Instruction effects
 
@@ -23,6 +23,8 @@ An instruction normally takes one rising edge. Timed operations below count thei
 | TXGET / RXPUT n | Fxxx, RXPUT [11], deadline [10:0] | Queue to TX, or RX to queue. Codes 0–2046 encode 1–2,047 attempts. Code 2047 waits without limit. A successful operation consumes one edge. |
 
 Unassigned instruction forms and nonzero reserved operand bits fault. A valid intentional infinite loop can run forever. A 2-flop input synchronizer means a pin change meeting setup at edge N can first be used by an instruction at edge N+2. Enabled filters require four equal synchronized samples, adding three clean-edge clocks. Poll frequency adds program-dependent latency. These counts do not bound analog metastability or pin rise time.
+
+For push-pull lanes in V4d, a masked release that would change value and disable a previously driven lane holds its old data value on that release edge. A terminal instruction or host fault, CLEAR or PARK releases its pins and preserves any previously driven high level for the first isolated edge. An idle cycle clears the disconnected raw data. An explicit DRIVE on an already disconnected lane can preload its next value. Assert OE after preload when first driving an external push-pull bus. An asynchronous change to reset or enable gates OE immediately and has a different path. Firmware should still finish with the peer's required idle state.
 
 ## Host pins and commands
 

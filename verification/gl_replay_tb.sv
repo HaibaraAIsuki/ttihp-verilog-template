@@ -11,7 +11,8 @@ module ppe_pin_replay;
     tt_um_haibara_ppe1 dut (.ui_in(ui),.uo_out(uo),.uio_in(pins),
                              .uio_out(data),.uio_oe(oe),.clk(clk),.rst_n(rst_n),.ena(ena));
 
-    integer fd, lines=0, cycles=0, n, k, fields;
+    integer fd, lines=0, cycles=0, n, k, fields, raw_diff_cycles=0;
+    reg [7:0] raw_diff_lanes=0;
     reg [7:0] rv, ev, uv, pv, want_uo, want_data, want_oe;
     string path;
     initial begin
@@ -27,7 +28,12 @@ module ppe_pin_replay;
                     rst_n=rv[0]; ena=ev[0]; ui=uv; peer=pv;
                     #10 clk=1; #9;
                     cycles=cycles+1;
-                    if ({uo,data,oe} !== {want_uo,want_data,want_oe})
+                    if ((data & ~want_oe) !== (want_data & ~want_oe)) begin
+                        raw_diff_cycles=raw_diff_cycles+1;
+                        raw_diff_lanes=raw_diff_lanes | ((data ^ want_data) & ~want_oe);
+                        if ($test$plusargs("STRICT_RAW")) $fatal(1,"raw high-Z data mismatch at cycle %0d",cycles);
+                    end
+                    if ({uo,(data & oe),oe} !== {want_uo,(want_data & want_oe),want_oe})
                         $fatal(1,"line=%0d cycle=%0d expected=%h observed=%h",lines,cycles,
                                {want_uo,want_data,want_oe},{uo,data,oe});
                     #1 clk=0;
@@ -35,7 +41,7 @@ module ppe_pin_replay;
             end else if (!$feof(fd)) $fatal(1,"bad trace field");
         end
         if (cycles<1000) $fatal(1,"incomplete trace");
-        $display("PASS compared all 24 public output value/enable bits for %0d engine cycles (%0d records)",cycles,lines);
+        $display("PASS dedicated outputs, GPIO enables and driven values matched for %0d engine cycles (%0d records); high-Z raw-data mismatch cycles=%0d lane_mask=%h",cycles,lines,raw_diff_cycles,raw_diff_lanes);
         $finish;
     end
 endmodule

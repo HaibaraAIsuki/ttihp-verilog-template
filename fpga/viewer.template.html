@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPE-1 board waveforms</title>
+<style>
+:root{color-scheme:light;--ink:#182327;--sub:#47575a;--line:#d4dad8;--bg:#f6f7f3;--accent:#11695f}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:34px clamp(15px,4vw,50px)}
+h1{font-weight:650;letter-spacing:-.04em;line-height:1.1;margin:6px 0 10px;font-size:clamp(28px,5vw,52px)}
+h2{font-size:23px;margin:8px 0}.small,small{color:var(--sub);font-size:13px}
+section{background:white;border:1px solid var(--line);border-radius:12px;margin:22px 0;padding:18px}
+nav, .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+button,select{border:1px solid #aebbb6;background:#fff;color:var(--ink);border-radius:6px;padding:7px 12px;font:inherit}
+button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+svg{display:block;width:100%;height:auto;min-width:600px;background:#fcfdfa;border:1px solid var(--line);border-radius:6px;margin:9px 0}
+.plot{overflow-x:auto}svg text{font:12px ui-monospace,monospace;fill:#354245}
+code{overflow-wrap:anywhere;font-size:.89em}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:150px}#detail{min-height:22px}
+summary{cursor:pointer}p{max-width:92ch}footer{padding-bottom:18px} .label{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.09em}
+</style>
+<main><div class="label">PPE-1 • Hardware verification</div><h1>Board waveforms</h1>
+<p>These events were recorded on an ACZ702 running the complete chip interface. Each clock cycle spans 20 ns at the nominal 50 MHz board clock. The traces show internal digital connections to FPGA test partners.</p>
+<section><nav><label for="which">Recorded transaction</label><select id="which"></select></nav>
+<h2 id="title"></h2><p id="desc"></p>
+<div class="plot"><svg id="plot" aria-label="Digital signals over engine clock cycles" role="img" viewBox="0 0 980 300"></svg></div>
+<div class="controls"><button id="less">Zoom out</button><button id="more">Zoom in</button><button id="fit">Full trace</button><button id="active">Signal activity</button><label for="pan">Pan</label><input id="pan" type="range" min=0 max=1000 value=0></div>
+<p id="detail" class="small" aria-live="polite">Point to the waveform for an exact clock and pin sample.</p>
+<details><summary>Evidence for this recording</summary><p id="metadata" class="small"></p></details>
+</section><footer class="small">The event recorder stores one row when a sampled signal changes. Horizontal lines retain their previous value. OE is the chip output-enable mask. A released pin follows the fixture’s configured pull or its active partner. This viewer does not measure pad voltages, analog rise time or ASIC timing.</footer></main>
+<script>
+const D=/* EMBEDDED_RECORDS */;
+let sel=0,left=0,span=1,max=1,cursor=null;const $=id=>document.getElementById(id);
+D.forEach((d,i)=>{let o=document.createElement('option');o.value=i;o.textContent=d.title;$('which').append(o)});
+const ns='http://www.w3.org/2000/svg',plot=$('plot'),x0=125,x1=966;
+function el(tag,attrs,txt){let n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;plot.appendChild(n);return n}
+function row(t){let rows=D[sel].trace,i=0,j=rows.length-1;while(i<j){let m=Math.ceil((i+j)/2);if(rows[m][0]<=t)i=m;else j=m-1}return rows[i]}
+const hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');function x(t){return x0+(t-left)*(x1-x0)/span}
+function draw(){plot.replaceChildren();let d=D[sel], chans=[];
+ d.lanes.forEach((n,i)=>{if(n!=='—')chans.push([n,4+i,'#126d64'])});
+ d.lanes.forEach((n,i)=>{if(n!=='—'&&d.trace.some(r=>r[1]&(1<<i)))chans.push([n+' OE',i,'#94561b'])});
+ d.lanes.forEach((n,i)=>{if(n!=='—'&&d.trace.some(r=>r[1]&(1<<(12+i))))chans.push([n+' peer OE',12+i,'#556593'])});
+ if(d.title.startsWith('Output release'))chans.push(['Lane 0 raw out',16,'#713c79']);
+ chans.push(['Running',20,'#425058'],['Done',21,'#425058'],['Fault',22,'#a3454d']);
+ let H=32*chans.length+40;plot.setAttribute('viewBox',`0 0 980 ${H}`);
+ for(let k=0;k<=5;k++){let xx=x0+(x1-x0)*k/5;el('line',{x1:xx,x2:xx,y1:4,y2:H-25,stroke:'#dce1dd'});el('text',{x:xx,y:H-6,'text-anchor':k==0?'start':k==5?'end':'middle'},Math.round(left+span*k/5).toLocaleString())}
+ let changes=d.trace.filter(r=>r[0]>left&&r[0]<=left+span);
+ chans.forEach(([n,bit,color],i)=>{let base=29+i*32;el('text',{x:6,y:base-5},n);let y=v=>base-(v?15:0);let v=(row(left)[1]>>>bit)&1;
+  let points=[[x0,y(v)]];for(let [t,s] of changes){let nv=(s>>>bit)&1;if(nv!==v){points.push([x(t),y(v)],[x(t),y(nv)]);v=nv}}
+  points.push([x1,y(v)]);el('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':1.8,'vector-effect':'non-scaling-stroke'})});
+ if(cursor!==null&&cursor>=left&&cursor<=left+span)el('line',{x1:x(cursor),x2:x(cursor),y1:4,y2:H-25,stroke:'#28362e','stroke-dasharray':'4 3'});
+ $('pan').value=(max>span)?Math.round(left*1000/(max-span)):0}
+function fit(){left=0;span=max;cursor=null;draw()}
+function zoom(mult){let mid=cursor!==null&&cursor>=left&&cursor<=left+span?cursor:left+span/2;span=Math.min(max,Math.max(8,Math.round(span*mult)));left=Math.min(max-span,Math.max(0,Math.round(mid-span/2)));draw()}
+function active(){let r=D[sel].trace,ss=r.filter((v,i)=>i>0&&((r[i-1][1]^v[1])&0xfffff));if(!ss.length){fit();return}
+ let gaps=ss.slice(1).map((v,i)=>v[0]-ss[i][0]).sort((a,b)=>a-b);let med=gaps[Math.floor(gaps.length/2)]||1;
+ let a=ss[0][0],b=ss[ss.length-1][0];if(ss.length>2&&b-ss[ss.length-2][0]>Math.max(4000,med*80))b=ss[ss.length-2][0];
+ let m=Math.max(8,(b-a)*.035);left=Math.max(0,Math.floor(a-m));span=Math.min(max-left,Math.max(16,Math.ceil(b+m-left)));cursor=null;draw()}
+function select(){sel=+$('which').value;let d=D[sel];max=Math.max(16,d.trace.at(-1)[0]+4);$('title').textContent=d.title;$('desc').textContent=d.desc;
+ $('metadata').replaceChildren();for(let [k,v] of Object.entries({Scenario:d.case,Seed:d.seed,'PL bitstream SHA-256':d.bit,'Original evidence row SHA-256':d.record_sha256,'Rows stored':d.trace.length})){let p=document.createElement('div');p.textContent=k+' — '+v;$('metadata').append(p)}
+ $('detail').textContent='Point to the waveform for an exact clock and pin sample.';active()}
+plot.addEventListener('pointermove',e=>{let rect=plot.getBoundingClientRect();let px=(e.clientX-rect.left)*980/rect.width;if(px<x0||px>x1)return;
+ cursor=Math.round(left+(px-x0)*span/(x1-x0));let [t,s]=row(cursor);$('detail').textContent=`Clock ${cursor.toLocaleString()} (${(cursor*.02).toFixed(2)} µs)  •  Pins ${hex((s>>>4)&15)}  •  Chip OE ${hex(s&15)}  •  Partner OE ${hex((s>>>12)&15)}  •  Last event ${t.toLocaleString()}`;draw()});
+$('which').onchange=select;$('fit').onclick=fit;$('active').onclick=active;$('more').onclick=()=>zoom(.5);$('less').onclick=()=>zoom(2);
+$('pan').oninput=()=>{left=Math.round((max-span)*(+$('pan').value)/1000);cursor=null;draw()};select();
+</script></html>

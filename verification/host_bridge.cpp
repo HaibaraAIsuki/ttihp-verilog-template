@@ -26,6 +26,7 @@ void lab_write(Lab*s, uint8_t v){s->chip.ui_in=v;s->eval();}
 uint8_t lab_read(Lab*s){s->eval();return s->chip.uo_out;}
 uint8_t lab_oe(Lab*s){s->eval();return s->chip.uio_oe;}
 void lab_ticks(Lab*s,int n){s->ticks(n);}
+void lab_control(Lab*s,uint8_t enabled,uint8_t reset_n){s->chip.ena=enabled;s->chip.rst_n=reset_n;s->eval();}
 void lab_peer(Lab*s,uint8_t enable, uint8_t value){s->ext_enable=enable;s->ext_data=value;s->eval();}
 uint64_t lab_cycle(Lab*s){return s->cycle;}
 int lab_errors(Lab*s){return s->errors;}

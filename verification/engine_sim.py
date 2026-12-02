@@ -67,10 +67,12 @@ class Engine:
         return self.state
 
 
-def check_terminal(state, expected=0, fault=False):
+def check_terminal(state, expected=0, fault=False, *, require_zero_shadow=False):
     if fault:
         assert state >> 24 == 4, f"expected fault, got {state:07x}"
     else:
         assert state >> 24 == 2, f"expected done, got {state:07x}"
         assert (state >> 16) & 255 == expected, f"got {(state >> 16)&255:02x}, expected {expected:02x}"
-    assert not state & 0xffff, f"pins still driven at stop {state:07x}"
+    assert not (state & 0xff00), f"pins still driven at stop {state:07x}"
+    if require_zero_shadow:
+        assert not (state & 255), f"nonzero high-impedance output shadow {state:07x}"

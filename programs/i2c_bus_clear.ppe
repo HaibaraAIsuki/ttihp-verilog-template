@@ -1,0 +1,34 @@
+# NXP UM10204 3.1.16 bus clear. 50 MHz, 100 kHz ceiling.
+# CONFIG 0x03 (or 0x33 with the v4c+ input filter). SCL0 / SDA1.
+# The host must own the bus exclusively and let external inputs settle first.
+WAIT 0, 1, 512
+BRPIN 1, 1, idle
+COUNT 9
+pulse:
+DRIVE 1, 0, 1
+DELAY 241
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 255
+BRPIN 1, 1, stop
+LOOP pulse
+# Last opportunity for SDA to float high, with SCL already released.
+WAIT 1, 1, 512
+stop:
+# SCL must be observably low before pulling SDA down to prepare STOP.
+DRIVE 1, 0, 1
+WAIT 0, 0, 512
+DELAY 16
+DRIVE 2, 0, 2
+DELAY 241
+DRIVE 1, 1, 1
+WAIT 0, 1, 512
+DELAY 255
+DRIVE 2, 2, 2
+WAIT 1, 1, 512
+# Include bus-free time after actual SDA release.
+idle:
+DELAY 245
+EXPECT 0, 1
+EXPECT 1, 1
+END

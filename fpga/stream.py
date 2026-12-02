@@ -17,12 +17,12 @@ def uart_suite(c,num):
         vals=[rng.randrange(256) for _ in range(frames)]
         def rx(info):
             img=fw.assemble(fw.uart_rx(per))
-            syms=[0x22]*32
+            syms=[0,2,2]+[0x22]*32
             for data in vals:
                 # No idle gap between stop and next start.
                 for k,v in enumerate([0]+bits(data,8,False)+[1]):
                     syms += [0x20|v<<1] * (round((k+1)*per/sym)-round(k*per/sym))
-            syms += [0x22]*16
+            syms += [0x22]*16+[2]*3
             b.load(img,0); b.peer([]); b.words([0xa0000004]); b.begin(0)
             async_link.send(b.link,syms,div)
             status,r=b.status()

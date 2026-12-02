@@ -18,8 +18,8 @@
       "instances": {
         "engine.sram": {
           "location": [
-            3.36,
-            3.78
+            947.52,
+            272.58
           ],
           "orientation": "FS"
         }
@@ -73,5 +73,7 @@
   "MAGIC_WRITE_LEF_PINONLY": 1,
   "RUN_POST_GRT_DESIGN_REPAIR": true,
   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
-  "CTS_SINK_CLUSTERING_SIZE": 8
+  "CTS_SINK_CLUSTERING_SIZE": 8,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 35
 }

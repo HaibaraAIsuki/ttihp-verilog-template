@@ -1,5 +1,8 @@
 """Board-side instrumentation access. Only the host scan path uses this transport."""
+import fcntl
+import os
 import struct
+import tempfile
 import sys
 import time
 from dataclasses import dataclass
@@ -11,6 +14,23 @@ from jtag import Link
 
 
 class LabLink(Link):
+    def __init__(self):
+        path = Path(tempfile.gettempdir()) / f"ppe-acz702-jtag-{os.getuid()}.lock"
+        self.lock_file = path.open("a")
+        # Serialize test sessions, including reconfiguration and post-run reset.
+        fcntl.flock(self.lock_file, fcntl.LOCK_EX)
+        try:
+            super().__init__()
+        except Exception:
+            self.lock_file.close()
+            raise
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self.lock_file.close()
+
     def words(self, values):
         """Pack multiple documented USER1 scans in one FTDI write; TCK is 1 MHz."""
         values = list(values)

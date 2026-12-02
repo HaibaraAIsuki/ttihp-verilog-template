@@ -84,7 +84,8 @@ def spi_external(d, mode, request, response, *, half=25, jitter=0, seed=0, cut=N
                 c.set(levels(sck,launch_mosi,cs=1))
                 c.step(12)
                 check_terminal(d.state,fault=True)
-                return 0,c.edges[-1][0]-start if c.edges else 0
+                release=next((t for t,drive in c.edges if t>=start and not drive&0x400),start)
+                return 0,release-start
             c.step(duration)
             ordinal += 1
     c.set(levels(cs=1))
