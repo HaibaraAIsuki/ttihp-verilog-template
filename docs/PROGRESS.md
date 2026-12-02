@@ -31,6 +31,27 @@ Input snapshot and local Git state are recorded in [HANDOFF.md](../HANDOFF.md). 
 
 The smoke test used the suite's bundled Icarus and cocotb. No software installation or system configuration change was needed.
 
+## GitHub Actions template smoke test · 2026-12-02
+
+[Run 46899169246](https://github.com/HaibaraAIsuki/ttihp-verilog-template/actions/runs/46899169246) tested [commit 2e0f7c5870c107a76abd4ba2bca550267c737f36](https://github.com/HaibaraAIsuki/ttihp-verilog-template/commit/2e0f7c5870c107a76abd4ba2bca550267c737f36) on `main`. AI assistance covered the dispatch, artifact inspection and this record. Owner review of the result is pending.
+
+The baseline commit used `[skip ci]` to suppress automatic push workflows. The following commands dispatched only `test.yaml` and retrieved its evidence. A new dispatch on main will test the current branch tip. Use the linked run to inspect the tested revision.
+
+```bash
+gh api repos/HaibaraAIsuki/ttihp-verilog-template/actions/workflows/test.yaml/dispatches -f ref=main
+gh run watch 46899169246 -R HaibaraAIsuki/ttihp-verilog-template --exit-status --interval 8
+gh run download 46899169246 -R HaibaraAIsuki/ttihp-verilog-template -n test-results -D test/sim_build/github-46899169246
+```
+
+The job succeeded with Icarus 12.0 and cocotb 2.0.1. The log and downloaded XML agree on one pass, zero failures and zero skips. The sole assertion in `test.test_project` checks the sample adder output for 20 + 30. The simulation lasted 100,000 ns and reported seed 1796220533. The runner warned that the summary action targeted Node.js 20 and ran on Node.js 24. The summary and artifact upload both succeeded.
+
+The remote 8x4 declaration was checked separately. The RTL, tests and workflows match the pinned upstream template. The test covers only the sample logic. GitHub lists 2027-03-02 as the expiry date for the [test-results artifact](https://github.com/HaibaraAIsuki/ttihp-verilog-template/actions/runs/46899169246/artifacts/15615156756). The downloaded files are in the ignored simulation build directory and may be removed by a clean.
+
+| File | SHA-256 of downloaded file |
+| --- | --- |
+| results.xml | `826f3437d331685471df235b79058640e1d77057e855f838d3fe4ced9b71009b` |
+| tb.fst | `6941623b0c8debd6da5f0edb719dfb32b67f35d6fd378aaea1e057b81d84cc07` |
+
 ## PPE-1 verification backlog
 
 | Milestone | Evidence needed | Status |
