@@ -11,7 +11,7 @@ class Engine:
         for name, args, result in [
                 ("sim_close", [], None), ("sim_command", [uint, uint], None),
                 ("sim_reset", [], None), ("sim_state", [], uint),
-                ("sim_time", [], ctypes.c_uint64), ("sim_set", [uint], None),
+                ("sim_fifo", [], uint), ("sim_time", [], ctypes.c_uint64), ("sim_set", [uint], None),
                 ("sim_step", [uint, ctypes.c_bool], None)]:
             fn = getattr(self.lib, name)
             fn.argtypes = [ptr] + args
@@ -36,6 +36,10 @@ class Engine:
     @property
     def time(self):
         return self.lib.sim_time(self.sim)
+
+    @property
+    def fifo(self):
+        return self.lib.sim_fifo(self.sim)
 
     @property
     def state(self):

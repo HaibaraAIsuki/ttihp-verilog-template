@@ -1,0 +1,14 @@
+# 8N1 continuous transmitter. One GPIO high stop bit per byte when fed.
+DRIVE 1, 1, 1
+next_byte:
+TXGET FOREVER
+COUNT 8
+DRIVE 1, 0, 1
+DELAY 433
+data:
+TXBIT 0, LSB
+DELAY 432
+LOOP data
+DRIVE 1, 1, 1
+DELAY 430
+JUMP next_byte

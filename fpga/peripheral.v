@@ -61,7 +61,7 @@ module peripheral(input wire clk, reset, config_write, option_write,
         value=0;
         case(mode)
             1: begin drive=8; value={tdo,3'b000}; end
-            2: if (!pins[3]) begin drive=4; value={1'b0,spi_out,2'b00}; end
+            2: if (spi_active) begin drive=4; value={1'b0,spi_out,2'b00}; end
             3: if (pull_sda) drive=2;
             default: begin end
         endcase

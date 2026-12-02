@@ -210,6 +210,54 @@ class Campaign:
                               init=init,od=od,data=0xa5,dist=(action,delay),status=end,
                               expected=None,peer_abort=True,decode=decode,force=True)
 
+    def asynchronous(self,num):
+        from extra import async_suite
+        async_suite(self,num)
+
+    def fifo(self,num):
+        from extra import fifo_suite
+        fifo_suite(self,num)
+
+    def spikes(self,num):
+        from spikes import suite
+        suite(self,num)
+
+    def tap_pause(self,num):
+        from tap import suite
+        suite(self,num)
+
+    def onewire(self,num):
+        from onewire import suite
+        suite(self,num)
+
+    def filter(self,num):
+        from v4c import filter_suite
+        filter_suite(self,num)
+
+    def seal(self,num):
+        from v4c import seals
+        seals(self,num)
+
+    def seal_exhaustive(self,num):
+        from v4c import seals
+        seals(self,num,exhaustive=True)
+
+    def hostpins(self,num):
+        from host_bus import suite
+        suite(self,num)
+
+    def resident(self,num):
+        from resident import suite
+        suite(self,num)
+
+    def continuous(self,num):
+        from stream import uart_suite
+        uart_suite(self,num)
+
+    def mixed(self,num):
+        from extra import mixed_suite
+        mixed_suite(self,num)
+
     def pulse(self,num):
         for i in range(8+num):
             v=i if num>248 else self.rng.randrange(256)
@@ -221,25 +269,35 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--bit',type=Path)
     p.add_argument('--seed',type=lambda x:int(x,0),default=0x702)
+    p.add_argument('--revision',type=int,choices=(3,4),default=3)
     p.add_argument('--random',type=int,default=0)
     p.add_argument('--suites',nargs='+',default=['uart','spi','i2c','jtag','pulse'])
     a=p.parse_args()
     a.out.mkdir(exist_ok=False,parents=True)
-    meta={'seed':a.seed,'random':a.random,'suites':a.suites,'python':platform.python_version(),
+    meta={'revision':a.revision,'seed':a.seed,'random':a.random,'suites':a.suites,'python':platform.python_version(),
           'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'bit':str(a.bit) if a.bit else None}
     if a.bit: meta['bit_sha256']=hashlib.sha256(a.bit.read_bytes()).hexdigest()
     meta['scripts']={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
-                     for f in [ROOT/'fpga'/s for s in ('link.py','peers.py','campaign.py')]+
+                     for f in [ROOT/'fpga'/s for s in ('link.py','peers.py','campaign.py','async_link.py','extra.py','stream.py','resident.py','host_bus.py','v4c.py','onewire.py','tap.py','spikes.py')]+
                      [ROOT/'tools'/s for s in ('programs.py','assembler.py')]}
     with closing(LabLink()) as link:
         if a.bit: link.configure(a.bit)
         link.ir(2)
         c=Campaign(Board(link),a.out,a.seed)
-        for s in a.suites:
-            print('Running',s,flush=True)
-            getattr(c,s)(a.random)
-        meta.update(passed=c.passed,failed=c.failed)
-        (a.out/'summary.json').write_text(json.dumps(meta,indent=2)+'\n')
+        c.rev=a.revision
+        try:
+            for s in a.suites:
+                print('Running',s,flush=True)
+                getattr(c,s)(a.random)
+        except Exception:
+            c.failed+=1
+            meta['suite_exception']=traceback.format_exc()
+            print(meta['suite_exception'],flush=True)
+        finally:
+            # End each run with the DUT deselected and all protocol lanes released.
+            c.b.words([0x10000000,0x70000000])
+            meta.update(passed=c.passed,failed=c.failed,finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+            (a.out/'summary.json').write_text(json.dumps(meta,indent=2)+'\n')
         print(json.dumps(meta,indent=2),flush=True)
         return int(bool(c.failed))
 

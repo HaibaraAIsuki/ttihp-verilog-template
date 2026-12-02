@@ -1,0 +1,15 @@
+# 8N1 continuous receiver on lane 1. A false start retries. A bad stop
+# or a full receive queue faults at the byte boundary.
+idle:
+BRPIN 1, 1, idle
+DELAY 216
+BRPIN 1, 1, idle
+COUNT 8
+bits:
+DELAY 432
+SAMPLE 1, LSB
+LOOP bits
+DELAY 432
+EXPECT 1, 1
+RXPUT 1
+JUMP idle

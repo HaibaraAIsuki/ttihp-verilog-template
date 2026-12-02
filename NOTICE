@@ -1,0 +1,6 @@
+PPE-1 is based on the Tiny Tapeout IHP Verilog template under Apache-2.0.
+The IHP SRAM declaration, simulation wrapper and memory model, power-grid Tcl,
+librelane_plugin_sram_pdn.py and odb_stripes.py follow the official Tiny Tapeout
+IHP CMOS5L SRAM example at 15ac9bc8560384d1ca7b24e5df0b7b82357d98db.
+Those files retain the original authors' notices. The layout uses foundry/PDK
+views installed by the Tiny Tapeout build; the repository does not include a PDK.

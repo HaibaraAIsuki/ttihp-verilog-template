@@ -51,6 +51,7 @@ TXBIT 0, LSB
 LOOP bits
 DRIVE 0x1, 0x1, 0x1
 {delays(bit-1)}
+DRIVE 1, 1, 0
 END
 """
 
@@ -88,9 +89,11 @@ DELAY 23
 DRIVE 1, {idle}, 1
 LOOP bits
 """
-    return prefix + body + """DELAY 25
+    return prefix + body + f"""DELAY 25
 DRIVE 8, 8, 8
 DELAY 25
+# Keep inactive CS and SCK values stable while their enables drop.
+DRIVE 9, {8+idle}, 0
 END
 """
 
@@ -125,7 +128,7 @@ def pulse_rx():
     return assemble(pulse_rx_source())
 
 
-def i2c_source(read=False, address=0x52, khz=400):
+def legacy_i2c_source(read=False, address=0x52, khz=400):
     if not 0 <= address < 128 or khz not in (100, 400):
         raise ValueError("expected a 7-bit address at 100 or 400 kHz")
     # Leave sufficient low/high time at the bus. A released SCL must actually
@@ -189,6 +192,37 @@ DRIVE 1, 0, 1
 RET
 """
     return prefix + (repeat_read if read else "") + stop + write_byte
+
+
+def i2c_source(read=False, address=0x52, khz=400):
+    """Use a common STOP routine for success and NACK within 64 instructions."""
+    base = legacy_i2c_source(read, address, khz)
+    # START establishes all drivers released. No need to repeat the release.
+    base = base.replace("DRIVE 3, 3, 3\n", "", 1)
+    before, stop_and_write = base.split("# STOP. ", 1)
+    stop_and_write = stop_and_write.replace("END\n", "LOOP failure\nEND\n", 1)
+    stop_and_write = stop_and_write.replace("EXPECT 1, 0\n", "BRPIN 1, 1, nack\n")
+    return before + """# One iteration falls through to END after STOP.
+COUNT 1
+stop:
+# STOP. """ + stop_and_write + """
+nack:
+# A receiver NACKed. Finish the ACK clock and issue STOP before reporting it.
+DRIVE 1, 0, 1
+COUNT 2
+JUMP stop
+failure:
+FAIL
+"""
+
+
+
+def legacy_i2c_write(address=0x52, khz=400):
+    return assemble(legacy_i2c_source(False, address, khz))
+
+
+def legacy_i2c_read(address=0x52, khz=400):
+    return assemble(legacy_i2c_source(True, address, khz))
 
 
 def i2c_write(address=0x52, khz=400):

@@ -5,7 +5,7 @@ from pathlib import Path
 import random
 
 from tools.programs import (bit_period, uart_rx, uart_tx, spi, i2c_read,
-                            i2c_write, jtag_scan, pulse_rx)
+                            i2c_write, legacy_i2c_read, legacy_i2c_write, jtag_scan, pulse_rx)
 from verification.engine_sim import Engine, check_terminal
 from verification.i2c_peer import i2c_transfer
 
@@ -56,7 +56,13 @@ def uart_output(d, byte, period):
         observed |= (wire(d.state, 0xff) & 1) << i
     d.step(period)
     assert wire(d.state, 0xff) & 1, "invalid stop"
-    d.step(period)
+    assert d.state & 0x100, "UART stopped driving before the stop-bit centre"
+    until = d.time+period+8
+    while d.time<until and d.state>>24==1:
+        old=d.state
+        d.step(until-d.time,watch=True)
+        if old&0x100 and not d.state&0x100:
+            assert d.state&1, "UART release changed idle data and output enable together"
     check_terminal(d.state)
     assert observed == byte
     return start
@@ -88,12 +94,16 @@ def spi_transfer(d, byte, reply, mode, miso_lag=0):
     edges = []
     selects = []
     launches = 0
+    prev_state = d.state
     end = d.time + 1000
     # Idle levels on undriven SCK/CS are CPOL/high.
     while d.time < end and d.state >> 24 == 1:
         state = d.step(100, watch=True)
         oe = state >> 8 & 15
         out = state & 15
+        if prev_state&0x800 and not state&0x800:
+            assert state&8 and prev_state&8, "CS inactive value must precede and survive driver release"
+        prev_state = state
         cs = (out >> 3) & 1 if oe & 8 else 1
         sck = out & 1 if oe & 1 else cpol
         if cs == 0 and not selected:
@@ -191,7 +201,7 @@ def jtag_transfer(d, nbits, op, ir_width, byte, reply, initial="reset", tdo_lag=
     assert all(b[0]-a[0] >= 25 for a,b in zip(edges,edges[1:])), edges
 
 
-def run_basic(d, rounds, rng):
+def run_basic(d, rounds, rng, legacy=False):
     counts = Counter()
     for baud in (9600, 115200):
         ideal = 50_000_000/baud
@@ -231,7 +241,8 @@ def run_basic(d, rounds, rng):
                 counts["jtag"] += 1
     for khz in (100, 400):
         for read in (False, True):
-            build = i2c_read if read else i2c_write
+            build = ((legacy_i2c_read if read else legacy_i2c_write) if legacy else
+                     (i2c_read if read else i2c_write))
             for i in range(rounds):
                 # Verify all data bytes across ordinary, repeated START, stretch
                 # at varied bit positions, and address fields separate from DATA.
@@ -243,7 +254,7 @@ def run_basic(d, rounds, rng):
                 counts[f"i2c_{'read' if read else 'write'}_{khz}"] += 1
             for nack in range(2+read):
                 d.load(build(khz=khz),3)
-                i2c_transfer(d,read=read,khz=khz,nack=nack)
+                i2c_transfer(d,read=read,khz=khz,nack=nack,graceful=not legacy)
                 counts['i2c_nack'] += 1
             for stuck in (1,2,3):
                 d.load(build(khz=khz),3)
@@ -265,11 +276,12 @@ def main():
     parser.add_argument("--library", type=Path, default=Path("runs/verification/engine.so"))
     parser.add_argument("--rounds", type=int, default=256)
     parser.add_argument("--seed", type=int, default=0x50504531)
+    parser.add_argument("--legacy-i2c",action="store_true",help="exercise the v1 immediate-fault I2C images")
     args = parser.parse_args()
     rng = random.Random(args.seed)
     d = Engine(args.library)
     try:
-        counts = run_basic(d,args.rounds,rng)
+        counts = run_basic(d,args.rounds,rng,args.legacy_i2c)
     finally:
         d.close()
     print(f"PASS seed={args.seed} comparisons={sum(counts.values())}")

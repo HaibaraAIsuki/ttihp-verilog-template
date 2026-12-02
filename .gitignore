@@ -13,3 +13,6 @@ test/results.xml
 test/gate_level_netlist.v
 
 __pycache__/
+
+# Vendor documentation retained locally, outside the open-source submission.
+docs/*用户手册*.pdf

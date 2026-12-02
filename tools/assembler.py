@@ -19,12 +19,14 @@ def number(token, limit, minimum=0):
     return value
 
 
-def encode(op, args, labels, length):
+def encode_v1(op, args, labels, length):
     def arg(i, hi, lo=0):
         return number(args[i], hi, lo)
 
     def target():
         addr = labels[args[0]] if args[0] in labels else arg(0, 63)
+        if addr > 63:
+            raise AssemblyError(f"branch target {addr} exceeds the six-bit address field")
         if addr >= length:
             raise AssemblyError(f"branch target {addr} outside {length}-word image")
         return addr
@@ -66,8 +68,40 @@ def encode(op, args, labels, length):
     return 0xc000
 
 
-def assemble(source, *, encoder=encode):
-    """Return 1..64 words from assembly source, or raise AssemblyError with line."""
+def encode_v2(op, args, labels, length):
+    if op == "BRPIN":
+        if len(args) != 3:
+            raise AssemblyError("BRPIN expects a lane, level and target")
+        lane, level = number(args[0], 3), number(args[1], 1)
+        dest = encode_v1("JUMP", args[2:], labels, length) & 63
+        return 0xd000 | lane << 10 | level << 9 | dest
+    if op == "FAIL":
+        if args:
+            raise AssemblyError("FAIL takes no operands")
+        return 0xe000
+    return encode_v1(op, args, labels, length)
+
+
+def encode_v3(op, args, labels, length):
+    if op in ("TXGET", "RXPUT"):
+        if len(args) != 1:
+            raise AssemblyError(f"{op} expects one budget, 1..2047 or FOREVER")
+        limit = 2047 if args[0].upper() == "FOREVER" else number(args[0], 2047, 1)-1
+        return (0xf000 if op == "TXGET" else 0xf800) | limit
+    return encode_v2(op, args, labels, length)
+
+
+# Public default matches the production core. Explicit encoders support archived revisions.
+encode = encode_v3
+ENCODERS = {"v1": encode_v1, "v2": encode_v2, "v3": encode_v3}
+
+
+def assemble(source, *, encoder=encode, limit=64):
+    """Assemble one image, retaining line numbers for validation errors.
+
+    The production v3 image limit is 64 words. A separate linker may impose a
+    different size limit with its own address encoding and placement rules.
+    """
     labels = {}
     instructions = []
     for line_no, line in enumerate(source.splitlines(), 1):
@@ -82,8 +116,8 @@ def assemble(source, *, encoder=encode):
         if line:
             cmd, *operands = line.replace(",", " ").split()
             instructions.append((line_no, cmd.upper(), operands))
-    if not 1 <= len(instructions) <= 64:
-        raise AssemblyError(f"image has {len(instructions)} words, expected 1..64")
+    if not 1 <= len(instructions) <= limit:
+        raise AssemblyError(f"image has {len(instructions)} words, expected 1..{limit}")
     words = []
     for line_no, cmd, operands in instructions:
         try:
@@ -99,9 +133,11 @@ def main():
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--format", choices=("hex", "bin"), default="hex",
                         help="one 16-bit word per line, or little-endian packed words")
+    parser.add_argument("--isa", choices=ENCODERS, default="v3",
+                        help="validate against the selected core revision (default v3)")
     args = parser.parse_args()
     try:
-        words = assemble(args.source.read_text())
+        words = assemble(args.source.read_text(), encoder=ENCODERS[args.isa])
     except (AssemblyError, OSError) as exc:
         parser.exit(1, f"{args.source}: {exc}\n")
     if args.format == "bin":

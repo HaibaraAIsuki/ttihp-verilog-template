@@ -4,16 +4,7 @@ from pathlib import Path
 
 from tools import assembler
 from tools.programs import delays
-from experiments.v2.firmware import encode_v2
-
-
-def encode_v3(op, args, labels, length):
-    if op in ("TXGET", "RXPUT"):
-        if len(args) != 1:
-            raise assembler.AssemblyError(f"{op} expects a budget from 1..2047 or FOREVER")
-        timeout = 2047 if args[0].upper() == "FOREVER" else assembler.number(args[0], 2047, 1) - 1
-        return (0xf000 if op == "TXGET" else 0xf800) | timeout
-    return encode_v2(op, args, labels, length)
+from tools.assembler import encode_v3
 
 
 def assemble(source):

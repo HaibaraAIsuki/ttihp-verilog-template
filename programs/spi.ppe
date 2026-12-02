@@ -15,4 +15,6 @@ LOOP bits
 DELAY 25
 DRIVE 8, 8, 8
 DELAY 25
+# Keep inactive CS and SCK values stable while their enables drop.
+DRIVE 9, 8, 0
 END

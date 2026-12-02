@@ -1,45 +1,53 @@
-# Instruction-set design worksheet
+# PPE-1 instruction set and host interface
 
-**Candidate update, 2026-12-03.** An integrated experimental PPE-1 is now the Tiny Tapeout top. The [operating instructions](info.md) describe the current downloadable hardware. The earlier planning and receiver experiments below are retained as dated records. Release criteria and owner sign-off remain open.
+This document specifies the V4c candidate. It is an engineering revision under owner review. Words are 16 bits, addresses are instruction-word indices 0–255, and program-window endpoints are inclusive. A 9-bit internal PC/length distinguishes address 255 from one-past-the-end. The complete reference and negative tests accompany the [RTL](../src/ppe_engine.v).
 
-Status — open for owner review. The ISA will specify what a program can observe and change. Instruction memory will hold the assembler's encoded words. The [experimental receiver](../experiments/receiver/demo.py) has a provisional encoding and two executable examples. The production encoding and pin update semantics await review.
+## Instruction effects
 
-| Semantic family to evaluate | Questions the specification must answer |
-| --- | --- |
-| Data movement and shift | What operands and immediates fit? Which shift direction and shift-in bit are available? Define carry, flags, and width truncation. |
-| Masked GPIO write and direction | Which pins are writable and on which edge? Can data and direction commit atomically? Give the open-drain encoding and observable idle state. |
-| Sample and wait on pins | Does a read return synchronized levels or a latched event? Specify observation cycle, timeout result and behavior when the condition is already true. |
-| Delay and timer | Define units, first and last counted edge, zero, maximum count, expiry and cancellation. Compare an instruction-relative wait with an absolute deadline to avoid drift across variable paths. |
-| Branch and loop | Define branch condition, target units, alignment, fall-through, taken/untaken latency and out-of-image behavior. |
-| Host exchange and halt | Define payload availability, backpressure, status, safe completion and behavior if the host stops responding. |
+An instruction normally takes one rising edge. Timed operations below count their own issue edge. A successful input test on the final observation wins. An illegal word, invalid control target or out-of-window fetch faults and releases all output enables. The shift order is a program operand. In LSB mode RX shifts right and inserts the sampled bit at bit 7; TX emits old bit 0 and shifts right. In MSB mode RX shifts left and inserts at bit 0; TX emits old bit 7 and shifts left. Shifted-in TX bits are zero.
 
-## From a trace to an encoding
-
-1. Write a cycle table for a UART receive bit and an I²C ACK slot. Identify the minimum state and pin transitions at each edge, including an asynchronous input arriving just after the sampling edge.
-2. Describe each candidate instruction using operands, pre-state, post-state, PC effect, memory accesses, pin effects, latency and exceptional behavior. Compare fetch latencies using the candidate memory's actual port model.
-3. Compare a compact fixed-width encoding with an extended-immediate form. Count instructions, encoded bytes, fetch cycles and unreachable/illegal encodings for representative programs. Evaluate address, operand, instruction and timer widths independently.
-4. Once approved, specify the binary layout, bit numbering, loader byte order, reset entry, labels and relocation, assembler diagnostics and illegal-instruction response. Include hand-checked encoding examples and golden execution traces for an independent decoder/retirement check.
-
-Example acceptance question for a masked write: after a commit with mask M, does every unmasked output retain its previous value, including when a stop request coincides with commit? The answer needs an explicit priority rule. Apply the same reasoning to output enables.
-
-## Candidate 3 instruction contract
-
-A word is 16 bits. Except for explicit waits and queue stalls, an instruction issues on one rising system edge. A GPIO change takes effect just after that edge. Each instruction reads the previous second synchronizer stage. An input change that meets setup at edge N can first influence an instruction at N+2. Phase, metastability and board delay can extend observed response time. A poll loop adds its own cycles.
-
-| Mnemonic | Encoding in hexadecimal or by bit field | Effect |
+| Mnemonic | Word format (hex or bit positions) | Effect |
 |---|---|---|
-| END | 0000 | Publish the RX byte, release all lanes and set DONE. |
-| DELAY n | 1000 + n − 1 | Remain on the word for 1–4,096 rising edges in total. |
-| DRIVE mask,value,en | 2mve | Change data and direction of selected lanes atomically. In open-drain mode a high value releases the pin. |
-| WAIT lane,level,n | 3xxx, lane [11:10], level [9], n−1 [8:0] | Check once per clock for 1–512 observations. A match on the last observation succeeds. |
-| SAMPLE / TXBIT lane,order | 4xxx / 5xxx, order [2], lane [1:0] | LSB order shifts right, inserting sampled data at bit 7 or emitting old bit 0. MSB order shifts left. TXBIT drives the lane in its configured electrical mode. |
-| COUNT n / LOOP target | 60nn / 70tt | Load one shared repeat count (1–255). LOOP decrements and branches when the old count exceeds one. Zero faults. |
-| EXPECT lane,level | 8000 plus level [2], lane [1:0] | Mismatch faults. |
-| JUMP target | 90tt | Jump to an address inside the image. |
-| TXIMM byte / TXRELOAD | A0nn / A100 | Replace the shift register with a literal or the staged host byte. |
-| CALL target / RET | B0tt / C000 | One return slot. Nested calls, missing returns or an out-of-range return address fault. |
-| BRPIN lane,level,target | Dxxx, lane [11:10], level [9], target [5:0] | Branch on the observed input. The address is checked even when the branch falls through. |
-| FAIL | E000 | Release the pins and set sticky FAULT. Reserved E words also trap. |
-| TXGET / RXPUT n | Fxxx, receive [11], deadline [10:0] | Queue to TX or RX to queue. Codes 0–2046 permit 1–2,047 observations. Code 2047 waits indefinitely. ABORT and reset remain available. |
+| END | 0000 | Publish RX and set DONE. All four lanes release. |
+| DELAY n | 1000 + n − 1 | Hold for 1–4,096 edges, then advance. |
+| DRIVE mask,value,en | 2mve | Bits in the mask select lanes to update together. For an open-drain lane, writing a high value or zero enable releases it. Other lanes retain their values and enables. |
+| WAIT lane,level,n | 3xxx, lane [11:10], level [9], n−1 [8:0] | Check the observed level once per clock. Fault unless it matches within 1–512 observations. |
+| SAMPLE / TXBIT lane,order | 4xxx / 5xxx, order [2], lane [1:0] | Shift a pin sample into RX or an outgoing bit onto one lane. Order 0 denotes LSB first. TXBIT respects open-drain mode. |
+| COUNT n / LOOP target | 60nn / 70tt | Load the shared 8-bit count (1–255). LOOP decrements and branches if the old count exceeded one. Executing LOOP with zero faults. |
+| EXPECT lane,level | 8000 + level[2] + lane[1:0] | Mismatch faults. |
+| JUMP target | 90tt | Set PC to the target. |
+| TXIMM byte / TXRELOAD | A0nn / A100 | Replace TX with a literal or the staged host byte. |
+| CALL target / RET | B0tt / C000 | One saved return PC. Nested calls, a return without CALL, or a return address outside the window fault. |
+| BRPIN lane,level,target | Dxxx, lane [11:10], level [9], zero [8], target [7:0] | Branch on a pin. The target is validated even if the branch will fall through. |
+| FAIL / CHECKPOINT | E000 / E001 | FAIL faults. CHECKPOINT releases all lanes, publishes RX and sets DONE only when STOP was requested, including on the same edge. Otherwise it advances. |
+| TXGET / RXPUT n | Fxxx, RXPUT [11], deadline [10:0] | Queue to TX, or RX to queue. Codes 0–2046 encode 1–2,047 attempts. Code 2047 waits without limit. A successful operation consumes one edge. |
 
-Targets occupy six bits in candidate 3. Encodings with nonzero reserved instruction bits fault. DRIVE and DELAY use all their operand bits. On an unsuccessful run the previous published result stays available until CLEAR or reset. START checks the full uploaded length, resets the local execution context, preserves queued bytes and starts at word zero. Once faulted, CLEAR or reset is required. State is volatile. A malformed or out-of-range image cannot be relied upon to finish within a finite time when valid loops or unbounded queue waits are present.
+Unassigned instruction forms and nonzero reserved operand bits fault. A valid intentional infinite loop can run forever. A 2-flop input synchronizer means a pin change meeting setup at edge N can first be used by an instruction at edge N+2. Enabled filters require four equal synchronized samples, adding three clean-edge clocks. Poll frequency adds program-dependent latency. These counts do not bound analog metastability or pin rise time.
+
+## Host pins and commands
+
+Idle CS_n high and SCLK low. Set ui[2] before raising ui[1] while ui[0] is low. Hold each half period, data setup and CS transition for at least four running system clocks. Each frame is 24 bits MSB first, comprising zero bits [23:20], command [19:16] and argument [15:0]. Raising CS commits it. Keep the readback page stable when sampling. A held reset/disabled design must see an idle-high CS before a new frame. Too few or too many bit edges or a nonzero header fault the transport.
+
+| Code | Name | Host-visible effect |
+|---|---|---|
+| 0 / 7 | NOP / READ | No state change or timing stall. Readback pages are continuously available. |
+| 1 | CLEAR | Release the pins, discard all image validity and queued data, reset CRC and execution state. Allowed during execution and after a fault. |
+| 2 | APPEND | Write the argument at the current end of an idle, unsealed image. Exactly 256 words can be appended. |
+| 3 | CONFIG | Low nibble selects open-drain. Bits [7:4] enable the per-lane input filters. Apply in idle state after window selection. |
+| 4 | DATA | Stage the low byte for START or TXRELOAD. |
+| 5 | START | The full argument must equal the nonzero loaded image length. Start at the window base with clean execution context and preserved queues. |
+| 6 | ABORT | Stop immediately, set sticky FAULT and release lanes. It can truncate a transfer. |
+| 8 | TXPUSH | Enqueue the low byte. The upper byte must be zero and room must exist. |
+| 9 | RXPOP | Remove the oldest byte if present. Argument must be zero. Valid RXPOP also drains good bytes after a later fault. Other commands are ignored while faulted except CLEAR/PARK. |
+| A | WINDOW | Argument [7:0] is first and [15:8] is last. Requires idle/completed, first ≤ last and last < image length. Keep the image/seal, flush queues, release pins, clear context and reset configuration to all open-drain, filter off. |
+| B | PARK | Argument zero, any state. Force release, clear fault, queues, result, modes and context; keep image validity, seal and selected window. |
+| C | REQUEST | Argument zero. Set a cooperative stop request while running. Idle and completed requests are harmless. A program without a reachable CHECKPOINT may need PARK. |
+| D | SEAL | Compare the argument to the upload CRC. A matching nonempty image becomes read-only. A mismatch clears image validity and faults. The previous contents cannot run after PARK. |
+
+Concurrent accepted host queue operations and instruction retirements use pre-edge occupancy. A queue that was full or empty cannot use a same-edge opposite operation as bypass. TXPUSH when full and RXPOP when empty fault a healthy engine. Each FIFO has depth two. Switching windows deliberately discards queued bytes, so drain results first. Early START from reset without a valid image faults. CLEAR recovers by discarding the image; PARK can recover a still-valid image.
+
+Read page 0 for the most recent completed RX result; page 1 for A0 idle, A1 running, A2 done or A4 fault. On page 2, bit 7 means sealed, bit 6 pending stop, [5:4] TX count, [3:2] RX count, bit 1 TX room on a healthy device, and bit 0 RX data available. Page 3 returns the oldest RX byte, or zero when empty. Peeking does not consume a byte.
+
+CRC-16/CCITT-FALSE uses seed FFFF, polynomial 1021, no reflection or final XOR. Process the high byte of each instruction first. Sealing is optional in hardware and enabled by the checked driver. It protects the uploaded data from accidental errors, excluding runtime control and payloads. The image and host are trusted.
+
+The host and assembler live in [tools](../tools/README.md). The ordinary six-bit assembler targets the compatible 64-word subset. Use [the resident linker](../tools/resident.py) for up to 256 words, relocation and CHECKPOINT. Earlier encoding notes are in the [planning archive](history/early-ISA.md).

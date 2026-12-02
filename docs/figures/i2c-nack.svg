@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 258" role="img" aria-labelledby="title desc">
+<title id="title">The programmable I²C controller ends a rejected transfer</title>
+<desc id="desc">The controller pulls SDA low, releases SCL, releases SDA for STOP and subsequently reports fault. Signals are from an FPGA internal trace.</desc>
+<rect width="840" height="258" rx="8" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#1b3043">
+<text x="18" y="27" font-size="17" font-weight="bold">I²C address NACK, STOP and fault on the Zynq board</text>
+<text x="18" y="49" font-size="12">Digital levels inside programmable logic · 50 MHz system clock · 20 ns per tick</text>
+<path d="M197.5 66V224" stroke="#d7dfe7"/>
+<text x="197.5" y="243" text-anchor="middle" font-size="10">1050</text>
+<path d="M268.7 66V224" stroke="#d7dfe7"/>
+<text x="268.7" y="243" text-anchor="middle" font-size="10">1100</text>
+<path d="M339.9 66V224" stroke="#d7dfe7"/>
+<text x="339.9" y="243" text-anchor="middle" font-size="10">1150</text>
+<path d="M411.1 66V224" stroke="#d7dfe7"/>
+<text x="411.1" y="243" text-anchor="middle" font-size="10">1200</text>
+<path d="M482.3 66V224" stroke="#d7dfe7"/>
+<text x="482.3" y="243" text-anchor="middle" font-size="10">1250</text>
+<path d="M553.4 66V224" stroke="#d7dfe7"/>
+<text x="553.4" y="243" text-anchor="middle" font-size="10">1300</text>
+<path d="M624.6 66V224" stroke="#d7dfe7"/>
+<text x="624.6" y="243" text-anchor="middle" font-size="10">1350</text>
+<path d="M695.8 66V224" stroke="#d7dfe7"/>
+<text x="695.8" y="243" text-anchor="middle" font-size="10">1400</text>
+<path d="M767.0 66V224" stroke="#d7dfe7"/>
+<text x="767.0" y="243" text-anchor="middle" font-size="10">1450</text>
+<text x="18" y="90" font-size="13">SCL</text>
+<path d="M142 92 H243.1 V74 H320.0 V92 H422.5 V74 H500.8 V92 H604.7 V74 H804" fill="none" stroke="#157895" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="18" y="128" font-size="13">SDA</text>
+<path d="M142 112 H143.4 V130 H322.8 V112 H505.0 V130 H681.6 V112 H804" fill="none" stroke="#257044" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="18" y="166" font-size="13">SDA drive low</text>
+<path d="M142 168 H143.4 V150 H322.8 V168 H505.0 V150 H681.6 V168 H804" fill="none" stroke="#6e4996" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="18" y="204" font-size="13">Fault</text>
+<path d="M142 206 H786.9 V188 H804" fill="none" stroke="#a73f35" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="18" y="243" font-size="11">Engine tick</text>
+</g></svg>

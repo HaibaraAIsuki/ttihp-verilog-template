@@ -1,28 +1,11 @@
-# PPE-1 handoff · 2026-12-02
+# PPE-1 handoff
 
-**Candidate update, 2026-12-03.** An integrated experimental PPE-1 is now the Tiny Tapeout top. The [operating instructions](docs/info.md) describe the current downloadable hardware. The earlier planning and receiver experiments below are retained as dated records. Release criteria and owner sign-off remain open.
+## Start here
 
-Update on 2026-12-03 — the standalone [programmable receiver](experiments/receiver/receiver.v) ran on ACZ702 V2.2 with internal stimulus. See the [progress record](docs/PROGRESS.md) for the tested configuration and limits. The Tiny Tapeout top still contains the sample adder. Owner review of the production architecture is pending.
+The integrated V4c candidate in [src](src/) uses one 256 × 16 IHP SRAM, one sequencer and four bidirectional protocol lanes. A portable synchronous memory substitutes for the macro during FPGA evaluation. The official ASIC top is tt_um_haibara_ppe1. The original four Tiny Tapeout workflows are retained.
 
-## Repository baseline
+Read [the specification](docs/SPEC.md), [instruction and host contract](docs/ISA.md), [decision record](docs/DECISIONS.md) and [execution evidence](docs/PROGRESS.md). Architectural choices are candidates under owner review. Do not overwrite the user's main branch, submit a competition form or publish vendor manuals. Generated layout files, waveforms and board bitstreams are local outputs or workflow artifacts.
 
-The working tree initially contained only .git on an unborn master branch, with no configured remotes. Imported the tracked files from the official main branch at commit 1b6c4c79c9f29510ba8bfe4a61c7dfcc9f202063 (2026-11-25) into the existing repository. The import is a file snapshot. The upstream commit identifies the reference tree; the local branch had no commits at initialization. [Pinned template](https://github.com/TinyTapeout/ttihp-verilog-template/tree/1b6c4c79c9f29510ba8bfe4a61c7dfcc9f202063)
+The current flow uses local IHP PDK 89d42ee6d2fd9b50b86a1aada6fee6673c3e6008 and LibreLane 3.1.0.dev4. Use the [physical notes](docs/PHYSICAL.md) for macro-specific sign-off conditions. The [verification guide](verification/README.md) describes independent digital peers. Actual board runs and remaining electrical limitations appear in the progress record. The shipping protocol programs should leave their pins at safe idle values and release before END as appropriate. A forced abort cannot guarantee a protocol-valid ending.
 
-The only adjustment to an upstream file is project.tiles in info.yaml, from "1x1" to "8x4". The four upstream workflows cover RTL tests, docs, optional FPGA build, and the GDS job with CMOS5L precheck, gate-level test and viewer. The GDS workflow selects ihp-sg13cmos5l and the ttihp27a action. No remote build has run for this project.
-
-When project metadata is ready, fill in author, title, description, operating clock and pin labels. Coordinate the unique tt_um_ top name, source list, testbench instance and test Makefile. Replace the sample datasheet in docs/info.md with the approved design and operating instructions before submission.
-
-## Git setup after initialization
-
-Local `main` tracks `origin/main` on the [personal fork](https://github.com/HaibaraAIsuki/ttihp-verilog-template). GitHub identifies TinyTapeout/ttihp-verilog-template as its parent. The official template is configured as `upstream`. At setup, both local and fork main pointed to the pinned template commit. The first PPE-1 commit adds the 8x4 declaration and the planning documents. See docs/PROGRESS.md for test evidence.
-
-## Next session
-
-The [first ASIC integration proposal](docs/ARCHITECTURE.md) now includes a host and queue budget. The [GPIO and area experiments](docs/PROGRESS.md#asic-area-and-gpio-experiments) provide review evidence for the memory and execution choices. The new GPIO path has simulation and formal evidence only.
-
-1. Read the [specification](docs/SPEC.md) and choose candidate demo roles and rates for the paper study. Give each workload a peer, a success condition and an error case.
-2. Compare the [architectures](docs/ARCHITECTURE.md) by counting cycles and bytes for short traces. Bring timing examples to the [ISA review](docs/ISA.md).
-3. Present choices D1–D6 from the [decision record](docs/DECISIONS.md) in Chinese. Record approvals individually as evidence becomes available.
-4. Use the existing tool suite and the [verification record](docs/PROGRESS.md) to reproduce the template baseline. Once semantics are agreed, start the smallest reference-model, RTL and formal comparison.
-
-AI contribution this session covered official-source review, environment inspection, template import, metadata update, planning documents and template smoke checks. Owner review of the proposed architecture is pending.
+The [original handoff](docs/history/early-HANDOFF.md) contains the fork, environment and earlier receiver characterization. See [AGENTS.md](AGENTS.md) for evidence and approval requirements.

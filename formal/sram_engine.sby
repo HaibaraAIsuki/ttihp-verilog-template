@@ -1,0 +1,27 @@
+[tasks]
+prove
+cover
+lastword
+
+[options]
+prove: mode prove
+prove: depth 7
+cover: mode cover
+cover: depth 24
+lastword: mode cover
+lastword: depth 262
+
+[engines]
+smtbmc boolector
+
+[script]
+prove: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 ppe_engine.v
+cover: read -formal -D PPE_PORTABLE_RAM -D PPE_V2 -D PPE_V3 -D PPE_V4 ppe_engine.v
+lastword: read -formal -D PPE_PORTABLE_RAM -D PPE_LAST_WORD ppe_engine.v
+prep -top ppe_engine
+
+[files]
+../experiments/sram/ppe_engine.v
+sram_properties.vh
+engine_properties.vh
+../experiments/v3/stream_properties.vh

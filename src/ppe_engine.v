@@ -1,5 +1,5 @@
 /*
- * PPE-1 experimental third revision
+ * PPE-1 experimental resident programs and cooperative protocol switching
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -22,7 +22,7 @@ module ppe_engine (
     localparam C_NOP = 4'h0, C_CLEAR = 4'h1, C_APPEND = 4'h2,
                C_CONFIG = 4'h3, C_DATA = 4'h4, C_START = 4'h5,
                C_ABORT = 4'h6, C_READ = 4'h7,
-               C_TXPUSH = 4'h8, C_RXPOP = 4'h9;
+               C_TXPUSH = 4'h8, C_RXPOP = 4'h9, C_WINDOW = 4'ha, C_PARK = 4'hb, C_REQUEST = 4'hc, C_SEAL = 4'hd;
     localparam I_END = 4'h0, I_DELAY = 4'h1, I_DRIVE = 4'h2,
                I_WAIT = 4'h3, I_SAMPLE = 4'h4, I_TXBIT = 4'h5,
                I_COUNT = 4'h6, I_LOOP = 4'h7, I_EXPECT = 4'h8,
@@ -31,11 +31,11 @@ module ppe_engine (
 
     // length is the validity frontier. Only words previously appended after
     // the latest reset/CLEAR may retire. The RAM needs no reset circuitry.
-    reg [15:0] memory [0:63];
-    reg [6:0] length, pc;
-    reg [5:0] return_pc;
+    reg [8:0] length, pc;
+    reg [7:0] base, last;
+    reg [7:0] return_pc;
     reg link_valid;
-    wire [6:0] next_pc = pc + 1'b1;
+    wire [8:0] next_pc = pc + 1'b1;
     reg [11:0] elapsed;
     reg [3:0] open_drain;
     reg [7:0] staged_tx, tx, rx, count;
@@ -43,7 +43,7 @@ module ppe_engine (
     assign pin_out = {4'b0000, drive_value};
     assign pin_oe = {4'b0000, drive_enable};
 
-    wire [15:0] insn = memory[pc[5:0]];
+    wire [15:0] insn;
     wire [3:0] op = insn[15:12];
     wire [11:0] imm = insn[11:0];
     wire [3:0] mask = insn[11:8];
@@ -51,18 +51,21 @@ module ppe_engine (
     wire [3:0] enable = insn[3:0];
     wire [1:0] lane = insn[1:0];
     wire direction = insn[2];
-    wire [5:0] target_pc = insn[5:0];
+    wire [7:0] target_pc = insn[7:0];
+    wire bad_target = target_pc < base || target_pc > last || {1'b0, target_pc} >= length;
     wire [7:0] count_value = insn[7:0];
     wire [1:0] wait_lane = insn[11:10];
     wire wait_level = insn[9];
     wire [8:0] wait_limit = insn[8:0];
     wire tx_bit = direction ? tx[7] : tx[0];
 
-    (* ASYNC_REG = "TRUE" *) reg [3:0] first, sampled;
+    (* ASYNC_REG = "TRUE" *) reg [3:0] first, synchronized;
     always @(posedge clk) begin
         first <= pin_in[3:0];
-        sampled <= first;
+        synchronized <= first;
     end
+    wire [3:0] sampled;
+    reg [3:0] filter_enable;
     wire _unused = &{1'b0, pin_in[7:4]};
 
     // READ and NOP can coincide with any instruction without stalling pins.
@@ -71,36 +74,102 @@ module ppe_engine (
     reg [1:0] tx_count, rx_count;
     reg tx_rd, rx_rd;
     reg [7:0] tx_a, tx_b, rx_a, rx_b;
+    reg stop_requested, sealed;
+    reg [15:0] upload_crc;
+    // CRC-16/CCITT-FALSE over uploaded words, high byte first. The unrolled
+    // recurrence is off the pin-timing path. The host can detect a corrupt
+    // assembled image before executing it. This is an error check only.
+    function [15:0] update_crc;
+        input [15:0] state, payload;
+        reg [15:0] crc_work;
+        integer k;
+        begin
+            crc_work = state;
+            for (k=15; k>=0; k=k-1)
+                crc_work = {crc_work[14:0],1'b0} ^ ((crc_work[15] ^ payload[k]) ? 16'h1021 : 16'h0000);
+            update_crc = crc_work;
+        end
+    endfunction
+    wire [15:0] next_crc = update_crc(upload_crc,arg);
     wire tx_ready = tx_count != 2;
     wire rx_valid = rx_count != 0;
     wire [7:0] tx_head = tx_rd ? tx_b : tx_a;
     assign fifo_head = !rx_valid ? 8'h00 : (rx_rd ? rx_b : rx_a);
-    assign fifo_status = {2'b00, tx_count, rx_count, tx_ready, rx_valid};
+    assign fifo_status = {sealed, stop_requested, tx_count, rx_count, (tx_ready && !fault), rx_valid};
     wire tx_push = rst_n && !fault && cmd_valid && cmd == C_TXPUSH &&
                    arg[15:8] == 0 && tx_ready;
-    wire rx_pop = rst_n && !fault && cmd_valid && cmd == C_RXPOP &&
+    wire rx_pop = rst_n && cmd_valid && cmd == C_RXPOP &&
                   arg == 0 && rx_valid;
-    wire host_action = cmd_valid && cmd != C_NOP && cmd != C_READ && !tx_push && !rx_pop;
+    wire parking = cmd_valid && cmd == C_PARK && arg == 0;
+    // An idle/DONE request can arrive just after natural completion.
+    wire request_cmd = cmd_valid && cmd == C_REQUEST && arg == 0;
+    wire request = request_cmd && running && !fault;
+    wire selecting = cmd_valid && cmd == C_WINDOW && !running && !fault &&
+                     arg[7:0] <= arg[15:8] && {1'b0,arg[15:8]} < length;
+    wire host_action = cmd_valid && cmd != C_NOP && cmd != C_READ && !tx_push && !rx_pop && !request_cmd;
     wire clearing = cmd_valid && cmd == C_CLEAR;
     wire append_ok = rst_n && !fault && !running && cmd_valid &&
-                     cmd == C_APPEND && length < 7'd64;
-    always @(posedge clk) begin
-        if (append_ok)
-            memory[length[5:0]] <= arg;
-    end
+                     cmd == C_APPEND && !sealed && length < 9'd256;
+    ppe_sample_filter sample_filter (
+        .clk(clk), .rst_n(rst_n && !clearing && !parking && !selecting), .sampled(synchronized),
+        .enable(filter_enable), .observed(sampled)
+    );
 
     wire execute_queue = rst_n && !fault && !host_action && running &&
-                         pc < length && op == I_QUEUE;
+                         pc < length && pc >= {1'b0, base} && pc <= {1'b0, last} && op == I_QUEUE;
     wire queue_ready = imm[11] ? (rx_count != 2) : (tx_count != 0);
     wire queue_forever = imm[10:0] == 11'h7ff;
     wire queue_expired = !queue_forever && elapsed == {1'b0, imm[10:0]};
     wire tx_get = execute_queue && !imm[11] && queue_ready;
     wire rx_put = execute_queue && imm[11] && queue_ready;
 
+    // On a read edge the single-port SRAM registers its data. Present the
+    // address for the *next* retire slot. A held WAIT/DELAY/queue operation
+    // rereads its own word, so the protocol's edge schedule is unchanged.
+    reg [7:0] next_fetch;
+    always @* begin
+        if (!running)
+            next_fetch = base;
+        else begin
+            next_fetch = next_pc[7:0];
+            case (op)
+                I_DELAY: if (elapsed != imm) next_fetch = pc[7:0];
+                I_WAIT: if (sampled[wait_lane] != wait_level) next_fetch = pc[7:0];
+                I_QUEUE: if (!queue_ready) next_fetch = pc[7:0];
+                I_LOOP: if (count != 1) next_fetch = target_pc;
+                I_JUMP, I_CALL: next_fetch = target_pc;
+                I_RET: next_fetch = return_pc;
+                I_BRPIN: if (sampled[wait_lane] == wait_level) next_fetch = target_pc;
+                default: ;
+            endcase
+        end
+    end
+    wire launch = cmd_valid && cmd == C_START && !running && !fault;
+    wire memory_enable = rst_n && (append_ok || running || launch);
+    wire [7:0] memory_addr = append_ok ? length[7:0] : next_fetch;
+`ifdef PPE_PORTABLE_RAM
+    // FPGA/formal substitute implements the vendor model's one-edge read.
+    reg [15:0] memory [0:255];
+    reg [15:0] word_q;
+    always @(posedge clk) if (memory_enable) begin
+        if (append_ok) memory[memory_addr] <= arg;
+        else word_q <= memory[memory_addr];
+    end
+    assign insn = word_q;
+`else
+    RM_IHPSG13_1P_256x16_c2_bm_bist sram (
+        .A_CLK(clk), .A_MEN(memory_enable), .A_WEN(append_ok), .A_REN(!append_ok),
+        .A_ADDR(memory_addr), .A_DIN(arg), .A_DOUT(insn), .A_BM(16'hffff),
+        .A_DLY(1'b1), .A_BIST_EN(1'b0), .A_BIST_CLK(1'b0), .A_BIST_MEN(1'b0),
+        .A_BIST_WEN(1'b0), .A_BIST_REN(1'b0), .A_BIST_ADDR(8'b0),
+        .A_BIST_DIN(16'b0), .A_BIST_BM(16'b0)
+    );
+`endif
+
     // With two entries, the next write address is read address + occupancy
     // modulo two. Invalid storage contents are never reported as queued data.
     always @(posedge clk) begin
-        if (!rst_n || clearing) begin
+        if (!rst_n || clearing || parking || selecting) begin
             tx_count <= 0;
             rx_count <= 0;
             tx_rd <= 0;
@@ -134,14 +203,26 @@ module ppe_engine (
             running <= 1'b0;
             done <= 1'b0;
             fault <= 1'b1;
+            stop_requested <= 0;
             drive_value <= 4'b0;
             drive_enable <= 4'b0;
         end
     endtask
 
     always @(posedge clk) begin
-        if (!rst_n || clearing) begin
-            length <= 0;
+        if (!rst_n || clearing || parking || selecting) begin
+            // Reset/CLEAR invalidate storage. PARK and valid WINDOW retain it.
+            if (!rst_n || clearing) begin
+                length <= 0;
+                upload_crc <= 16'hffff;
+                sealed <= 0;
+                base <= 0;
+                last <= 8'hff;
+            end else if (selecting) begin
+                base <= arg[7:0];
+                last <= arg[15:8];
+            end
+            stop_requested <= 0;
             link_valid <= 0;
             return_pc <= 0;
             pc <= 0;
@@ -150,6 +231,7 @@ module ppe_engine (
             rx <= 0;
             tx <= 0;
             open_drain <= 4'hf;
+            filter_enable <= 0;
             staged_tx <= 0;
             result <= 0;
             running <= 0;
@@ -158,6 +240,7 @@ module ppe_engine (
             drive_value <= 0;
             drive_enable <= 0;
         end else if (!fault) begin
+            if (request) stop_requested <= 1;
             if (host_action) begin
                 if (running)
                     stop_fault();
@@ -165,19 +248,37 @@ module ppe_engine (
                     case (cmd)
                         C_APPEND: if (append_ok) begin
                             length <= length + 1'b1;
+                            upload_crc <= next_crc;
                             done <= 1'b0;
                         end else
                             stop_fault();
-                        C_CONFIG: open_drain <= arg[3:0];
+                        C_SEAL: if (length != 0 && arg == upload_crc) begin
+                            sealed <= 1;
+                        end else begin
+                            // Invalidate on mismatched checksum. A later PARK
+                            // may clear the fault but cannot start this image.
+                            length <= 0;
+                            link_valid <= 0;
+                            base <= 0;
+                            last <= 8'hff;
+                            sealed <= 0;
+                            upload_crc <= 16'hffff;
+                            stop_fault();
+                        end
+                        C_CONFIG: begin
+                            open_drain <= arg[3:0];
+                            filter_enable <= arg[7:4];
+                        end
                         C_DATA: staged_tx <= arg[7:0];
-                        C_START: if (length != 0 && arg == {9'd0, length}) begin
-                            pc <= 0;
+                        C_START: if (length != 0 && arg == {7'd0, length}) begin
+                            pc <= {1'b0, base};
                             link_valid <= 0;
                             elapsed <= 0;
                             count <= 0;
                             rx <= 0;
                             tx <= staged_tx;
                             done <= 0;
+                            stop_requested <= 0;
                             running <= 1;
                         end else
                             stop_fault();
@@ -186,7 +287,7 @@ module ppe_engine (
                     endcase
                 end
             end else if (running) begin
-                if (pc >= length)
+                if (pc >= length || pc < {1'b0, base} || pc > {1'b0, last})
                     stop_fault();
                 else begin
                     pc <= next_pc;
@@ -194,6 +295,7 @@ module ppe_engine (
                     case (op)
                         I_END: if (imm == 0) begin
                             running <= 0;
+                            stop_requested <= 0;
                             done <= 1;
                             result <= rx;
                             drive_value <= 0;
@@ -235,7 +337,7 @@ module ppe_engine (
                             stop_fault();
                         else
                             count <= count_value;
-                        I_LOOP: if (imm[11:6] != 0 || {1'b0, target_pc} >= length || count == 0)
+                        I_LOOP: if (imm[11:8] != 0 || bad_target || count == 0)
                             stop_fault();
                         else begin
                             count <= count - 1'b1;
@@ -244,15 +346,15 @@ module ppe_engine (
                         end
                         I_EXPECT: if (imm[11:3] != 0 || sampled[lane] != direction)
                             stop_fault();
-                        I_JUMP: if (imm[11:6] != 0 || {1'b0, target_pc} >= length)
+                        I_JUMP: if (imm[11:8] != 0 || bad_target)
                             stop_fault();
                         else
                             pc <= {1'b0, target_pc};
-                        I_CALL: if (imm[11:6] != 0 || {1'b0, target_pc} >= length ||
-                                       link_valid || next_pc >= length)
+                        I_CALL: if (imm[11:8] != 0 || bad_target ||
+                                       link_valid || next_pc >= length || next_pc > {1'b0,last})
                             stop_fault();
                         else begin
-                            return_pc <= next_pc[5:0];
+                            return_pc <= next_pc[7:0];
                             link_valid <= 1;
                             pc <= {1'b0, target_pc};
                         end
@@ -262,13 +364,23 @@ module ppe_engine (
                             pc <= {1'b0, return_pc};
                             link_valid <= 0;
                         end
-                        I_BRPIN: if (imm[8:6] != 0 || {1'b0, target_pc} >= length)
+                        I_BRPIN: if (imm[8] != 0 || bad_target)
                             stop_fault();
                         else if (sampled[wait_lane] == wait_level)
                             pc <= {1'b0, target_pc};
-                        // E000 is explicit failure. The E001..EFFF reserved
-                        // forms also trap. All release the pins at this edge.
-                        I_FAIL: stop_fault();
+                        // E000 is explicit failure. E001 is a cooperative stop point.
+                        I_FAIL: if (imm == 1) begin
+                            // A program places CHECKPOINT after it has finished
+                            // STOP, idle symbols or another protocol boundary.
+                            if (stop_requested || request) begin
+                                running <= 0;
+                                done <= 1;
+                                stop_requested <= 0;
+                                result <= rx;
+                                drive_value <= 0;
+                                drive_enable <= 0;
+                            end
+                        end else stop_fault();
                         I_QUEUE: if (queue_ready) begin
                             if (!imm[11]) tx <= tx_head;
                         end else if (queue_expired)
@@ -290,7 +402,7 @@ module ppe_engine (
         end
     end
 `ifdef FORMAL
-    `include "engine_properties.vh"
+    `include "sram_c_properties.vh"
 `endif
 endmodule
 `default_nettype wire

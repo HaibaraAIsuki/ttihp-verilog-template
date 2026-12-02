@@ -1,0 +1,17 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+prove: depth 8
+cover: mode cover
+cover: depth 13
+[engines]
+prove: abc pdr
+cover: smtbmc boolector
+[script]
+read -formal ppe_sample_filter.v filter_formal.sv
+prep -top filter_formal
+[files]
+ppe_sample_filter.v
+filter_formal.sv

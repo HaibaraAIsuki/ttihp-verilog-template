@@ -290,3 +290,95 @@ async def public_pins_jtag_tap(dut):
     assert await bus_transaction(host, n, peer) == 0xa2
     assert scans == [(15,2), (8,0xa6)] and state == 1
     assert await host.read_result() == 0x69
+
+
+async def read_page(host, number):
+    host.dut.ui_in.value = (number << 3) | 1
+    await host.wait(4)
+    val = int(host.dut.uo_out.value)
+    await host.level(1)
+    return val
+
+
+@cocotb.test()
+async def resident_upper_word_and_crc(dut):
+    """Select and run address 255. A correctly framed wrong payload must be caught."""
+    import binascii
+    host = await reset(dut)
+    # Using different payloads exercises both RAM address and CRC. Any
+    # incorrect entry into the padding faults or emits a different trace.
+    words = [0xe000 | (i+2) for i in range(253)] + [0x2111,0x102f,0]
+    crc = binascii.crc_hqx(b"".join(w.to_bytes(2,"big") for w in words),0xffff)
+    await host.send(1)
+    for w in words: await host.send(2,w)
+    await host.send(13,crc)
+    assert await read_page(host,2) == 0x82
+    # A request that arrives after a short program completes is harmless.
+    await host.send(10,0xffff)
+    await host.send(5,256)
+    host.check_status(DONE_STATUS)
+    await host.send(12)
+    host.check_status(DONE_STATUS)
+    await host.send(10,0xfffd)
+    await host.send(3,0)
+    await host.send(5,256)
+    assert int(dut.uio_oe.value)==1
+    await host.wait(65)
+    host.check_status(DONE_STATUS)
+    assert int(dut.uio_oe.value)==0
+    # The good image remains usable after an attempted append to a sealed image.
+    await host.send(2,0)
+    host.check_status(0xa4)
+    await host.send(11)
+    host.check_status(0xa0)
+    assert await read_page(host,2)==0x82
+    # A CRC mismatch invalidates the frontier even across PARK.
+    await host.send(13,crc ^ 1)
+    host.check_status(0xa4)
+    await host.send(11)
+    assert await read_page(host,2)==2
+    await host.send(5,256)
+    host.check_status(0xa4)
+
+
+DONE_STATUS=0xa2
+
+
+@cocotb.test()
+async def boundaries_queues_and_filtered_glitches(dut):
+    host=await reset(dut)
+    # Wait for high. Suppress a two-clock pulse on lane 0 when filtering is enabled.
+    for cfg,width,succeeds in ((0,2,True),(16,2,False),(16,5,True)):
+        dut.uio_in.value=0
+        n=await stage(host,[0x321f,0],od=cfg)
+        await host.send(5,n)
+        dut.uio_in.value=1
+        await host.wait(width)
+        dut.uio_in.value=0
+        await host.wait(40)
+        host.check_status(DONE_STATUS if succeeds else 0xa4)
+    # A CHECKPOINT can only stop where the author placed it. A blocked program
+    # may have none, in which case PARK is the documented time-bounded escape.
+    n=await stage(host,[0x2111,0x1190,0xe001,0x9000],od=0)
+    await host.send(5,n)
+    await host.send(12)
+    assert int(dut.uio_oe.value)==1 and await read_page(host,2)&64
+    await host.wait(420)
+    host.check_status(DONE_STATUS)
+    assert int(dut.uio_oe.value)==0
+    n=await stage(host,[0xf7ff,0xf800,0xe000],od=0)
+    await host.send(5,n)
+    await host.send(12)
+    host.check_status(0xa1)
+    await host.send(8,0xac)
+    await host.wait(6)
+    host.check_status(0xa4)
+    assert await read_page(host,2)&1
+    # RXPUT sent the initial (zero) RX register, then FAIL. Drain good data
+    # while faulted; the transmit room flag stays low until PARK.
+    assert await read_page(host,3)==0
+    await host.send(9)
+    assert await read_page(host,2)==0
+    await host.send(11)
+    host.check_status(0xa0)
+    assert await read_page(host,2)==2

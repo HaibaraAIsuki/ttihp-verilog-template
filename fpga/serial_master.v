@@ -6,6 +6,7 @@
 module serial_master(
     input wire clk, reset, launch,
     input wire [23:0] frame,
+    input wire [3:0] half_period, // fixture selects 1..15 core clocks
     input wire [4:0] frame_bits, // 1..24, useful for malformed-frame tests
     output reg cs_n, sclk, mosi,
     output reg finished,
@@ -13,7 +14,7 @@ module serial_master(
 );
     reg [23:0] data;
     reg [4:0] bits_left;
-    reg [2:0] tick;
+    reg [3:0] tick;
     reg closing;
     assign busy = !cs_n;
     always @(posedge clk) begin
@@ -35,7 +36,7 @@ module serial_master(
                 tick <= 0;
                 closing <= 0;
             end
-        end else if (tick == 7) begin
+        end else if (tick + 1'b1 == half_period) begin
             tick <= 0;
             if (closing) begin
                 cs_n <= 1;

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../.."
 out=runs/engine/stream-uart
 mkdir -p "$out"
 rtl=experiments/v3
-iverilog -g2012 -s stream_uart_tb -o "$out/sim" "$rtl/stream_uart_tb.sv" "$rtl/project.v" "$rtl/ppe_engine.v"
+iverilog -g2012 -I "$rtl" -s stream_uart_tb -o "$out/sim" "$rtl/stream_uart_tb.sv" "$rtl/project.v" "$rtl/ppe_engine.v"
 for bit in 32 434; do
     for mode in uart_tx uart_rx; do
         python3 -B -m experiments.v3.firmware "$mode" --bit-clocks "$bit" -o "$out/$mode.hex"

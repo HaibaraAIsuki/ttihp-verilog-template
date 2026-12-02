@@ -49,6 +49,14 @@ void sim_reset(Simulator *s) {
     s->dut.rst_n = 1;
 }
 unsigned sim_state(Simulator *s) { return s->state(); }
+unsigned sim_fifo(Simulator *s) {
+#ifdef PPE_HAS_FIFO
+    return s->dut.fifo_status | (static_cast<unsigned>(s->dut.fifo_head) << 8);
+#else
+    (void)s;
+    return 0;
+#endif
+}
 std::uint64_t sim_time(Simulator *s) { return s->cycles; }
 void sim_set(Simulator *s, unsigned peer_levels) { s->peer_levels = peer_levels; }
 void sim_step(Simulator *s, unsigned ticks, bool watch) {

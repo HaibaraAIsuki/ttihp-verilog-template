@@ -14,3 +14,7 @@ python -m cocotb_tools.check_results results.xml
 The simulation requires Icarus Verilog and the packages in `test/requirements.txt`. The template [GDS workflow](.github/workflows/gds.yaml) builds the ASIC layout, runs precheck and runs gate-level tests. The Zynq board has a separate fixture. Only PPE-1 and the Tiny Tapeout wrapper belong in the ASIC.
 
 See the [specification](docs/SPEC.md), [architecture](docs/ARCHITECTURE.md), [instruction-set notes](docs/ISA.md), [decision record](docs/DECISIONS.md) and [evidence log](docs/PROGRESS.md). Hardware choices are under owner review. This repository is based on the [official template](https://github.com/TinyTapeout/ttihp-verilog-template) and retains its Apache-2.0 license.
+
+For the larger SRAM candidate, use `python3 -m tools.resident programs/uart_rx.ppe programs/spi.ppe programs/i2c_read.ppe programs/jtag.ppe --hex image.hex --map windows.json` to place four independent programs in one store. Load and seal once. To change protocols, finish the current transfer, select the new window, configure its pins, then START. The [host driver](tools/host.py) implements these operations. See [ASIC implementation](docs/PHYSICAL.md) and [the FPGA case captured on hardware](docs/evidence/v2-i2c-nack.json).
+
+![Actual trace of I²C STOP and release after NACK](docs/figures/i2c-nack.svg)

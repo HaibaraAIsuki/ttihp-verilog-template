@@ -1,11 +1,12 @@
 # Protocol images
 
-The candidate executes one loaded program at a time. Start with a 50 MHz engine clock. Choose the open-drain mask and host data byte before START. At END all GPIO drivers release and the host can read the result. Shared wires need defined idle levels after a transfer. See [the host driver](../tools/README.md) and [ISA](../docs/ISA.md).
+These example images use the v3-compatible ISA on a common sequencer. The 64-word v3 engine accepts one image at a time. The 256-word v4 resident candidate can hold several programs and selects one bounded address range to execute. It still executes one program at a time. Start with a 50 MHz engine clock. Choose the open-drain mask and host data byte before START. At END all GPIO drivers release and the host can read the result. Shared wires need defined idle levels after a transfer. See [the host driver](../tools/README.md) and [ISA](../docs/ISA.md).
 
 | Source and role | GPIO lanes in order from 0 | Transaction | Inputs and result |
 | --- | --- | --- | --- |
 | [UART transmit](uart_tx.ppe) | TX | One 8N1 frame, LSB first | Host DATA is the byte. Add an idle-high bias if the line must remain high between runs. |
 | [UART receive](uart_rx.ppe) | unused, RX | One 8N1 frame | Arm shortly before the falling start edge. A valid stop bit returns the byte. A bad start, bad stop or missing start within 512 observations faults. |
+| [Continuous UART RX](uart_rx_stream.ppe) and [TX](uart_tx_stream.ppe) | RX on lane 1 or TX on lane 0 | Consecutive 115200-baud 8N1 frames | RXPUT appends each received byte and faults if the two-byte queue is full. TXGET waits for each outgoing byte. Keep the host service rate high enough for continuous operation. |
 | [SPI controller](spi.ppe) | SCK, MOSI, MISO, CS active low | One MSB-first byte with full-duplex return, 1 MHz | Host DATA goes to MOSI. Result is MISO. Select mode 0–3 in the generator. Bias CS high when released. |
 | [I²C controller write](i2c_write.ppe) | SCL, SDA | START, address+write, host byte, STOP | Use open-drain mask 3 and a pull-up on each line. Each byte needs a receiver ACK. |
 | [I²C controller register read](i2c_read.ppe) | SCL, SDA | START, address+write, register byte, repeated START, address+read, data, final NACK, STOP | DATA is a register selector. The result is one read byte. The example does not assume any particular sensor. |
@@ -34,10 +35,26 @@ read_sensor = assemble(i2c_source(read=True, address=0x48, khz=100))
 scan = assemble(jtag_source(nbits=5, ir=3, ir_bits=4))
 ```
 
-Baud choices are 9600 and 115200. Data and stop sample positions are derived from the rounded engine-clock period of a UART bit. The sample program uses one decision per bit. It checks the middle of the start and stop bits. The v1 image faults on a false start. The v2 image can discard it and search again.
+Baud choices are 9600 and 115200. Data and stop sample positions are derived from the rounded engine-clock period of a UART bit. The sample program uses one decision per bit. It checks the middle of the start and stop bits. The v1 image faults on a false start. The [re-arming image](uart_rx_rearm.ppe) and continuous receiver can discard it and search again.
 
-I²C supports a single controller, 7-bit ordinary addressing, one payload byte and bounded clock stretching. The active target must hold SDA stable for the high phase and comply with setup and hold timing. Media rise time, voltage, bus capacitance, spike filtering, multi-controller arbitration, ten-bit addresses and bus recovery are outside these demonstrations. An unresponsive target may leave a wire physically low even after the controller releases it. v1 signals a NACK by releasing the pins and setting fault. [The v2 examples](../experiments/v2/programs/) emit STOP first when SCL can rise.
+I²C supports a single controller, 7-bit ordinary addressing, one payload byte and bounded clock stretching. The active target must hold SDA stable for the high phase and comply with setup and hold timing. Media rise time, voltage, bus capacitance, spike filtering, multi-controller arbitration, ten-bit addresses and bus recovery are outside these demonstrations. An unresponsive target may leave a wire physically low even after the controller releases it. The canonical write and read images emit STOP before setting fault on a NACK when SCL can rise. The legacy v1 generators release immediately on a NACK. See [the peripheral-role examples](../experiments/v2/programs/) for a one-byte I²C target and SPI peripheral.
 
 JTAG scan widths can be varied from 1–8 DR bits. An IR width of 2–8 is appropriate for standard TAPs. The generator also accepts one IR bit as a synthetic boundary test. Narrow DR responses occupy the upper bits of the result because of the LSB-first shift convention. The example handles one short scan chain. It does not implement IDCODE discovery, debug access or FPGA configuration.
 
 In the custom protocol, every symbol starts by raising the input and ends by pulling it low before the next slot. Widths on opposite sides of the 16-clock classification threshold give different bits. The sample program does not reject every malformed width. Too-short low gaps can merge symbols and a missing transition can time out. See [the executable tests](../verification/README.md) for checked margins.
+
+## New protocols and longer transfers in revision 3
+
+[1-Wire Read ROM](onewire_read_rom.ppe) was written after the original four protocol families. The unchanged revision 3 sequencer communicates with a digital model of **one externally powered DS18B20** using only lane 0 and a 48-word program. It issues reset, checks presence, sends command 0x33 LSB first, collects 64 bits into eight RX FIFO bytes and returns DQ to its idle released state. If the host falls behind, the program holds DQ released between complete bytes. The [host helper](../tools/onewire.py) checks the family byte and Dallas/Maxim CRC-8 before returning an identifier.
+
+```python
+from tools.onewire import read_rom
+rom = read_rom(host, polls=120000)
+print(rom.hex())
+```
+
+Use a 50 MHz system clock, open-drain mask 1 and a suitable external pull-up. The source of the timing windows, single-device restriction, family code and CRC rule is the [Analog Devices DS18B20 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf), especially “AC Electrical Characteristics”, “64-Bit Lasered ROM Code”, “CRC Generation” and “1-Wire Signaling”. This example does not perform a temperature conversion or implement multidrop ROM search, parasite power, a strong pull-up or overdrive. A real sensor or cable requires independent electrical validation.
+
+[32-bit JTAG IDCODE](jtag_idcode.ppe) expects a single TAP whose reset-selected data register is IDCODE. It needs no device-specific programming sequence. It returns four little-endian FIFO bytes, shifts zero on TDI and exits to Run-Test/Idle. Use [read_idcode(host, polls)](../tools/jtag_idcode.py). Its checks reject a low mandatory bit zero and an all-ones response such as a floating pulled-high TDO. A plausible response alone does not authenticate or identify the intended device. The example does not enumerate a chain. For physical use, ensure a defined low TCK after release. See [AMD's IDCODE register description](https://docs.amd.com/r/en-US/ug570-ultrascale-configuration/Device-Identification-IDCODE-Register).
+
+SPI controller firmware releases CS and SCK while keeping their inactive values stable before END zeros the internal output register. UART TX releases the driver with the stop level still high. An abrupt host abort or reset can truncate any active transaction.

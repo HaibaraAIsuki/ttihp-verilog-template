@@ -3,19 +3,7 @@ from tools import assembler
 from tools.programs import i2c_source, bit_period, delays
 
 
-def encode_v2(op, args, labels, length):
-    if op == "BRPIN":
-        if len(args) != 3:
-            raise assembler.AssemblyError("BRPIN expects a lane, level and target")
-        lane = assembler.number(args[0],3)
-        level = assembler.number(args[1],1)
-        target = assembler.encode("JUMP", args[2:], labels, length) & 63
-        return 0xd000 | lane << 10 | level << 9 | target
-    if op == "FAIL":
-        if args:
-            raise assembler.AssemblyError("FAIL takes no operands")
-        return 0xe000
-    return assembler.encode(op, args, labels, length)
+encode_v2 = assembler.encode_v2
 
 
 def assemble(source):
@@ -23,26 +11,7 @@ def assemble(source):
 
 
 def i2c_checked_source(read=False, address=0x52, khz=400):
-    """Use a common STOP routine for success and NACK within 64 instructions."""
-    base = i2c_source(read, address, khz)
-    # START establishes all drivers released. No need to repeat the release.
-    base = base.replace("DRIVE 3, 3, 3\n", "", 1)
-    before, stop_and_write = base.split("# STOP. ", 1)
-    stop_and_write = stop_and_write.replace("END\n", "LOOP failure\nEND\n", 1)
-    stop_and_write = stop_and_write.replace("EXPECT 1, 0\n", "BRPIN 1, 1, nack\n")
-    return before + """# One iteration falls through to END after STOP.
-COUNT 1
-stop:
-# STOP. """ + stop_and_write + """
-nack:
-# A receiver NACKed. Finish the ACK clock and issue STOP before reporting it.
-DRIVE 1, 0, 1
-COUNT 2
-JUMP stop
-failure:
-FAIL
-"""
-
+    return i2c_source(read, address, khz)
 
 def uart_rearm_source(baud=115200):
     """An unbounded search for a verified start bit with a bounded frame body."""

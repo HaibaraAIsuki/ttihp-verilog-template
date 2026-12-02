@@ -109,7 +109,8 @@ class Bus:
 
 
 def i2c_transfer(d, *, register=0x39, reply=0x9c, address=0x52, read=False, khz=400,
-                 nack=-1, stretch_at=-1, stretch=0, stuck=0, graceful=False):
+                 nack=-1, stretch_at=-1, stretch=0, stuck=0, graceful=False,
+                 stretch_limit=509):
     """Return time and byte observations, after asserting expected wire behavior.
 
     stuck bits 0,1 force SCL,SDA low from before START. stretch_at identifies
@@ -151,13 +152,13 @@ def i2c_transfer(d, *, register=0x39, reply=0x9c, address=0x52, read=False, khz=
         d.pins(peer)
         n = min(1024, release-d.time) if release is not None else 1024
         d.step(n, watch=True)
-    check_terminal(d.state, reply if read else 0, fault=(nack >= 0 or bool(stuck) or stretch >= 510))
+    check_terminal(d.state, reply if read else 0, fault=(nack >= 0 or bool(stuck) or stretch > stretch_limit))
     if stuck:
         # A stuck bus must produce no valid transaction. On SDA stuck low the
         # target may interpret pre-existing low during startup as a START.
         assert not b.bytes
         return b
-    if stretch >= 510:  # includes the two input synchronization edges
+    if stretch > stretch_limit:  # includes the two input synchronization edges
         assert not b.stops
         return b
     expected = [(address << 1,True,True),(register,True,True)]

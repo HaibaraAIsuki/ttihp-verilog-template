@@ -1,6 +1,5 @@
 # I2C controller, 7-bit address 0x52, 400 kHz class.
 # CONFIG must set open-drain bits 0 and 1. Both lines have external pull-ups.
-DRIVE 3, 3, 3
 WAIT 0, 1, 512
 WAIT 1, 1, 512
 DELAY 70
@@ -11,6 +10,9 @@ TXIMM 164
 CALL write_byte
 TXRELOAD
 CALL write_byte
+# One iteration falls through to END after STOP.
+COUNT 1
+stop:
 # STOP. Keep both drivers released for the final bus-free interval.
 DRIVE 2, 0, 2
 DELAY 69
@@ -19,6 +21,7 @@ WAIT 0, 1, 512
 DELAY 50
 DRIVE 2, 2, 2
 DELAY 70
+LOOP failure
 END
 write_byte:
 COUNT 8
@@ -35,6 +38,14 @@ DELAY 69
 DRIVE 1, 1, 1
 WAIT 0, 1, 512
 DELAY 50
-EXPECT 1, 0
+BRPIN 1, 1, nack
 DRIVE 1, 0, 1
 RET
+
+nack:
+# A receiver NACKed. Finish the ACK clock and issue STOP before reporting it.
+DRIVE 1, 0, 1
+COUNT 2
+JUMP stop
+failure:
+FAIL
