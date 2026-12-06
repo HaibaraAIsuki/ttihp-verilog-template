@@ -513,3 +513,144 @@ async def deselect_between_clock_edges_invalidates_the_image(dut):
         await h.send(5, 2)
         h.check_status(0xa4)
         assert not int(dut.uio_oe.value)
+
+
+async def follow_pins(dut, device, switch):
+    """Expose only the functional project pins to an independent wire partner."""
+    class Port:
+        time = 0
+
+        @property
+        def state(self):
+            return int(dut.uio_out.value) | int(dut.uio_oe.value) << 8
+
+        def pins(self, value):
+            dut.uio_in.value = value
+    p = Port()
+    while switch[0]:
+        await FallingEdge(dut.clk)
+        p.time += 1
+        device.inspect(p)
+
+
+@cocotb.test()
+async def i2c_block_stalls_then_finishes(dut):
+    from tools.i2c_block import image
+    from verification.i2c_block import RegisterTarget
+    h = await reset(dut)
+    words = image(6)
+    n = await stage(h, words, data=0xfe, od=3)
+    # A six-byte wrapping read. No FIFO service until the third byte blocks.
+    memory = bytes((i ^ 0xa5) for i in range(256))
+    device = RegisterTarget(memory, 0x52, stretch=11, ticks=165)
+    on = [True]
+    job = cocotb.start_soon(follow_pins(dut, device, on))
+    await h.send(5, n)
+    await h.wait(10000)
+    h.check_status(0xa1)
+    assert (await read_page(h, 2) >> 2) & 3 == 2
+    assert int(dut.uio_oe.value) & 1 and not device.last & 1
+    clocks = len(device.edges)
+    await h.wait(800)
+    assert len(device.edges) == clocks
+    got = []
+    for _ in range(96):
+        if await read_page(h, 2) & 1:
+            got.append(await read_page(h, 3))
+            await h.send(9)
+        else:
+            await h.wait(125)
+            if int(dut.uo_out.value) == DONE_STATUS:
+                if not await read_page(h, 2) & 1:
+                    break
+    h.check_status(DONE_STATUS)
+    on[0] = False
+    await job
+    expected = [memory[(0xfe+i)&255] for i in range(6)]
+    assert got == expected
+    assert device.bytes == [(0xa4, True), (0xfe, True), (0xa5, True)] + [
+        (v, i < 5) for i, v in enumerate(expected)]
+    assert len(device.stops) == 1 and len(device.starts) == 2
+    assert int(dut.uio_oe.value) == 0
+
+
+@cocotb.test()
+async def jtag_mixed_chain_marker_and_id(dut):
+    import random
+    from tools.jtag_chain import image, parse
+    from verification.jtag_chain import Chain
+    h = await reset(dut)
+    words, segments = image(40)
+    await stage(h, words)
+    code = 0x13631093
+    device = Chain([None, code, None], random.Random(30175), lag=17, bias=7)
+    on = [True]
+    job = cocotb.start_soon(follow_pins(dut, device, on))
+    readings = []
+    for name in ('measure', 'read'):
+        bounds = segments[name]
+        await h.send(10, bounds['last'] << 8 | bounds['first'])
+        await h.send(3, 0)
+        await h.send(5, len(words))
+        got = bytearray()
+        for _ in range(100):
+            if await read_page(h, 2) & 1:
+                got.append(await read_page(h, 3))
+                await h.send(9)
+            else:
+                await h.wait(128)
+                if int(dut.uo_out.value) == DONE_STATUS and not await read_page(h, 2) & 1:
+                    break
+        h.check_status(DONE_STATUS)
+        assert len(got) == 5
+        readings.append(got)
+    on[0] = False
+    await job
+    assert int.from_bytes(readings[0], 'little') == (1 << 33)
+    assert parse(*readings) == [None, code, None]
+    assert device.end_states == [('idle', 'idle', 'idle')]*2 and int(dut.uio_oe.value) == 0
+
+    assert len(device.clock_releases) == 2
+    assert all(event[1] >= event[2] for event in device.clock_releases)
+
+
+@cocotb.test()
+async def v7_stream_loopback(dut):
+    """Return the digital line at each falling edge and check the entire FCS."""
+    import zlib
+    h = await reset(dut)
+    words = [0x2111, 0xd606, 0xd001, 0xd606, 0x101f, 0, 0xe000]
+    await h.send(1)
+    for word in words:
+        await h.send(2, word)
+    await h.send(3)
+    await h.send(14, 0xd608)
+    assert int(dut.uio_oe.value) == 0
+    await h.send(5, len(words))
+    await h.wait(5)
+    body = bytes(range(60))
+    frame = b'\x55' * 7 + b'\xd5' + body
+    expected = frame + zlib.crc32(body).to_bytes(4, 'little')
+    sent, received, complete = 0, bytearray(), False
+    for _ in range(3400):
+        oe = int(dut.uio_oe.value)
+        if not oe:
+            break
+        assert oe == 0xdc
+        pins = int(dut.uio_out.value)
+        assert not pins & 128
+        complete |= bool(pins & 64)
+        if pins & 8:
+            received.append(int(dut.uo_out.value))
+        control = (pins & 16) << 1
+        dut.ui_in.value = 9
+        if pins & 4 and sent < len(frame):
+            dut.ui_in.value = frame[sent]
+            sent += 1
+            control |= 3 if sent == len(frame) else 1
+        dut.uio_in.value = control
+        await FallingEdge(dut.clk)
+    assert complete and sent == len(frame) and received == expected
+    assert not int(dut.uio_oe.value)
+    await h.wait(6)
+    h.check_status(0xa2)

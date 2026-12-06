@@ -1,5 +1,7 @@
 # PPE-1 programmable protocol engine
 
+This branch validates the V7 stream-k candidate. See the [pin descriptions](docs/info.md) and the v7_stream_loopback test. Earlier verification records apply only to their stated revisions.
+
 PPE-1 is an experimental entry for the [Jane Street / Tiny Tapeout protocol emulator competition](https://www.tinytapeout.com/competitions/jane-street-tt-protocol-emulator/). Software controls the order, timing, direction and sampling of four digital pins. A host can replace the instruction image after fabrication. The ASIC target uses the Tiny Tapeout IHP CMOS5L template with an 8 × 4 tile allocation.
 
 For a first experiment, assemble a waveform, use the three-wire host port to load it, and watch the pins. The smallest example in the [datasheet](docs/info.md) raises one output, waits, and releases it. The [example programs](programs/) implement UART, SPI, I²C, JTAG, a pulse-width receiver and 1-Wire READ ROM on the same engine. The clock target is 50 MHz. Read the verification record before interpreting rates or scope.

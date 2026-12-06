@@ -14,6 +14,7 @@ module tb ();
   end
 
   // Wire up the inputs and outputs:
+  // The V7 regression loops digital TX on UIO4 back to RX on UIO5.
   reg clk;
   reg rst_n;
   reg ena;
