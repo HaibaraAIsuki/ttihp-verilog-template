@@ -1,6 +1,6 @@
 {
   "rtl": "factor01",
-  "placement": "late-split",
+  "placement": "split-sram-power-and-buffered-fanout",
   "tt_generated": {
     "DESIGN_NAME": "tt_um_haibara_ppe1_cplus",
     "VERILOG_FILES": [
@@ -24,22 +24,19 @@
   },
   "template_sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
   "picorv32": "https://github.com/YosysHQ/picorv32/blob/ef203c2b0a3fb793280f5114941416c425c5b461/picorv32.v",
-  "private_base_sha256": "7c7dc1fc0d68f37379109dbdf2b66cd1683df4b0f00b11d4a2956d423ddc488f",
   "ordered_inputs_sha256": {
-    "address.tcl": "494d97824f3617ece26fc511445f597bac067328c92987a49d846e88ee29b819",
-    "divide.tcl": "9f470bafb69d4b579032d03f9580b27e28829d60d0acc3a3d6c32c866adc93d3",
+    "divide.tcl": "3a33e9aa8cbd95248aa855205595d324f1897fcff15332db869170b30c345b15",
     "finish.tcl": "5eb99c6d6fb92c4c7eb3c25faa9a982d3a1ec52541da43510461b1d4d87a3e61",
-    "isolate.tcl": "440bec925f957af26b63265b5b897110f5304222cf59ce015fbab80e2da151fd",
+    "isolate.tcl": "c61e403e54adf80455fc7c8b9d8c6e2e2424a5e556a4734217aa69e321e110aa",
     "librelane_plugin_gridcheck.py": "b3d47564013cffe15015f19712a0f6aa059a59bd566e6ee9a0e59e39241a32e2",
-    "librelane_plugin_ppe.py": "d7605eb895f48ca9cbe0d1f753f95de81a12e2b6ec7309e493df869d35cc1619",
+    "librelane_plugin_ppe.py": "1c032dbbd42f54733e29025b673a8348e998ec8ee106b71bab9bab77008ac1e3",
     "librelane_plugin_sram_pdn.py": "d29be95d737b7151113248f071aa2e28fe929db0a11f3c89978bfb2199ed2d89",
-    "odb_stripes.py": "c063dcc45d375f23c25736def0ea2c3b535ea07a2fe178032270d2dab0582d8c",
+    "odb_stripes.py": "36a19ceae89c95b91523b83b63af5c39fbcb4bccc49257fbec2a89eda5b10822",
+    "power_scene.tcl": "dd33036f0c820394ea25e1308785b69308ee0d2367e432e12fc0ec983e862948",
     "start.tcl": "9862accc7b6fe1d3a13bf34ea607b1b246c17ceb60eb3a101da9ee925734c4dd",
-    "strengthen.tcl": "7b7e4b7492f5312617e7be19f8b03062628cb44e5924e4151ef2d52cbd531079",
-    "terminals.tcl": "0c360d97ce4c238248a35726b6219f4c4bb98d2d2f99a16a830111f1521a6392",
+    "terminals.tcl": "e7f3861b21ecc8c8abeff0e39df10c20ffc75b049b77b82c4f134f38e949dcbc",
     "verify_grid.tcl": "1b1622ce45a31be053baa7dc36d2a87764d497617fffc9e5932ca5da1185c14a"
   },
-  "inherited_merged_sha256": "ce0bd6879d3ffef2fefa870b872e60523dec0355c2773a983b87229752712672",
-  "review_base_sha256": "0a01c5dc113d75f8854e5bd1cb4b5b2153032e8e8e5f588cd163fd4c5341aa96",
-  "workflow_commit": "3b87b05b738e62103995470f655c4d218d6407fb"
+  "workflow_commit": "3b87b05b738e62103995470f655c4d218d6407fb",
+  "parent": "4b732be72ebfcc77787634c2a5239c07f66d8c40"
 }

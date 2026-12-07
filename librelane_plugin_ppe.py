@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Private placement-specific ECO. Reject unreviewed predecessor layouts."""
+"""Placement-specific ECO. Reject unreviewed predecessor layouts."""
 import hashlib
 from pathlib import Path
 from librelane.steps import Step
@@ -13,53 +13,20 @@ class CheckedEdit(OpenROADStep):
         return str(Path(__file__).with_name(self.script))
 
     def run(self, state_in, **kwargs):
-        path = Path(state_in[DesignFormat.ODB])
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != self.expected:
-            raise RuntimeError(f"{self.id} requires a reviewed placement, got {actual}")
+        physical_guard(state_in, self.expected, Path(__file__).resolve().parent)
         return super().run(state_in, **kwargs)
-
-@Step.factory.register()
-class Strengthen(CheckedEdit):
-    id = "Project.Strengthen"
-    name = "Strengthen SRAM control and balance two short paths"
-    script = "strengthen.tcl"
-    expected = "7166760bf7bcd5ee4e23377c39ad1c82b1a97047c72052e625ebfc22b4e9bef9"
-
-@Step.factory.register()
-class Recheck(RepairAntennas):
-    id = "Project.Recheck"
-    name = "Repair antenna effects after control changes"
-
-@Step.factory.register()
-class Address(CheckedEdit):
-    id = "Project.Address"
-    name = "Balance address hold"
-    script = "address.tcl"
-    expected = "b8492db3776929138f6e9758b607942bf10e7e9b00205b3ad164664c32ccc236"
 
 @Step.factory.register()
 class Isolate(CheckedEdit):
     id = "Project.Isolate"
     name = "Buffer SRAM terminals"
     script = "isolate.tcl"
-    expected = "b8594a39b386cb08c064ab6ebd2c813b8f2a1378223c48cc47cbdfa60363ae64"
+    expected = "6e4b1c9f163211858f2899a810bd9555447ed3fa33e6e93429d8af862549053f"
 
-from librelane.steps import StepError
-from librelane.steps.openroad import DetailedRouting
+# SPDX-License-Identifier: Apache-2.0
 from decimal import Decimal
-
-@Step.factory.register()
-class Divide(CheckedEdit):
-    id = "Project.Divide"
-    name = "Split three routed fanouts after diode insertion"
-    script = "divide.tcl"
-    expected = "91f0f34131e0945d364daba3bb4061dd80d92058f4c75380cca8b848a9c4c375"
-
-@Step.factory.register()
-class RestoreRouting(DetailedRouting):
-    id = "Project.RestoreRouting"
-    name = "Repeat stock DRT and antenna repair after fanout edits"
+from librelane.steps import Step, StepError
+from librelane.state import DesignFormat
 
 def check_electrical(metrics):
     corners = ['nom_fast_1p32V_m40C', 'nom_slow_1p08V_125C', 'nom_typ_1p20V_25C']
@@ -88,3 +55,78 @@ class Electrical(Step):
     def run(self, state_in, **kwargs):
         check_electrical(state_in.metrics)
         return {}, {}
+
+from librelane.steps.openroad import DetailedRouting
+
+@Step.factory.register()
+class Divide(CheckedEdit):
+    id = "Project.Divide"
+    name = "Split routed fanouts after antenna repair"
+    script = "divide.tcl"
+    expected = "bc42480b26fab73813d8aab70dec47a1c833a80bff43494bf682013674a146d3"
+
+@Step.factory.register()
+class RestoreRouting(DetailedRouting):
+    id = "Project.RestoreRouting"
+    name = "Repeat detailed routing and antenna repair after fanout changes"
+
+# SPDX-License-Identifier: Apache-2.0
+"""Use the dev8 OpenROAD executable and Python standard library only."""
+
+
+def physical_fingerprint(state_in, project_root):
+    """Hash all five views, canonicalizing only four Yosys source-path names."""
+    from hashlib import sha256
+    from pathlib import Path
+    from subprocess import run
+    from tempfile import TemporaryDirectory
+
+    root = str(Path(project_root).absolute())
+    if root == "/" or any(c in root for c in "\\\n\r\t "):
+        raise ValueError("Unsupported project root")
+    stem = "advance$func$"
+    suffix = "/src/tt_um_haibara_ppe1_cplus.v:47$159.$result"
+    names = {f"{stem}{root}{suffix}[{bit}]": f"{stem}{suffix}[{bit}]" for bit in (10, 11, 4, 9)}
+
+    def escape(name):
+        return name.replace("/", r"\/").replace("[", r"\[").replace("]", r"\]")
+
+    escaped = {escape(old): escape(new) for old, new in names.items()}
+    digest = sha256()
+    for view in ("def", "nl", "pnl", "sdc"):
+        data = Path(state_in[view]).read_bytes()
+        if view != "sdc":
+            for old, new in (escaped if view == "def" else names).items():
+                if old.encode() not in data or new.encode() in data:
+                    raise RuntimeError(f"Unexpected {view} source names")
+                data = data.replace(old.encode(), new.encode())
+        digest.update(sha256(data).digest())
+
+    # OpenDB stores name hash buckets and links. Rename in a disposable copy.
+    source = str(Path(state_in["odb"]).absolute())
+    with TemporaryDirectory() as tmp:
+        script = Path(tmp) / "fingerprint.py"
+        canonical = Path(tmp) / "canonical.odb"
+        script.write_text(f"""import odb, filecmp
+db = odb.dbDatabase.create()
+odb.read_db(db, {source!r})
+odb.write_db(db, "roundtrip.odb")
+if not filecmp.cmp({source!r}, "roundtrip.odb", shallow=False):
+    raise RuntimeError("Non-reproducible ODB round trip")
+block = db.getChip().getBlock()
+for old, new in {escaped!r}.items():
+    net = block.findNet(old)
+    if not net or block.findNet(new) or not net.rename(new):
+        raise RuntimeError("Unexpected ODB source names")
+odb.write_db(db, "canonical.odb")
+""")
+        run(["openroad", "-no_init", "-no_splash", "-threads", "1", "-exit", "-python", str(script)],
+            cwd=tmp, check=True, timeout=120)
+        digest.update(sha256(canonical.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def physical_guard(state_in, expected, project_root):
+    actual = physical_fingerprint(state_in, project_root)
+    if actual != expected:
+        raise RuntimeError(f"Unreviewed physical inputs, got {actual}")

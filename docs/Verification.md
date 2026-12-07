@@ -11,6 +11,10 @@ The first test compares both Ethernet traces with frozen digests. The second obs
 
 The cocotb tests in the official template workflow use test/requirements.txt. Run make clean, make and python -m cocotb_tools.check_results results.xml in test/. The 10 Mbit/s fixture rejects a corrupt CRC before retry. The 100 Mbit/s fixture exercises a remapped interface. Both include transitions between programmable pins, streaming and framed transfer. For functional gate tests the workflow supplies the PDK and a generated netlist. These tests do not annotate SDF delays or prove a physical interface.
 
-Check steps and logs individually. The source uses exact physical checkpoint hashes, so another placement or tool version can stop the build before detailed routing completes. Three local fanout repairs depend on the first routed database. This package retains an experimental overlap exception and disabled in-flow DRC and XOR tasks. A successful build alone does not establish precheck or electrical compliance. The viewer may publish layout artifacts.
+Review power connectivity after extension. The earlier generator checks
+a partial grid before the macro stripes are added. The project rechecks VPWR
+and VGND and stops on connectivity errors. Check routed timing, electrical
+limits, antennas, LVS, illegal overlaps and the external precheck separately.
+The viewer may publish layout artifacts.
 
 AI assisted with the RTL experiments, firmware, tests, documentation, physical troubleshooting and evidence review. A human owner must review design choices, constraints, licensing and qualification before submission. This is an experimental validation branch. It does not include the entire external research test collection or demonstrate certification.
