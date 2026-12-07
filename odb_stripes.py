@@ -723,6 +723,60 @@ def extend(reader, layer, sram_layer, clearance_um, stack_pitch, pin_face_margin
                                 stacks += 1
             print(f"[INFO] {net_name}: {stacks} via stacks from the {layer} stripes down to the SRAM {sram_layer} columns")
         tidy(net_name, swire, bpin, rails)
+        # A CMOS5L SRAM array column has separate VDD! and VDDARRAY!
+        # rectangles. Joining them vertically crosses a Metal4 obstruction.
+        # Route each half to its own row straps outside the SRAM instead.
+        # Only uninterrupted full-height stripes remain external tile ports.
+        if net_name == "VPWR" and same_layer:
+            gaps = {}
+            for inst in block.getInsts():
+                if inst.getName() not in sram_alloc:
+                    continue
+                master, ib = inst.getMaster(), inst.getBBox()
+                columns = {}
+                for term_name in ("VDD!", "VDDARRAY!"):
+                    term = master.findMTerm(term_name)
+                    if term is None:
+                        continue
+                    for pin in term.getMPins():
+                        for box in pin.getGeometry():
+                            if box.getTechLayer().getName() != layer:
+                                continue
+                            x = (ib.xMin() + box.xMin(), ib.xMin() + box.xMax())
+                            a, b = box.yMin(), box.yMax()
+                            if inst.getOrient() == "MX":
+                                a, b = master.getHeight()-b, master.getHeight()-a
+                            columns.setdefault(x, []).append((ib.yMin()+a, ib.yMin()+b))
+                for x, spans in columns.items():
+                    spans.sort()
+                    for (_, low), (high, _) in zip(spans, spans[1:]):
+                        if low < high:
+                            gaps.setdefault(x, []).append((low, high))
+            split = 0
+            for stripe in list(swire.getWires()):
+                tech = stripe.getTechLayer()
+                if tech is None or tech.getName() != layer or not is_full(stripe):
+                    continue
+                x0, x1 = stripe.xMin(), stripe.xMax()
+                holes = sorted(hole for (left, right), cuts in gaps.items()
+                               if left <= x0 and x1 <= right for hole in cuts)
+                if not holes:
+                    continue
+                y, top = stripe.yMin(), stripe.yMax()
+                for low, high in holes:
+                    if not y < low < high < top:
+                        raise click.ClickException("Unexpected SRAM power-pin intervals")
+                    odb.dbSBox_create(swire, m, x0, y, x1, low, "STRIPE")
+                    y = high
+                odb.dbSBox_create(swire, m, x0, y, x1, top, "STRIPE")
+                if bpin is not None:
+                    for pin in list(bpin.getBoxes()):
+                        if (pin.getTechLayer().getName() == layer and
+                                pin.xMin() == x0 and pin.xMax() == x1):
+                            odb.dbBox_destroy(pin)
+                odb.dbSBox_destroy(stripe)
+                split += 1
+            print(f"[INFO] {split} VPWR straps split at SRAM power-pin gaps")
 
 
 if __name__ == "__main__":

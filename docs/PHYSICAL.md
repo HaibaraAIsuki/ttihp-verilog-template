@@ -21,3 +21,9 @@ At the on-grid SRAM location above, the V5 route has 41,408.2 µm² of standard 
 ## V6 lead
 
 The selected V6 route retains the V5 macro position and uses the same standard flow configuration. Its locally generated GDS SHA-256 is `7a70ccaa66de3471b7eb35e7fd7db778b2e6c636af5573d887ae05dc9cb9cb7e`. Both raw reset and qualified release feed core reset. Upload the complete program after reset, even when old memory data still exists physically. The [results](RESULTS.md) report measured area and extracted timing, including the distinction between a clean layout and a functional four-state execution from power-up.
+
+## V7-A SRAM power routing experiment
+
+Official build 47730902502 at 21458b0 reported nine PSM-0043 intersections between VPWR stripes and Metal4 obstructions inside engine.sram. The earlier local run used a different PDK and LibreLane build. Its passing connectivity report did not rule out these intersections.
+
+For same-layer SRAM power columns, read the physical spans of VDD! and VDDARRAY! from the master, apply the instance orientation and stop each strap at its own pin boundary. Both sections retain the row via stacks outside the macro. Expose only continuous full-height stripes as tile power ports. The original macro LEF, GDS, power net names and all verification steps remain unchanged. This approach relies on the row meshes to connect both sections, so check final supply connectivity, extraction, LVS, DRC and the generated LEF ports on every build. A successful digital regression alone cannot validate this change.
