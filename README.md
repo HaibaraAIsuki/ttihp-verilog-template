@@ -1,42 +1,45 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# PPE-1 V8-C+ unified32 validation
 
-# Tiny Tapeout Verilog Project Template
+Start with [the offline replay instructions](REPLAY.md) and the [40 digital roles](SCOPE.md).
+Extract separate copies for check.py and replay.py. Both use the root src directory.
+The three branches refer to post-route fanout repair. All four PPEs are present.
+The production file list excludes simulation peers. The official workflows run on push. This branch is for validation only.
 
-- [Read the documentation for project](docs/info.md)
+The archived local precheck and functional gate runs used an earlier source package.
+They do not qualify this combined archive. No hosted checks or FPGA results are claimed.
+Review the SRAM overlap warnings and the assumed minimum input delays before hardware use.
+The example loader assumes idle exclusive ownership. A stale seal after a rejected command
+can mislead the example client. Do not use it for concurrent or untrusted control.
 
-## What is Tiny Tapeout?
+## Local checks
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+Check the manifest and run the independent digital peer with Python 3.10+ and Icarus Verilog from this directory. No PDK, cross compiler, network or original workspace is required for the direct RTL test.
 
-To learn more and get started, visit https://tinytapeout.com.
+    sha256sum -c MANIFEST.sha256
+    python3 -I -B test/smoke.py
 
-## Set up your Verilog project
+To regenerate the two frozen inputs with the GNU RISC-V bare-metal toolchain (GCC 13.2.0), run the command below. Toolchain differences may change the binaries. The script checks both images and leaves the originals intact.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+    python3 -I -B sdk/firmware.py
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+For the cocotb path use the dependencies in test/requirements.txt and an Icarus installation.
 
-## Enable GitHub actions to build the results page
+    cd test
+    make clean
+    make
+    python -m cocotb_tools.check_results results.xml
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+Both tests boot a real 4 KiB image via the public interface and check PPE, streaming, digital 10/100 RMII and return to PPE. The 100 case permutes both nibbles. The cocotb check also exercises a bad CRC and retry at 10. See docs/info.md and test/fixtures.json.
 
-## Resources
+The eleven Verilog sources match factor01. This candidate verifies
+VPWR and VGND after the project extends the SRAM stripes. The stock power
+checker is enabled. After global routing the project strengthens one control,
+balances hold paths, repairs antenna effects, inserts 386 local SRAM buffers
+and splits three nets after detailed routing. Keep all root Tcl and Python files. Four exact ODB guards
+reject placement changes pending review. The three-branch route was also reproduced from source in unified32 before the packaging changes. The flow repeats detailed routing and checks extracted electrical metrics. The inherited config digest identifies the older package.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+This package has no signoff status. The research configuration disallows global
+routing congestion, relaxes the Magic overlap check and disables the Magic and
+KLayout DRC and XOR steps. Gate simulation requires the PDK and a supplied gate netlist. PDK, TT tools, GDS and hardware are outside this package. The viewer workflow may publish the layout. Use Icarus 13 for gate models with delayed inputs. Human review of IP, constraints, release scope and submission checks remains open.
 
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+See [controller and SDK](docs/Programming.md), [engine ISA](docs/Engine.md) and [verification](docs/Verification.md).

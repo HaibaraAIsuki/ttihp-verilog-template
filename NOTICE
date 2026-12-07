@@ -1,0 +1,12 @@
+PPE-1 derives from the Tiny Tapeout IHP Verilog template under Apache-2.0.
+The SRAM declaration and power integration derive from the Tiny Tapeout
+IHP CMOS5L example at 15ac9bc8560384d1ca7b24e5df0b7b82357d98db.
+Tiny Tapeout B.V. holds the original 2026 copyright on the SRAM declaration.
+src/bb9.v and src/bb10.v adapt that interface to 512 x 32 and 1024 x 32,
+respectively. The files identify the changes. The PDK, simulation model
+and physical memory views are external. RTL tests use portable memories.
+
+PicoRV32 is redistributed unmodified under the ISC terms in LICENSES/PicoRV32.txt.
+See snapshot.json for its upstream revision.
+
+CAN and CAN FD reference headers from Pierre Molinaro, codes-can commit 3d3fb704b8adfc2e6d8c018763966e35a8060682. See vendor/can/LICENSE.

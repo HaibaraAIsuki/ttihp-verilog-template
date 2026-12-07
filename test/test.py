@@ -1,40 +1,79 @@
-# SPDX-FileCopyrightText: © 2024 Tiny Tapeout
-# SPDX-License-Identifier: Apache-2.0
-
+"""Public-pin CRC, isolation, dynamic leases and frame checks."""
+from pathlib import Path
+import hashlib,json
 import cocotb
-from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import Timer
+import peer
 
+async def exercise(dut,speed):
+    swap=speed==100
+    def route(n):return ((n&15)<<4)|(n>>4) if swap else n
+    def state():return tuple(int(x.value) for x in (dut.uo_out,dut.uio_out,dut.uio_oe))
+    async def tick(ui=0,pads=0):
+        dut.ui_in.value=ui;dut.uio_in.value=pads
+        await Timer(9,unit='ns')
+        dut.clk.value=1
+        await Timer(10,unit='ns')
+        dut.clk.value=0
+        await Timer(1,unit='ns')
+    async def wait_for(mask):
+        for _ in range(30000):
+            oe=state()[2]
+            if oe==mask:return
+            assert not oe or not mask
+            await tick()
+        raise AssertionError(('direction timeout',mask,state()))
+    async def off():
+        await wait_for(0);await tick();assert not state()[2]
+    async def pulse():
+        await wait_for(1);assert state()[1]==1;await off()
+    async def stream():
+        await wait_for(15);assert state()==(16,8,15)
+        await tick(0x19,0xe0);assert state()[1]==13
+        await tick(0,0xf0);assert state()==(0x3e,14,15)
+        await tick(0x20,128);await tick(0,128);assert state()[0]==0x90
+        await off()
+    dut.ena.value=0;dut.rst_n.value=0;dut.clk.value=0
+    for _ in range(4):await tick()
+    assert state()==(0,0,0)
+    dut.ena.value=1;dut.rst_n.value=1
+    for _ in range(4):await tick()
+    record=json.loads(Path('fixtures.json').read_text())[str(speed)]
+    data=Path(f'{speed}.hex').read_bytes()
+    assert hashlib.sha256(data).hexdigest()==record['boot']
+    boot=[int(v,16) for v in data.splitlines()]
+    if not swap:
+        for v in boot[:-1]:await tick(v)
+        await tick(boot[-1]^1);await tick(0x40)
+        assert state()==(0x61,0,0)
+        await tick(0x20)
+        for _ in range(4):await tick()
+        assert state()==(1,0,0)
+    for v in boot:await tick(v)
+    assert state()==(0x51,0,0)
+    await tick(0x40)
+    await pulse();await stream()
+    await wait_for(route(15));assert route(state()[0])==0x90
+    vectors=peer.make(speed,True)
+    with Path(f'{speed}.trace').open('w') as f:
+        for ui,pads in vectors[0]:
+            status,dout,oe=state()
+            assert route(oe)==15
+            print(f'{route(status):02x} {route(dout):02x}',file=f)
+            await tick(route(ui),route(pads))
+    peer.inspect(speed,vectors,True)
+    assert hashlib.sha256(Path(f'{speed}.trace').read_bytes()).hexdigest()==record['trace']
+    await off();await stream();await pulse()
+    for _ in range(500):await tick()
+    assert state()[0]==0xc1 and not state()[2]
+    dut.ena.value=0
+    await Timer(2,unit='ns')
+    assert state()==(0,0,0)
 
 @cocotb.test()
-async def test_project(dut):
-    dut._log.info("Start")
+async def crc_and_mac_10(dut):
+    await exercise(dut,10)
 
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
-    cocotb.start_soon(clock.start())
-
-    # Reset
-    dut._log.info("Reset")
-    dut.ena.value = 1
-    dut.ui_in.value = 0
-    dut.uio_in.value = 0
-    dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
-    dut.rst_n.value = 1
-
-    dut._log.info("Test project behavior")
-
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
-
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
-
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
-
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+@cocotb.test()
+async def remapped_mac_100(dut):
+    await exercise(dut,100)

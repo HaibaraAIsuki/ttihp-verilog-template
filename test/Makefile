@@ -5,12 +5,11 @@
 SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
-SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
-
+SRC_DIR = $(CURDIR)/../src
+PROJECT_SOURCES = tt_um_haibara_ppe1_cplus.v ppe_engine.v ppe_sample_filter.v sram_bb.v bb10.v bb9.v picorv32.v owned.v stream.v router.v mac.v
 ifneq ($(GATES),yes)
 
-# RTL simulation:
+COMPILE_ARGS += -DSIM -DPPE_PORTABLE_RAM
 SIM_BUILD				= sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
 
@@ -30,8 +29,12 @@ VERILOG_SOURCES += $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_io/verilog/$(PDK_CELL_PREF
 VERILOG_SOURCES += $(wildcard $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_stdcell/verilog/$(PDK_CELL_PREFIX)_udp.v)
 VERILOG_SOURCES += $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_stdcell/verilog/$(PDK_CELL_PREFIX)_stdcell.v
 
+SRAM_DIR = $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_sram/verilog
+SRAM_KINDS = core_behavioral 256x16_c2 512x32_c2 1024x32_c2
+VERILOG_SOURCES += $(foreach kind,$(SRAM_KINDS),$(SRAM_DIR)/RM_IHPSG13_1P_$(kind)_bm_bist.v)
+
 # this gets copied in by the GDS action workflow
-VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+VERILOG_SOURCES += $(CURDIR)/gate_level_netlist.v
 
 endif
 
@@ -39,7 +42,7 @@ endif
 COMPILE_ARGS 		+= -I$(SRC_DIR)
 
 # Include the testbench sources:
-VERILOG_SOURCES += $(PWD)/tb.v
+VERILOG_SOURCES += $(CURDIR)/tb.v
 TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:

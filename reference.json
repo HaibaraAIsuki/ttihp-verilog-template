@@ -1,0 +1,558 @@
+{
+  "archive": "bb0d52cefea6b2ca87fc9c18f6c356902731e747cba121f34bb10c2b1b0c87e8",
+  "bulk": {
+    "objects": {
+      "1": "66051a7d68e5c0d726b408f26fc4b4c646771855d07ac23b08de705350e7a5e0",
+      "2": "abc1f561731c2bcf181383bdc0dd3b4c760ab64a392c4829226452a646cfb325"
+    },
+    "rates": {
+      "10": {
+        "blocked_rx_clocks": 78212,
+        "boot_sha256": "db53fc5a13076b9e1fbfa34c2521f688b4d481b4061dc00cf5067ff4ce2315d2",
+        "bytes_per_payload": 1500,
+        "each_direction_bytes": 1060500,
+        "expected_overflow_drops": 1,
+        "host_rx_items": 2183479,
+        "host_tx_nibbles": 2168529,
+        "injected_rx_cases": {
+          "body_bit": 1,
+          "clean_after_drop": 1,
+          "clean_after_starve": 1,
+          "fcs": 1,
+          "giant": 1,
+          "max": 707,
+          "max_minus": 1,
+          "min": 1,
+          "min_plus": 1,
+          "overflow": 1,
+          "preamble": 1,
+          "runt": 1,
+          "rx_er": 1,
+          "sfd": 1
+        },
+        "lost_valid_frames": 0,
+        "mac_clocks": 44062600,
+        "minimum_gap_ticks": 480,
+        "observed_rx_terminal_codes": {
+          "0": 712,
+          "1": 1,
+          "2": 1,
+          "4": 2,
+          "8": 4
+        },
+        "payload_mbps_each_direction": 9.75292587776333,
+        "phase_offset_ticks": 130,
+        "received_sha256": "8662e045d63fa303c8ced85cd98fc1695ca4cdd49821d582cf2bc3532aefad1e",
+        "rx_payload_digest": "6c557a0d1512730b3385166882bcff1002d56defea072829c90a083a0eb5b5ab",
+        "rx_recovery": 2,
+        "seconds_with_gap": 0.8698928,
+        "silent_mismatches": 0,
+        "stimuli_sha256": "1da728ccce3a4e864d570f8e27886590cf4309ba5c2e4e852eac89885203d3c9",
+        "sustained_frames_each_direction": 707,
+        "sustained_ticks_with_gap": 43494640,
+        "total_clocks": 44087406,
+        "tx_enabled_clocks": 43716520,
+        "tx_payload_digest": "0ca88442b259c6ca16753133af1369580ae25b42176f9d45fd6ef2ad66ce1b84",
+        "tx_recovery": 1,
+        "tx_truncations": 1,
+        "unexpected_rejections": 0,
+        "unexpected_starvation": 0
+      },
+      "100": {
+        "blocked_rx_clocks": 7854,
+        "boot_sha256": "73a3e561a94877aba65c658dd7e86f57f71968e7fa1879787c0347a5395118e2",
+        "bytes_per_payload": 1500,
+        "each_direction_bytes": 1060500,
+        "expected_overflow_drops": 1,
+        "host_rx_items": 2183479,
+        "host_tx_nibbles": 2168529,
+        "injected_rx_cases": {
+          "body_bit": 1,
+          "clean_after_drop": 1,
+          "clean_after_starve": 1,
+          "fcs": 1,
+          "giant": 1,
+          "max": 707,
+          "max_minus": 1,
+          "min": 1,
+          "min_plus": 1,
+          "overflow": 1,
+          "preamble": 1,
+          "runt": 1,
+          "rx_er": 1,
+          "sfd": 1
+        },
+        "lost_valid_frames": 0,
+        "mac_clocks": 4406260,
+        "minimum_gap_ticks": 48,
+        "observed_rx_terminal_codes": {
+          "0": 712,
+          "1": 1,
+          "2": 1,
+          "4": 2,
+          "8": 4
+        },
+        "payload_mbps_each_direction": 97.52925877763329,
+        "phase_offset_ticks": 13,
+        "received_sha256": "8662e045d63fa303c8ced85cd98fc1695ca4cdd49821d582cf2bc3532aefad1e",
+        "rx_payload_digest": "6c557a0d1512730b3385166882bcff1002d56defea072829c90a083a0eb5b5ab",
+        "rx_recovery": 2,
+        "seconds_with_gap": 0.08698928,
+        "silent_mismatches": 0,
+        "stimuli_sha256": "6016451425968339633aafc59210e8c9c9f9d36c9244584ccf45cb476dec4ebb",
+        "sustained_frames_each_direction": 707,
+        "sustained_ticks_with_gap": 4349464,
+        "total_clocks": 4434330,
+        "tx_enabled_clocks": 4371652,
+        "tx_payload_digest": "0ca88442b259c6ca16753133af1369580ae25b42176f9d45fd6ef2ad66ce1b84",
+        "tx_recovery": 1,
+        "tx_truncations": 1,
+        "unexpected_rejections": 0,
+        "unexpected_starvation": 0
+      }
+    }
+  },
+  "commands": [
+    "audio/run",
+    "can/run",
+    "can/transmit",
+    "clocked/run",
+    "frames/hdlc",
+    "frames/sd",
+    "frames/sdio",
+    "legacy/exercise",
+    "management/suite",
+    "optical/check",
+    "process/clients",
+    "protocols/dmx",
+    "protocols/l2",
+    "protocols/run",
+    "ps2/run",
+    "ps2host/run",
+    "sent/run",
+    "serial/clients",
+    "t1s/run_t1s",
+    "tdm8/run",
+    "usb/run"
+  ],
+  "comparisons": {
+    "experiments/v8plus/can/results.json": {
+      "fields": [
+        "seed",
+        "cases"
+      ],
+      "verified_sha256": "2e8f8f7451709edf00b62d24d18d2528d85a0873db3dd59fd180775688ae4e09"
+    },
+    "experiments/v8plus/can/tx.json": {
+      "fields": [
+        "seed",
+        "test"
+      ],
+      "verified_sha256": "ad82cb285b8d61b9f1b25b38aba8e42266155ad3999e5a7a273b9775669e0499"
+    },
+    "experiments/v8plus/ps2/results.json": {
+      "fields": [
+        "seed",
+        "cases"
+      ],
+      "verified_sha256": "77c4682b8c33567487e99b5d40d4efedec9fbcf1f67788d64f08c0c42921c516"
+    },
+    "experiments/v8plus/sent/results.json": {
+      "fields": [
+        "seed",
+        "cases"
+      ],
+      "verified_sha256": "4a99bc2a8dfb7a3365380f1abcae44d9227bdddbbac4308c59f0332ad5790f72"
+    },
+    "experiments/v8plus/t1s/evidence.json": {
+      "fields": [
+        "seed",
+        "cases"
+      ],
+      "verified_sha256": "531864ecf4397e2ea926777e718b4bf4548e81d4110141cabecc90aa15f232cb"
+    },
+    "runs/v8plus/audio/i2s.json": {
+      "fields": null,
+      "verified_sha256": "3e7520f6207c4f507c393b860321f24258a509e2abef6efd6703802bf5ea1fae"
+    },
+    "runs/v8plus/audio/spdif.json": {
+      "fields": null,
+      "verified_sha256": "b91750a197d89c0d9e00fbb25d92e9899cd30c1e8f1c6b880bc816fc71f1d898"
+    },
+    "runs/v8plus/audio/tdm.json": {
+      "fields": null,
+      "verified_sha256": "e2853430bb824217013f242873af0df81690c67893614b06a7547dffa0eaa9fa"
+    },
+    "runs/v8plus/clocked/biss.json": {
+      "fields": null,
+      "verified_sha256": "2144b36e94dd30837909da71b974325c92b6fc950436c4c069d1cb3d70b2aa3b"
+    },
+    "runs/v8plus/clocked/microwire.json": {
+      "fields": null,
+      "verified_sha256": "77ea3ad796ee23d8e21099c87f6d25aa5a0e1c8b3e5d144b104a1e7223770d20"
+    },
+    "runs/v8plus/clocked/qspi.json": {
+      "fields": null,
+      "verified_sha256": "4be481e0150458ec728771efd378754aef3d03f61e16248b610380b5e64e27ca"
+    },
+    "runs/v8plus/clocked/ssi.json": {
+      "fields": null,
+      "verified_sha256": "936004946b57d9b909da6cda12b3d91eb4e0315a5f49eee0814c8526e990a3b1"
+    },
+    "runs/v8plus/clocked/swd.json": {
+      "fields": null,
+      "verified_sha256": "e48f09f03a4d6e01e1287ced184cd9c48706ea3cc68c48d9706203a0935f1899"
+    },
+    "runs/v8plus/frames/hdlc.json": {
+      "fields": null,
+      "verified_sha256": "8c8a4b0b04daee99c63e506077583b38ba1d39e22f1fb3ba8bfaa3b9d3062f5f"
+    },
+    "runs/v8plus/frames/sd.json": {
+      "fields": null,
+      "verified_sha256": "1c21c389d0902d249b57b2f6cc247893a7175956d1084ec6be09e0528aa32f7b"
+    },
+    "runs/v8plus/frames/sdio.json": {
+      "fields": null,
+      "verified_sha256": "bab5ef648c9416b45d893fe616ea80689dc401061a80df499a8b7fa1080fefde"
+    },
+    "runs/v8plus/legacy/jtag.json": {
+      "fields": null,
+      "verified_sha256": "bd8c1935f82256652c54ec34a83fe153515c1c4c435341a4d4ed16c5a8370953"
+    },
+    "runs/v8plus/legacy/onewire.json": {
+      "fields": null,
+      "verified_sha256": "323c639ef62699b9bd5bfdc00292863e36008e8d4250669f2b7de3d4b8be98d9"
+    },
+    "runs/v8plus/legacy/ws2812b.json": {
+      "fields": null,
+      "verified_sha256": "398f498cfcc4560be887bc59e281f27e7c01dbf87bb615ecb4bc92d2717f081e"
+    },
+    "runs/v8plus/management/mctp.json": {
+      "fields": null,
+      "verified_sha256": "523c4232349055e2dfc27cf8d0eab42ea486322cf4a7007b5fcf5544a0f15f13"
+    },
+    "runs/v8plus/management/mdio.json": {
+      "fields": null,
+      "verified_sha256": "31c3a74b94ade4da0587dfb3c7f4654a3253167541c965aba748a678a2a0ad8b"
+    },
+    "runs/v8plus/management/pldm.json": {
+      "fields": null,
+      "verified_sha256": "8b3a946d1c9dd63bca39108b5a24cdee0e3196ff42a4e0c5a6d1a2e7a46323b6"
+    },
+    "runs/v8plus/management/pmbus.json": {
+      "fields": null,
+      "verified_sha256": "6ab552663cdd3fc0d41fe5f7bcd87c07d99f8d515c6b03001a96686935c9c98f"
+    },
+    "runs/v8plus/management/smbus.json": {
+      "fields": null,
+      "verified_sha256": "bc19454fc082fff002a0ce08c77b8e5c13321eee3b1ebacabd1be769b02aaab9"
+    },
+    "runs/v8plus/optical/20.json": {
+      "fields": null,
+      "verified_sha256": "a67d5d3eb7f149160c71abf751a07eb4dc0838481fd08befe49ea4145dc42fd6"
+    },
+    "runs/v8plus/optical/27.json": {
+      "fields": null,
+      "verified_sha256": "b73f50071a321d18b7315bf3077f7f2b07b465566a22cc255db9b74297ad8adc"
+    },
+    "runs/v8plus/optical/28.json": {
+      "fields": null,
+      "verified_sha256": "6e5597fa805ec6b3449b65a702d10aa47e6ad05f4b84763eeceee827815eaa67"
+    },
+    "runs/v8plus/process/17.json": {
+      "fields": null,
+      "verified_sha256": "e32fe3c253315c89e56c2b4a7613df2a67900531ccabe7b58bc6b15ffec64876"
+    },
+    "runs/v8plus/process/22.json": {
+      "fields": null,
+      "verified_sha256": "66ab6be65e55559e3cc9cab66968db63f6680876618acf5d8ab7ebd725d06b7e"
+    },
+    "runs/v8plus/protocols/cplus/results.json": {
+      "fields": [
+        "cases"
+      ],
+      "verified_sha256": "c3e0290d1638dc1f54ae86385013fbaeb8f318bad80cf0086e3fa03ac8f64d4b"
+    },
+    "runs/v8plus/protocols/dmx/results.json": {
+      "fields": null,
+      "verified_sha256": "883fb972f6de36c3346176a83237637b64097b34961e4acc4f07d0dd60d3cbed"
+    },
+    "runs/v8plus/protocols/l2/result.json": {
+      "fields": null,
+      "verified_sha256": "1d5e769f08fc437585dfef1831070fa592c19c37faca48465fcbf47dce8d051f"
+    },
+    "runs/v8plus/ps2host/result.json": {
+      "fields": [
+        "clock_hz",
+        "seed",
+        "deadline",
+        "trials"
+      ],
+      "verified_sha256": "398b8b22e8624ef8ae963de3041fd4338e593c069907a6d86b4cca7d5be3025c"
+    },
+    "runs/v8plus/serial/11.json": {
+      "fields": null,
+      "verified_sha256": "c5c67e6d15d73fb903df1df6b27b7082a73dc1b457a8973aa37a62e343a7e583"
+    },
+    "runs/v8plus/serial/12.json": {
+      "fields": null,
+      "verified_sha256": "05fbac9aa7ddbefd89b07f2b06eac6c1629bdc62d2dd36a19a2857ac5ecb645f"
+    },
+    "runs/v8plus/serial/15.json": {
+      "fields": null,
+      "verified_sha256": "14d9161de98adefc2875201b7837071b6171262014c43476279cf06dda35778a"
+    },
+    "runs/v8plus/serial/26.json": {
+      "fields": null,
+      "verified_sha256": "22325dbfc60052493662896f4f3b77e73b1389553f4582e2ce6b878b328806bb"
+    },
+    "runs/v8plus/tdm8/evidence.json": {
+      "fields": [
+        "clock_hz",
+        "seed",
+        "deadline",
+        "trials"
+      ],
+      "verified_sha256": "6f107cae926ca6205ea78fef8edf87e6b4fdff89f0e03ed0254a596138e146e0"
+    },
+    "runs/v8plus/usb/evidence.json": {
+      "fields": [
+        "clock_hz",
+        "seed",
+        "deadline",
+        "rx",
+        "nak"
+      ],
+      "verified_sha256": "295db4fbacd78e7119b5d2f342480d30167546e5bbf1166236a40efcd22a4e0e"
+    }
+  },
+  "ethernet": {
+    "10": {
+      "boot": "db53fc5a13076b9e1fbfa34c2521f688b4d481b4061dc00cf5067ff4ce2315d2",
+      "clocks": 55734,
+      "observations": {
+        "concurrent_frames": 8,
+        "edges": 30910,
+        "exact_gap_edges": 480,
+        "good_tx": 9,
+        "hardware_fcs_rejection": 1,
+        "hardware_format_rejections": 2,
+        "longest_complete_frame_with_preamble": 73,
+        "observed_gaps": [
+          480,
+          640
+        ],
+        "rx_clean": 3,
+        "rx_dropped": 1,
+        "rx_er": 1,
+        "rx_fcs_injected": 1,
+        "tx_padded": 1,
+        "tx_truncated": 1
+      },
+      "stimulus_output": "0e2d4bb08e2412887c7121580fe40532927e983dca0c216abc4dfb6780cc1e53",
+      "trace": "14fc18f67e670767321e7925811e87a5046657b159439b8a50103bbc85255593"
+    },
+    "100": {
+      "boot": "73a3e561a94877aba65c658dd7e86f57f71968e7fa1879787c0347a5395118e2",
+      "clocks": 31170,
+      "observations": {
+        "concurrent_frames": 8,
+        "edges": 3091,
+        "exact_gap_edges": 48,
+        "good_tx": 9,
+        "hardware_fcs_rejection": 1,
+        "hardware_format_rejections": 2,
+        "longest_complete_frame_with_preamble": 73,
+        "observed_gaps": [
+          48,
+          64
+        ],
+        "rx_clean": 3,
+        "rx_dropped": 1,
+        "rx_er": 1,
+        "rx_fcs_injected": 1,
+        "tx_padded": 1,
+        "tx_truncated": 1
+      },
+      "stimulus_output": "d18230299dcc168f687d11baef6bcaf5c88ff4c296dd6cdb2a2ac1c691f4b488",
+      "trace": "2514f90827cc97119f568d0dd16b78b2e2ff27f435e0a55ade32ac7471e12d20"
+    }
+  },
+  "images": "a8182cbd6d4e6b411a4777c9b4df9bee200b6ad6c60460731342da09e1108519",
+  "mapping": {
+    "1": {
+      "evidence": "runs/v8plus/protocols/l2/result.json",
+      "role": "UART"
+    },
+    "10": {
+      "evidence": "runs/v8plus/legacy/ws2812b.json",
+      "role": "WS2812B"
+    },
+    "11": {
+      "evidence": "runs/v8plus/serial/11.json",
+      "role": "Modbus RTU"
+    },
+    "12": {
+      "evidence": "runs/v8plus/serial/12.json",
+      "role": "Modbus ASCII"
+    },
+    "13": {
+      "evidence": "experiments/v8plus/can/results.json",
+      "role": "Classical CAN 2.0A"
+    },
+    "14": {
+      "evidence": "experiments/v8plus/can/results.json",
+      "role": "CAN FD"
+    },
+    "15": {
+      "evidence": "runs/v8plus/serial/15.json",
+      "role": "LIN"
+    },
+    "16": {
+      "evidence": "experiments/v8plus/sent/results.json",
+      "role": "SENT"
+    },
+    "17": {
+      "evidence": "runs/v8plus/process/17.json",
+      "role": "IO-Link"
+    },
+    "18": {
+      "evidence": "runs/v8plus/clocked/ssi.json",
+      "role": "SSI encoder"
+    },
+    "19": {
+      "evidence": "runs/v8plus/clocked/biss.json",
+      "role": "BiSS-C"
+    },
+    "2": {
+      "evidence": "runs/v8plus/protocols/l2/result.json",
+      "role": "SPI"
+    },
+    "20": {
+      "evidence": "runs/v8plus/optical/20.json",
+      "role": "DALI"
+    },
+    "21": {
+      "evidence": "runs/v8plus/protocols/dmx/results.json",
+      "role": "DMX512"
+    },
+    "22": {
+      "evidence": "runs/v8plus/process/22.json",
+      "role": "HART"
+    },
+    "23": {
+      "evidence": "runs/v8plus/audio/i2s.json",
+      "role": "I\u00b2S"
+    },
+    "24": {
+      "evidence": "runs/v8plus/tdm8/evidence.json",
+      "role": "PCM/TDM"
+    },
+    "25": {
+      "evidence": "runs/v8plus/audio/spdif.json",
+      "role": "S/PDIF"
+    },
+    "26": {
+      "evidence": "runs/v8plus/serial/26.json",
+      "role": "MIDI 1.0"
+    },
+    "27": {
+      "evidence": "runs/v8plus/optical/27.json",
+      "role": "NEC IR"
+    },
+    "28": {
+      "evidence": "runs/v8plus/optical/28.json",
+      "role": "RC-5"
+    },
+    "29": {
+      "evidence": "runs/v8plus/frames/sd.json",
+      "role": "SD Card SPI"
+    },
+    "3": {
+      "evidence": "runs/v8plus/protocols/l2/result.json",
+      "role": "I\u00b2C"
+    },
+    "30": {
+      "evidence": "runs/v8plus/frames/sdio.json",
+      "role": "SDIO 1-bit"
+    },
+    "31": {
+      "evidence": "runs/v8plus/management/smbus.json",
+      "role": "SMBus"
+    },
+    "32": {
+      "evidence": "runs/v8plus/management/pmbus.json",
+      "role": "PMBus"
+    },
+    "33": {
+      "evidence": "runs/v8plus/management/mctp.json",
+      "role": "MCTP"
+    },
+    "34": {
+      "evidence": "runs/v8plus/management/pldm.json",
+      "role": "PLDM"
+    },
+    "35": {
+      "evidence": "runs/v8plus/management/mdio.json",
+      "role": "MDIO"
+    },
+    "36": {
+      "evidence": "runs/v8plus/frames/hdlc.json",
+      "role": "HDLC"
+    },
+    "37": {
+      "evidence": "runs/v8plus/usb/evidence.json",
+      "role": "USB Low-Speed"
+    },
+    "38": {
+      "evidence": "14fc18f67e670767321e7925811e87a5046657b159439b8a50103bbc85255593",
+      "role": "10 Mbit/s Ethernet"
+    },
+    "39": {
+      "evidence": "2514f90827cc97119f568d0dd16b78b2e2ff27f435e0a55ade32ac7471e12d20",
+      "role": "100 Mbit/s Ethernet RMII"
+    },
+    "4": {
+      "evidence": "runs/v8plus/legacy/onewire.json",
+      "role": "1-Wire"
+    },
+    "40": {
+      "evidence": "experiments/v8plus/t1s/evidence.json",
+      "role": "10BASE-T1S"
+    },
+    "5": {
+      "evidence": "runs/v8plus/legacy/jtag.json",
+      "role": "JTAG"
+    },
+    "6": {
+      "evidence": "runs/v8plus/clocked/swd.json",
+      "role": "SWD"
+    },
+    "7": {
+      "evidence": "runs/v8plus/clocked/qspi.json",
+      "role": "QSPI"
+    },
+    "8": {
+      "evidence": "runs/v8plus/clocked/microwire.json",
+      "role": "Microwire"
+    },
+    "9": {
+      "evidence": "experiments/v8plus/ps2/results.json",
+      "role": "PS/2"
+    }
+  },
+  "rtl": [
+    "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e  src/tt_um_haibara_ppe1_cplus.v",
+    "fb26ee0471b2079c695949da9a45830f387996b7f8be6564b8a6b1d7e2643dae  src/ppe_engine.v",
+    "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937  src/ppe_sample_filter.v",
+    "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9  src/sram_bb.v",
+    "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed  src/bb10.v",
+    "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121  src/bb9.v",
+    "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622  src/picorv32.v",
+    "c88bf545445e77154f392b601950a8102ecfa5ee20f833d7aab894597f9171e8  src/owned.v",
+    "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b  src/stream.v",
+    "c371967c8bfdc9a7aa2325fa3a030ab6c428d6cd96033da972137e434f68e16a  src/router.v",
+    "8bed2d1701fe0fa723b61e6cc211d65dc6d81422f989bfb72a3ed86bf74fd287  src/mac.v",
+    "e105083e19ee45fa05cfb6ee785b40460e96f7e6defc9dbbd373906d4ceeea69  experiments/v8plus/protocols/bridge.cpp"
+  ]
+}

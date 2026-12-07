@@ -1,0 +1,7 @@
+again:
+DRIVE 1, 0, 1
+DELAY 512
+DRIVE 1, 1, 1
+DELAY 512
+CHECKPOINT
+JUMP again

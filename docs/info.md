@@ -1,20 +1,13 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+A PicoRV32 controller loads four programmable timing engines. The program can park the pins and hand them to a streaming engine or a digital RMII datapath. Six single-port SRAMs hold controller code, data and engine programs. Input, output and bidirectional banks each have eight pins. Check the firmware route table before connecting any external device.
 
 ## How to test
 
-Explain how to use your project
+Run the commands in README.md. With the design selected, release reset and drive zero for four clocks. At each rising edge send one UI byte. Supply a 4096-byte little-endian image in 32-bit words, most significant nibble of each word first. Use 0x8n for each of 8192 data nibbles, followed by four 0x9n nibbles of CRC-16/CCITT-FALSE in descending order over the transmitted bytes. UO 0x51 indicates acceptance. Use 0x40 to start. Before execution 0x20 restarts loading. During execution it is ordinary input. After reset or deselection reload the whole image.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+The example uses a synchronous external host and an independent digital RMII peer at a 50 MHz reference clock. A physical link requires an external PHY, compatible electrical levels and timing verification. Firmware selects the mode and configures the routes. The host supplies frame bodies and drains the receive stream. The datapath handles padding and FCS. This package contains simulated traffic only.
+
+AI assisted with integration, firmware, test generation and packaging. Human release review is pending.
