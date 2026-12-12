@@ -1,5 +1,5 @@
 source [file join [file dirname [info script]] start.tcl]
-source [file join [file dirname [info script]] terminals.tcl]
+source [file join [file dirname $::env(SAVE_ODB)] terminals.tcl]
 set_routing_layers -signal Metal2-Metal4
 set_global_routing_layer_adjustment Metal2-Metal4 0.1
 global_route -start_incremental

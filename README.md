@@ -37,6 +37,6 @@ LibreLane 3.1.0.dev8 selects a corner before invoking its STA report hook.
 The hook supplies that scene to zero-argument multi-scene power reports.
 All three timing corners remain configured.
 
-V9 uses automatic routing and a new placement-specific SRAM buffer plan. Recompute this plan if the layout changes. Three-corner electrical checks remain mandatory. Tiny Tapeout precheck performs KLayout DRC. Gate simulations are functional. Review setup and hold at the intended clock and I/O constraints before board use.
+V9 computes a fresh SRAM buffer plan from the post-routing placement before detailed routing. Three-corner electrical checks remain mandatory. Tiny Tapeout precheck performs KLayout DRC. Gate simulations are functional. Review setup and hold at the intended clock and I/O constraints before board use.
 
 See [controller and SDK](docs/Programming.md), [engine ISA](docs/Engine.md) and [verification](docs/Verification.md).
