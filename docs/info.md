@@ -1,5 +1,7 @@
 ## How it works
 
+Four sealed engines can start on one common trigger. Programs can compare received bytes and exchange coherent samples.
+
 A PicoRV32 controller loads four programmable timing engines. The program can park the pins and hand them to a streaming engine or a digital RMII datapath. Six single-port SRAMs hold controller code, data and engine programs. Input, output and bidirectional banks each have eight pins. Check the firmware route table before connecting any external device.
 
 ## How to test

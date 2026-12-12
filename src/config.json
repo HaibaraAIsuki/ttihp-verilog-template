@@ -11,10 +11,7 @@
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+Project.ExtendPowerStripes": "Project.VerifyExtendedGrid",
-      "+OpenROAD.STAPostPNR": "Project.Electrical",
-      "+OpenROAD.ResizerTimingPostGRT": "Project.Isolate",
-      "+OpenROAD.DetailedRouting": "Project.Divide",
-      "+Project.Divide": "Project.RestoreRouting"
+      "+OpenROAD.STAPostPNR": "Project.Electrical"
     }
   },
   "MACROS": {

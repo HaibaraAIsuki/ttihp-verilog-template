@@ -6,7 +6,7 @@ reg [3:0] cmd;
 reg [15:0] arg;
 wire [7:0] oe;
 wire run,done,fault;
-ppe_engine dut(.clk(clk),.rst_n(rst_n),.cmd_valid(valid),.cmd(cmd),.arg(arg),
+ppe_engine dut(.group_start(1'b0),.inbox(16'b0),.inbox_valid(1'b0),.clk(clk),.rst_n(rst_n),.cmd_valid(valid),.cmd(cmd),.arg(arg),
  .pin_in(8'hff),.pin_oe(oe),.running(run),.done(done),.fault(fault));
 always #10 clk=~clk;
 task automatic send(input [3:0] c,input [15:0] a);

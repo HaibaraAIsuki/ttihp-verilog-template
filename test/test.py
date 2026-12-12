@@ -77,3 +77,39 @@ async def crc_and_mac_10(dut):
 @cocotb.test()
 async def remapped_mac_100(dut):
     await exercise(dut,100)
+
+@cocotb.test()
+async def group_launch(dut):
+    """One external enable transition per mask, including at gate level."""
+    async def tick(ui=0):
+        dut.ui_in.value=ui
+        await Timer(9,unit="ns")
+        dut.clk.value=1
+        await Timer(10,unit="ns")
+        dut.clk.value=0
+        await Timer(1,unit="ns")
+    dut.clk.value=0
+    dut.ena.value=0
+    dut.rst_n.value=0
+    dut.uio_in.value=0
+    for _ in range(4): await tick()
+    dut.ena.value=1
+    dut.rst_n.value=1
+    for _ in range(4): await tick()
+    for v in Path("group.hex").read_text().splitlines(): await tick(int(v,16))
+    assert int(dut.uo_out.value)==0x51
+    await tick(0x40)
+    seen=[]
+    length=0
+    for _ in range(40000):
+        await tick()
+        oe=int(dut.uio_oe.value)
+        if oe:
+            assert oe==len(seen)+1 and int(dut.uio_out.value)==oe
+            length+=1
+        elif length:
+            assert length==13
+            seen.append(length)
+            length=0
+        if int(dut.uo_out.value)==0xc1: break
+    assert int(dut.uo_out.value)==0xc1 and len(seen)==15 and not length,seen

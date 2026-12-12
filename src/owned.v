@@ -95,6 +95,32 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
  assign remapped_uo=pout[7:0];
  wire owner = CPUS==1 || lane[0]==pick1;
  wire cmd=issue && io && a[7:5]==4 && (&strb) && lane<N && owner && !stream_mode && !quiet;
+ // Group operations are one-shot word writes. A masked group must
+ // own an engine lease. Any intervening member command disarms it.
+ wire arm=issue && a==32'h4028 && (&strb);
+ wire fire=issue && a==32'h402c && (&strb);
+ wire [3:0] member_ready;
+ wire [3:0] launches, armed;
+ wire [3:0] addressed=cmd ? (4'b1 << lane[1:0]) : 4'b0;
+ wire group_error;
+ group_control group(.clk(clk),.live(live),.available(leased && !quiet && !stream_mode && !deny),
+    .cancel(control || config_map),.addressed(addressed),.ready(member_ready),
+    .arm(arm),.fire(fire),.data(d),.launch(launches),.armed(armed),.error(group_error));
+
+ // Single publisher (engine 1), latest sample wins, any number of readers.
+ wire [15:0] pub_data[0:3];
+ wire [3:0] publish;
+ reg [15:0] mail;
+ reg mail_valid;
+ always @(posedge clk) begin
+    if(!live || !leased || stream_mode || quiet || control || fault[1] ||
+       launches[1] || (addressed[1] && (d[19:16]==1 || d[19:16]==5 ||
+       d[19:16]==6 || d[19:16]==10 || d[19:16]==11))) begin
+       mail_valid<=0; mail<=0;
+    end else if(publish[1]) begin
+       mail<=pub_data[1]; mail_valid<=1;
+    end
+ end
  reg [1:0] rejected,wide;
  wire [7:0] wide_tx,wide_en;
  wire [7:0] owned_mask=CPUS==1 ? 8'hff : (pick1 ? 8'haa : 8'h55);
@@ -109,6 +135,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
      if((issue && io && a[7:5]==4 && (&strb) && (stream_mode || quiet)) ||
         (rate_set && (config_locked || bad_rate)) ||
         ((set_poly || set_residue) && config_locked)) rejected[pick1]<=1;
+     if(group_error) rejected[pick1]<=1;
      if(change) begin
        if(leased || quiet || |busy_owned) rejected[pick1]<=1;
        else if(CPUS==1) wide<={2{d[0]}};
@@ -127,7 +154,9 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
        assign wide_en[2*j+i]=pe[j];
      end
    end
-   ppe_engine p(.clk(clk),.rst_n(live),.cmd_valid(cmd && lane==i),
+   assign member_ready[i]=fs[7] && !active[i] && !fault[i];
+   ppe_engine p(.group_start(launches[i]),.inbox(mail),.inbox_valid(mail_valid),
+    .publish(publish[i]),.publication(pub_data[i]),.clk(clk),.rst_n(live),.cmd_valid(cmd && lane==i),
     .cmd(d[19:16]),.arg(d[15:0]),.pin_in(leased ? {4'hf,inputs[4*i+:4]} : wide[i%2] ? {4'hf,bank_pins} : rotated[7:0]),
     .pin_out(po),.pin_oe(pe),.result(res),.running(active[i]),.done(done[i]),
     .fault(fault[i]),.fifo_status(fs),.fifo_head(fh));
@@ -177,6 +206,8 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
     else if(a==32'h4018) status<={21'b0,use_mac,(transferring ? (use_mac ? ms : gs) : 8'b0),rate};
     else if(a==32'h4020) status<=polynomial;
     else if(a==32'h4024) status<=residue;
+    else if(a==32'h4028) status<={24'b0,member_ready,armed};
+    else if(a==32'h402c) status<={15'b0,mail_valid,mail};
     else if(a==32'h4014) status<={31'b0,wide[pick1]};
     else status<={31'b0,pick1};
     if(io && a[7:0]==4 && (&strb)) finished[pick1]<=1;
@@ -185,6 +216,25 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
   end
  end
  assign uo={go,loaded[10],bad,|trap,|fault,|active,finished};
+endmodule
+
+module group_control(
+ input wire clk,live,available,cancel,arm,fire,
+ input wire [3:0] addressed,ready,
+ input wire [31:0] data,
+ output wire [3:0] launch,
+ output reg [3:0] armed,
+ output wire error
+);
+ wire valid_arm = available && data[31:4]==0 && |data[3:0] && !(|(data[3:0] & ~ready));
+ wire discard = !live || !available || cancel || |(addressed & armed);
+ wire accept = !discard && !arm && data==1 && |armed && !(|(armed & ~ready));
+ assign launch = fire && accept ? armed : 4'b0;
+ assign error = (arm && !valid_arm) || (fire && !accept);
+ always @(posedge clk) begin
+    if(discard || fire) armed<=0;
+    else if(arm) armed<=valid_arm ? data[3:0] : 4'b0;
+ end
 endmodule
 
 module bank #(parameter AW=10)(input wire clk, access,input wire [AW-1:0] addr,

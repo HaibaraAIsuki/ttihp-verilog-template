@@ -117,9 +117,31 @@ def encode_v6(op, args, labels, length):
     return encode_v4(op, args, labels, length)
 
 
+def encode_v9(op, args, labels, length):
+    simple = {"STX": 0xa102, "STY": 0xa103, "TX": 0xa104, "TY": 0xa105,
+              "MATCH": 0xa106, "SNAP": 0xa107, "PUBLISH": 0xa108, "CMPX": 0xa109}
+    immediate = {"CMP": 0xa200, "LDX": 0xa300, "LDY": 0xa400}
+    if op in simple:
+        if args:
+            raise AssemblyError(f"{op} takes no operands")
+        return simple[op]
+    if op in immediate:
+        if len(args) != 1:
+            raise AssemblyError(f"{op} takes one byte")
+        return immediate[op] | number(args[0], 255)
+    if op == "BEQ":
+        return encode_v4("JUMP", args, labels, length) | 0x100
+    if op == "TXSIDE":
+        if len(args) != 3:
+            raise AssemblyError("TXSIDE requires lane, order and clock level")
+        number(args[0], 2)
+        return encode_v6("TXBIT", args[:2], labels, length) | 8 | number(args[2], 1) << 4
+    return encode_v6(op, args, labels, length)
+
+
 # Keep the Python helper default for scripts reproducing the 64-word revisions.
 encode = encode_v3
-ENCODERS = {"v1": encode_v1, "v2": encode_v2, "v3": encode_v3, "v5": encode_v4, "v6": encode_v6}
+ENCODERS = {"v1": encode_v1, "v2": encode_v2, "v3": encode_v3, "v5": encode_v4, "v6": encode_v6, "v9": encode_v9}
 
 
 def assemble(source, *, encoder=encode, limit=64):
@@ -164,7 +186,7 @@ def main():
     args = parser.parse_args()
     try:
         words = assemble(args.source.read_text(), encoder=ENCODERS[args.isa],
-                         limit=256 if args.isa in ("v5", "v6") else 64)
+                         limit=256 if args.isa in ("v5", "v6", "v9") else 64)
     except (AssemblyError, OSError) as exc:
         parser.exit(1, f"{args.source}: {exc}\n")
     if args.format == "bin":

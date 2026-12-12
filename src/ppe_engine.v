@@ -1,5 +1,5 @@
 /*
- * PPE-1 experimental generic RX-to-TX byte transfer
+ * PPE-1 V9 byte engine and publish/snapshot instructions
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
@@ -17,7 +17,12 @@ module ppe_engine (
     output reg done,
     output reg fault,
     output wire [7:0] fifo_status,
-    output wire [7:0] fifo_head
+    output wire [7:0] fifo_head,
+    input wire group_start,
+    input wire [15:0] inbox,
+    input wire inbox_valid,
+    output wire publish,
+    output wire [15:0] publication
 );
     localparam C_NOP = 4'h0, C_CLEAR = 4'h1, C_APPEND = 4'h2,
                C_CONFIG = 4'h3, C_DATA = 4'h4, C_START = 4'h5,
@@ -39,6 +44,9 @@ module ppe_engine (
     reg [11:0] elapsed;
     reg [3:0] open_drain;
     reg [7:0] staged_tx, tx, rx, count;
+    reg [7:0] x, y;
+    reg equal;
+    assign publication = {x,y};
     reg [3:0] drive_value, drive_enable;
     assign pin_out = {4'b0000, drive_value};
     assign pin_oe = {4'b0000, drive_enable};
@@ -121,6 +129,11 @@ module ppe_engine (
         .enable(filter_enable), .observed(sampled)
     );
 
+    // Publishing is a retirement effect. The receiver sees the previous
+    // committed pair on a simultaneous snapshot.
+    assign publish = rst_n && running && !fault && !host_action &&
+        pc < length && pc >= {1'b0,base} && pc <= {1'b0,last} && insn == 16'ha108;
+
     wire execute_queue = rst_n && !fault && !host_action && running &&
                          pc < length && pc >= {1'b0, base} && pc <= {1'b0, last} && op == I_QUEUE;
     wire queue_ready = imm[11] ? (rx_count != 2) : (tx_count != 0);
@@ -145,14 +158,15 @@ module ppe_engine (
                 I_WAIT: if (sampled[wait_lane] != wait_level) next_fetch = pc[7:0];
                 I_QUEUE: if (!queue_ready) next_fetch = pc[7:0];
                 I_LOOP: if (count != 1) next_fetch = target_pc;
-                I_JUMP, I_CALL: next_fetch = target_pc;
+                I_JUMP: if (!imm[8] || equal) next_fetch = target_pc;
+                I_CALL: next_fetch = target_pc;
                 I_RET: next_fetch = return_pc;
                 I_BRPIN: if (sampled[wait_lane] == wait_level) next_fetch = target_pc;
                 default: ;
             endcase
         end
     end
-    wire launch = cmd_valid && cmd == C_START && !running && !fault;
+    wire launch = (group_start || (cmd_valid && cmd == C_START)) && !running && !fault;
     wire fetch_changed = next_fetch != pc[7:0];
     wire memory_enable = rst_n && (append_ok || launch || (running && fetch_changed));
     wire [7:0] memory_addr = append_ok ? length[7:0] : next_fetch;
@@ -244,6 +258,9 @@ module ppe_engine (
             open_drain <= 4'hf;
             filter_enable <= 0;
             staged_tx <= 0;
+            x <= 0;
+            y <= 0;
+            equal <= 0;
             result <= 0;
             running <= 0;
             done <= 0;
@@ -254,7 +271,21 @@ module ppe_engine (
             drive_enable <= 0;
         end else if (!fault) begin
             if (request) stop_requested <= 1;
-            if (host_action) begin
+            if (group_start) begin
+                // The group controller has checked every member at once.
+                pc <= {1'b0,base};
+                link_valid <= 0;
+                elapsed <= 0;
+                count <= 0;
+                rx <= 0;
+                tx <= staged_tx;
+                done <= 0;
+                stop_requested <= 0;
+                running <= 1;
+                x <= 0;
+                y <= 0;
+                equal <= 0;
+            end else if (host_action) begin
                 if (running)
                     stop_fault();
                 else begin
@@ -290,6 +321,9 @@ module ppe_engine (
                             count <= 0;
                             rx <= 0;
                             tx <= staged_tx;
+                            x <= 0;
+                            y <= 0;
+                            equal <= 0;
                             done <= 0;
                             stop_requested <= 0;
                             running <= 1;
@@ -338,9 +372,14 @@ module ppe_engine (
                             rx <= {rx[6:0], sampled[lane]};
                         else
                             rx <= {sampled[lane], rx[7:1]};
-                        I_TXBIT: if (imm[11:3] != 0)
+                        I_TXBIT: if (imm[11:5] != 0 || (imm[4] && !imm[3]) ||
+                                     (imm[3] && lane == 3))
                             stop_fault();
                         else begin
+                            if (imm[3]) begin
+                                drive_value[3] <= imm[4] && !open_drain[3];
+                                drive_enable[3] <= !(imm[4] && open_drain[3]);
+                            end
                             tx <= direction ? {tx[6:0], 1'b0} : {1'b0, tx[7:1]};
                             drive_value[lane] <= tx_bit && !open_drain[lane];
                             drive_enable[lane] <= !(tx_bit && open_drain[lane]);
@@ -358,9 +397,9 @@ module ppe_engine (
                         end
                         I_EXPECT: if (imm[11:3] != 0 || sampled[lane] != direction)
                             stop_fault();
-                        I_JUMP: if (imm[11:8] != 0 || bad_target)
+                        I_JUMP: if (imm[11:9] != 0 || bad_target)
                             stop_fault();
-                        else
+                        else if (!imm[8] || equal)
                             pc <= {1'b0, target_pc};
                         I_CALL: if (imm[11:8] != 0 || bad_target ||
                                        link_valid || next_pc >= length || next_pc > {1'b0,last})
@@ -401,14 +440,29 @@ module ppe_engine (
                             pc <= pc;
                             if (!queue_forever) elapsed <= elapsed + 1'b1;
                         end
-                        I_TXLOAD: if (imm[11:8] == 0)
-                            tx <= imm[7:0];
-                        else if (imm == 12'h100)
-                            tx <= staged_tx;
-                        else if (imm == 12'h101)
-                            tx <= rx;
-                        else
-                            stop_fault();
+                        I_TXLOAD: case (imm[11:8])
+                            0: tx <= imm[7:0];
+                            1: case (imm[7:0])
+                                0: tx <= staged_tx;
+                                1: tx <= rx;
+                                2: x <= rx;
+                                3: y <= rx;
+                                4: tx <= x;
+                                5: tx <= y;
+                                6: equal <= (rx & x) == (y & x);
+                                7: begin
+                                    equal <= inbox_valid;
+                                    {x,y} <= inbox_valid ? inbox : 16'b0;
+                                end
+                                8: ; // PUBLISH
+                                9: equal <= rx == x;
+                                default: stop_fault();
+                            endcase
+                            2: equal <= rx == imm[7:0];
+                            3: x <= imm[7:0];
+                            4: y <= imm[7:0];
+                            default: stop_fault();
+                        endcase
                         default: stop_fault();
                     endcase
                 end

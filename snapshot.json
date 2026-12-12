@@ -1,6 +1,6 @@
 {
-  "rtl": "factor01",
-  "placement": "split-sram-power-and-buffered-fanout",
+  "rtl": "V9",
+  "placement": "automatic routing with split SRAM power",
   "tt_generated": {
     "DESIGN_NAME": "tt_um_haibara_ppe1_cplus",
     "VERILOG_FILES": [
@@ -25,18 +25,13 @@
   "template_sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
   "picorv32": "https://github.com/YosysHQ/picorv32/blob/ef203c2b0a3fb793280f5114941416c425c5b461/picorv32.v",
   "ordered_inputs_sha256": {
-    "divide.tcl": "3a33e9aa8cbd95248aa855205595d324f1897fcff15332db869170b30c345b15",
-    "finish.tcl": "5eb99c6d6fb92c4c7eb3c25faa9a982d3a1ec52541da43510461b1d4d87a3e61",
-    "isolate.tcl": "c61e403e54adf80455fc7c8b9d8c6e2e2424a5e556a4734217aa69e321e110aa",
     "librelane_plugin_gridcheck.py": "b3d47564013cffe15015f19712a0f6aa059a59bd566e6ee9a0e59e39241a32e2",
-    "librelane_plugin_ppe.py": "1c032dbbd42f54733e29025b673a8348e998ec8ee106b71bab9bab77008ac1e3",
+    "librelane_plugin_ppe.py": "71925c3e36244c7cbb6719701c8c7bfed125c5c2d6641cfa6679fc09b89578d9",
     "librelane_plugin_sram_pdn.py": "d29be95d737b7151113248f071aa2e28fe929db0a11f3c89978bfb2199ed2d89",
     "odb_stripes.py": "36a19ceae89c95b91523b83b63af5c39fbcb4bccc49257fbec2a89eda5b10822",
     "power_scene.tcl": "dd33036f0c820394ea25e1308785b69308ee0d2367e432e12fc0ec983e862948",
-    "start.tcl": "9862accc7b6fe1d3a13bf34ea607b1b246c17ceb60eb3a101da9ee925734c4dd",
-    "terminals.tcl": "e7f3861b21ecc8c8abeff0e39df10c20ffc75b049b77b82c4f134f38e949dcbc",
     "verify_grid.tcl": "1b1622ce45a31be053baa7dc36d2a87764d497617fffc9e5932ca5da1185c14a"
   },
   "workflow_commit": "3b87b05b738e62103995470f655c4d218d6407fb",
-  "parent": "4b732be72ebfcc77787634c2a5239c07f66d8c40"
+  "parent": "a8e98a827c919fb2037947ebc40bc956466a846e"
 }
