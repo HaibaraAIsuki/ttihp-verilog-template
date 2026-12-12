@@ -4,7 +4,8 @@ from pathlib import Path
 from itertools import groupby
 import sys,shutil
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from bench import image,here
+from bench import image,here,Bench
+from parallel import parallel_image
 from live import Peers
 from spi import Controller
 
@@ -39,6 +40,18 @@ def serial(c):
     for cmd,v in (([6],None),([5],2),([3,0,0],85),([3,0,1],170),([4],None),([5],0)):
         c.transfer(cmd,v)
 
+def handshake(c):
+    for byte in (0x81,0x37,0x5a):
+        levels=[]
+        for count,pads in ((28,1),(26,0),(550,1)):
+            for _ in range(count):
+                c.t+=1
+                v=c.tick(1,byte,pads)
+                levels.append((v>>16)&3)
+        assert levels.count(0)+levels.count(2)==250
+        assert levels[-1]==1 and (((v>>18)&31)|((v&14)<<4))==byte
+
 if __name__=='__main__':
     capture(Controller(image('eeprom','eeprom'),25),'eeprom',serial)
     capture(Peers(image('target','target','poller','uart'),125,901,warm=False),'target',combined)
+    capture(Bench(parallel_image(),255),'parallel',handshake)

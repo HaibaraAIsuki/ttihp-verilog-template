@@ -1,0 +1,15 @@
+# Digital parallel printer target. STROBE on lane 3, ACK_N on 0, BUSY on 1.
+# The startup marker on 2 stays high. The three capture programs run in lockstep.
+DRIVE 7,5,7
+idle: BRPIN 3,1,idle
+DELAY 7
+BRPIN 3,1,idle
+DRIVE 2,2,2
+DELAY 6
+release: BRPIN 3,0,release
+DELAY 249
+DRIVE 1,0,1
+DELAY 248
+DRIVE 2,0,2
+DRIVE 1,1,1
+JUMP idle

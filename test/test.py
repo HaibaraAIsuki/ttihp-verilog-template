@@ -162,3 +162,7 @@ async def eeprom_target(dut):
 @cocotb.test()
 async def live_peripherals(dut):
     await replay_target(dut,'target',3)
+
+@cocotb.test()
+async def parallel_handshake(dut):
+    await replay_target(dut,'parallel',255)

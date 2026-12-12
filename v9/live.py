@@ -202,6 +202,6 @@ def driver_profile(seq,period,seed):
 
 if __name__=='__main__':
     seq=image('target','target','poller','uart')
-    for period in (500,125):
+    for period in (500,125,127):
         exercise(seq,period,901)
         driver_profile(seq,period,902)

@@ -1,0 +1,16 @@
+# Capture a slice of the bus. Mirror the captured value at diagnostic pads.
+DELAY 1
+idle: BRPIN 3,1,idle
+DELAY 7
+BRPIN 3,1,idle
+SAMPLE 2,MSB
+SAMPLE 1,MSB
+SAMPLE 0,MSB
+TXFROMRX
+TXBIT 0,LSB
+TXBIT 1,LSB
+TXBIT 2,LSB
+release: BRPIN 3,0,release
+RXPUT 200
+DELAY 499
+JUMP idle
