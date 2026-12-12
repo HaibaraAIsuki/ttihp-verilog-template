@@ -11,6 +11,7 @@
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+Project.ExtendPowerStripes": "Project.VerifyExtendedGrid",
+      "+OpenROAD.ResizerTimingPostGRT": "Project.Isolate",
       "+OpenROAD.STAPostPNR": "Project.Electrical"
     }
   },

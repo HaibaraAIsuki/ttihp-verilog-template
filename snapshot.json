@@ -26,7 +26,7 @@
   "picorv32": "https://github.com/YosysHQ/picorv32/blob/ef203c2b0a3fb793280f5114941416c425c5b461/picorv32.v",
   "ordered_inputs_sha256": {
     "librelane_plugin_gridcheck.py": "b3d47564013cffe15015f19712a0f6aa059a59bd566e6ee9a0e59e39241a32e2",
-    "librelane_plugin_ppe.py": "71925c3e36244c7cbb6719701c8c7bfed125c5c2d6641cfa6679fc09b89578d9",
+    "librelane_plugin_ppe.py": "d932926282a7dd9e4d3eab9b0a2fdb0e04f50cdb0e6647df672cd49f73ea9acf",
     "librelane_plugin_sram_pdn.py": "d29be95d737b7151113248f071aa2e28fe929db0a11f3c89978bfb2199ed2d89",
     "odb_stripes.py": "36a19ceae89c95b91523b83b63af5c39fbcb4bccc49257fbec2a89eda5b10822",
     "power_scene.tcl": "dd33036f0c820394ea25e1308785b69308ee0d2367e432e12fc0ec983e862948",

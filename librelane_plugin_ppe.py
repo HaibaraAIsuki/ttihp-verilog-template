@@ -30,3 +30,15 @@ class Electrical(Step):
     def run(self, state_in, **kwargs):
         check_electrical(state_in.metrics)
         return {}, {}
+
+from pathlib import Path
+from librelane.steps.openroad import OpenROADStep
+
+@Step.factory.register()
+class Isolate(OpenROADStep):
+    id = "Project.Isolate"
+    name = "Isolate SRAM terminals on the V9 placement"
+    outputs = [DesignFormat.ODB, DesignFormat.DEF, DesignFormat.NETLIST, DesignFormat.POWERED_NETLIST]
+
+    def get_script_path(self):
+        return str(Path(__file__).with_name("isolate.tcl"))

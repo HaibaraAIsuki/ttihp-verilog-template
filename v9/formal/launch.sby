@@ -1,0 +1,19 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+cover: mode cover
+depth 8
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal owned.v launch.sv
+prep -top check_launch
+
+[files]
+../../src/owned.v
+launch.sv

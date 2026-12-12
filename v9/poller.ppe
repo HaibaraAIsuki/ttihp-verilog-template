@@ -1,0 +1,23 @@
+# SPI mode 0. MOSI 0xA5 0x00, receive one big-endian signed sample.
+DRIVE 14,4,14
+idle: BRPIN 0,1,idle
+DRIVE 4,0,4
+TXIMM 0xa5
+COUNT 8
+CALL octet
+STX
+COUNT 8
+CALL octet
+STY
+DRIVE 4,4,4
+PUBLISH
+DELAY 4096
+JUMP idle
+octet: TXSIDE 1,MSB,0
+DELAY 24
+DRIVE 8,8,8
+SAMPLE 2,MSB
+DELAY 22
+LOOP octet
+DRIVE 8,0,8
+RET

@@ -113,3 +113,52 @@ async def group_launch(dut):
             length=0
         if int(dut.uo_out.value)==0xc1: break
     assert int(dut.uo_out.value)==0xc1 and len(seen)==15 and not length,seen
+
+async def replay_target(dut,name,idle):
+    # Sample just after the rising edge, before the falling-edge pin stage.
+    async def tick(ui=0,pads=idle,observe=False):
+        dut.ui_in.value=ui
+        dut.uio_in.value=pads
+        await Timer(9,unit='ns')
+        dut.clk.value=1
+        await Timer(10,unit='ns')
+        if observe:
+            oe=int(dut.uio_oe.value)
+            value=(int(dut.uo_out.value)<<16)|(oe<<8)|(int(dut.uio_out.value)&oe)
+        dut.clk.value=0
+        await Timer(1,unit='ns')
+        return value if observe else 0
+    dut.ena.value=0
+    dut.rst_n.value=0
+    dut.clk.value=0
+    for _ in range(6): await tick()
+    dut.ena.value=1
+    dut.rst_n.value=1
+    for _ in range(6): await tick()
+    for line in Path(name+'.hex').read_text().splitlines():
+        await tick(int(line,16))
+    assert int(dut.uo_out.value)==0x51
+    await tick(64)
+    for _ in range(100000):
+        if (await tick(observe=True))>>16 & 129==129:
+            break
+    else:
+        raise AssertionError('firmware failed to arm')
+    rows=iter(Path(name+'.vec').read_text().splitlines())
+    for _ in range(int(next(rows))): await tick()
+    for index,line in enumerate(rows):
+        count,ui,pads,expected=line.split()
+        for cycle in range(int(count)):
+            value=await tick(int(ui,16),int(pads,16),True)
+            assert value==int(expected,16),(name,index,cycle,hex(value),expected)
+    dut.ena.value=0
+    await tick()
+    assert int(dut.uio_oe.value)==0
+
+@cocotb.test()
+async def eeprom_target(dut):
+    await replay_target(dut,'eeprom',1)
+
+@cocotb.test()
+async def live_peripherals(dut):
+    await replay_target(dut,'target',3)
