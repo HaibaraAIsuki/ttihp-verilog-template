@@ -107,20 +107,18 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
     .cancel(control || config_map),.addressed(addressed),.ready(member_ready),
     .arm(arm),.fire(fire),.data(d),.launch(launches),.armed(armed),.error(group_error));
 
- // Single publisher (engine 1), latest sample wins, any number of readers.
- wire [15:0] pub_data[0:3];
- wire [3:0] publish;
- reg [15:0] mail;
- reg mail_valid;
- always @(posedge clk) begin
-    if(!live || !leased || stream_mode || quiet || control || fault[1] ||
-       launches[1] || (addressed[1] && (d[19:16]==1 || d[19:16]==5 ||
-       d[19:16]==6 || d[19:16]==10 || d[19:16]==11))) begin
-       mail_valid<=0; mail<=0;
-    end else if(publish[1]) begin
-       mail<=pub_data[1]; mail_valid<=1;
-    end
- end
+ // V9.1. Each PPE owns one word. Commands only invalidate the
+ // addressed writer and rearm its reader. Lease changes flush the bank.
+ wire [63:0] pub_data,mail,reader_data;
+ wire [3:0] publish,mail_valid,reader_valid,reader_fresh,snapshot;
+ wire [7:0] selector;
+ wire invalidating_cmd=d[19:16]==1 || d[19:16]==5 || d[19:16]==6 ||
+                       d[19:16]==10 || d[19:16]==11;
+ wire [3:0] clear_mail=launches | fault[3:0] | (addressed & {4{invalidating_cmd}});
+ ppe_mailboxes bank_mail(.clk(clk),.flush(!live || !leased || stream_mode || quiet || control),
+    .clear(clear_mail),.publish(publish),.snapshot(snapshot),.publication(pub_data),
+    .selector(selector),.words(mail),.valid(mail_valid),.inbox(reader_data),
+    .inbox_valid(reader_valid),.inbox_fresh(reader_fresh));
  reg [1:0] rejected,wide;
  wire [7:0] wide_tx,wide_en;
  wire [7:0] owned_mask=CPUS==1 ? 8'hff : (pick1 ? 8'haa : 8'h55);
@@ -155,8 +153,9 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
      end
    end
    assign member_ready[i]=fs[7] && !active[i] && !fault[i];
-   ppe_engine p(.group_start(launches[i]),.inbox(mail),.inbox_valid(mail_valid),
-    .publish(publish[i]),.publication(pub_data[i]),.clk(clk),.rst_n(live),.cmd_valid(cmd && lane==i),
+   ppe_engine p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
+    .inbox_fresh(reader_fresh[i]),.inbox_sel(selector[2*i+:2]),.snapshot(snapshot[i]),
+    .publish(publish[i]),.publication(pub_data[16*i+:16]),.clk(clk),.rst_n(live),.cmd_valid(cmd && lane==i),
     .cmd(d[19:16]),.arg(d[15:0]),.pin_in(leased ? {4'hf,inputs[4*i+:4]} : wide[i%2] ? {4'hf,bank_pins} : rotated[7:0]),
     .pin_out(po),.pin_oe(pe),.result(res),.running(active[i]),.done(done[i]),
     .fault(fault[i]),.fifo_status(fs),.fifo_head(fh));
@@ -207,7 +206,9 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
     else if(a==32'h4020) status<=polynomial;
     else if(a==32'h4024) status<=residue;
     else if(a==32'h4028) status<={24'b0,member_ready,armed};
-    else if(a==32'h402c) status<={15'b0,mail_valid,mail};
+    else if(a==32'h402c) status<={15'b0,mail_valid[1],mail[31:16]};
+    else if(a[31:4]==28'h403 && a[1:0]==0)
+       status<={15'b0,mail_valid[a[3:2]],mail[16*a[3:2]+:16]};
     else if(a==32'h4014) status<={31'b0,wide[pick1]};
     else status<={31'b0,pick1};
     if(io && a[7:0]==4 && (&strb)) finished[pick1]<=1;
@@ -216,6 +217,48 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
   end
  end
  assign uo={go,loaded[10],bad,|trap,|fault,|active,finished};
+endmodule
+
+// Four independent writers, four non-blocking read ports. Data and
+// unread state change only at the rising edge. There is no write bypass.
+module ppe_mailboxes(
+ input wire clk,flush,
+ input wire [3:0] clear,publish,snapshot,
+ input wire [63:0] publication,
+ input wire [7:0] selector,
+ output reg [63:0] words,
+ output reg [3:0] valid,
+ output wire [63:0] inbox,
+ output wire [3:0] inbox_valid,inbox_fresh
+);
+ genvar w,r;
+ generate
+  for(w=0;w<4;w=w+1) begin: writer
+   always @(posedge clk) begin
+    if(flush || clear[w]) begin
+     valid[w]<=0;
+     words[16*w+:16]<=0;
+    end else if(publish[w]) begin
+     valid[w]<=1;
+     words[16*w+:16]<=publication[16*w+:16];
+    end
+   end
+  end
+  for(r=0;r<4;r=r+1) begin: reader
+   wire [1:0] source=selector[2*r+:2];
+   reg [3:0] unread;
+   // A restart forgets this reader's history. A concurrent publication
+   // remains unread even if this reader sampled the prior value.
+   wire [3:0] consumed=snapshot[r] ? (4'b0001 << source) : 4'b0;
+   always @(posedge clk) begin
+    if(flush) unread<=0;
+    else unread<=~clear & (publish | (clear[r] ? valid : unread & ~consumed));
+   end
+   assign inbox[16*r+:16]=words[16*source+:16];
+   assign inbox_valid[r]=valid[source];
+   assign inbox_fresh[r]=unread[source];
+  end
+ endgenerate
 endmodule
 
 module group_control(

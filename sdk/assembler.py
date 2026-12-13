@@ -121,6 +121,11 @@ def encode_v9(op, args, labels, length):
     simple = {"STX": 0xa102, "STY": 0xa103, "TX": 0xa104, "TY": 0xa105,
               "MATCH": 0xa106, "SNAP": 0xa107, "PUBLISH": 0xa108, "CMPX": 0xa109}
     immediate = {"CMP": 0xa200, "LDX": 0xa300, "LDY": 0xa400}
+    # A bare SNAP retains its original binary encoding and reads mailbox 1.
+    if op == "FRESH" or (op == "SNAP" and args):
+        if len(args) != 1:
+            raise AssemblyError(f"{op} takes one mailbox number (0..3)")
+        return (0xa110 if op == "SNAP" else 0xa114) | number(args[0], 3)
     if op in simple:
         if args:
             raise AssemblyError(f"{op} takes no operands")

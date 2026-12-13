@@ -21,6 +21,9 @@ module ppe_engine (
     input wire group_start,
     input wire [15:0] inbox,
     input wire inbox_valid,
+    input wire inbox_fresh,
+    output wire [1:0] inbox_sel,
+    output wire snapshot,
     output wire publish,
     output wire [15:0] publication
 );
@@ -131,8 +134,12 @@ module ppe_engine (
 
     // Publishing is a retirement effect. The receiver sees the previous
     // committed pair on a simultaneous snapshot.
-    assign publish = rst_n && running && !fault && !host_action &&
-        pc < length && pc >= {1'b0,base} && pc <= {1'b0,last} && insn == 16'ha108;
+    wire mail_retire = rst_n && running && !fault && !host_action &&
+        pc < length && pc >= {1'b0,base} && pc <= {1'b0,last};
+    assign publish = mail_retire && insn == 16'ha108;
+    // A107 is the original V9 SNAP. A110..A117 carry the source in bits 1:0.
+    assign inbox_sel = insn[4] ? insn[1:0] : 2'd1;
+    assign snapshot = mail_retire && (insn == 16'ha107 || insn[15:2] == 14'h2844);
 
     wire execute_queue = rst_n && !fault && !host_action && running &&
                          pc < length && pc >= {1'b0, base} && pc <= {1'b0, last} && op == I_QUEUE;
@@ -450,11 +457,12 @@ module ppe_engine (
                                 4: tx <= x;
                                 5: tx <= y;
                                 6: equal <= (rx & x) == (y & x);
-                                7: begin
+                                7, 16, 17, 18, 19: begin
                                     equal <= inbox_valid;
                                     {x,y} <= inbox_valid ? inbox : 16'b0;
                                 end
                                 8: ; // PUBLISH
+                                20, 21, 22, 23: equal <= inbox_fresh;
                                 9: equal <= rx == x;
                                 default: stop_fault();
                             endcase

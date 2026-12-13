@@ -110,6 +110,9 @@ Use aligned 32-bit volatile loads and stores. The C++ helper `ppe::io(offset)` a
 | `0x4014` | R/W | Bit 0 selects legacy narrow (0) or wide (1) pin mapping. Write only while unleased, outside guard and with no engine running |
 | `0x4018` | R/W | Stream selector on write, selector and live internal status on read |
 | `0x401c` | R/W | Pin lease, guard and router rejection |
+| `0x4028` | R/W | Group readiness and ARM mask |
+| `0x402c` | R/W | Read mailbox 1 or write FIRE |
+| `0x4030–0x403c` | R | [V9.1 mailboxes](V9.md), word stride, valid in bit 16 |
 | `0x4020`, `0x4024` | R/W | Reflected CRC-32 polynomial and expected residue for framed MAC |
 | `0x4040 + 4e` | R | Engine status, `e=0..3` |
 | `0x4080 + 4e` | W | Engine command in bits 19:16, argument in bits 15:0. Set other bits to zero |

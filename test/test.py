@@ -166,3 +166,51 @@ async def live_peripherals(dut):
 @cocotb.test()
 async def parallel_handshake(dut):
     await replay_target(dut,'parallel',255)
+
+
+@cocotb.test()
+async def four_mailboxes(dut):
+    """Check the snapshots on four output lanes and firmware completion on UO."""
+    async def tick(ui=0):
+        dut.ui_in.value = ui
+        await Timer(9, unit="ns")
+        dut.clk.value = 1
+        await Timer(10, unit="ns")
+        dut.clk.value = 0
+        await Timer(1, unit="ns")
+
+    dut.clk.value = dut.uio_in.value = 0
+    dut.ena.value = dut.rst_n.value = 0
+    for _ in range(6):
+        await tick()
+    dut.ena.value = dut.rst_n.value = 1
+    for _ in range(6):
+        await tick()
+    for entry in Path("mailboxes.hex").read_text().splitlines():
+        await tick(int(entry, 16))
+    assert int(dut.uo_out.value) == 0x51
+    await tick(0x40)
+
+    # Each column is one output lane. A TY instruction holds X bit 0 for a tick.
+    words = [0x1234, 0x5ac3, 0x9669, 0xf00f]
+    frames = [[0] * 4] + [words[i:] + words[:i] for i in range(4)]
+    frames += [[words[1]] * 4, [0xaa55] + [words[0]] * 3, [0xaa55] * 4]
+    expected = frames * 2
+    bits = [*range(15, 7, -1), 8, *range(7, -1, -1)]
+    frame = pos = 0
+    for _ in range(60000):
+        await tick()
+        enable = int(dut.uio_oe.value)
+        if enable:
+            assert enable == 15 and frame < len(expected) and pos < len(bits)
+            nibble = sum(((word >> bits[pos]) & 1) << i for i, word in enumerate(expected[frame]))
+            assert int(dut.uio_out.value) == nibble, (frame, pos, nibble)
+            pos += 1
+        elif pos:
+            assert pos == len(bits), (frame, pos)
+            frame += 1
+            pos = 0
+        if int(dut.uo_out.value) == 0xc1:
+            assert frame == len(expected) and pos == 0
+            return
+    raise AssertionError(("mailbox firmware failed to complete", frame, pos, dut.uo_out.value))

@@ -1,4 +1,4 @@
-// V9 group launch is exercised through the same pins in RTL and gate tests.
+// V9.1 mailbox exchange and group launch is exercised through the same pins in RTL and gate tests.
 `default_nettype none
 `timescale 1ns / 1ps
 

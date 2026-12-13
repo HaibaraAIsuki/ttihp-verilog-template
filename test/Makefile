@@ -1,4 +1,4 @@
-# V9 keeps the C+ top-level ports and source list. The group test uses public pins.
+# V9.1 keeps the C+ ports and sources. Mailbox checks boot real firmware through public pins.
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 

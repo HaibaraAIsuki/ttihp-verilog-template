@@ -1,5 +1,5 @@
 project:
-  title: PPE-1 V9 programmable protocol engine
+  title: PPE-1 V9.1 programmable protocol engine
   author: HaibaraAIsuki
   discord: ''
   description: CRC-booted RISC-V controller with four programmable timing engines
