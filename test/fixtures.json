@@ -1,0 +1,48 @@
+{
+  "10": {
+    "edges": 30910,
+    "good_tx": 9,
+    "rx_clean": 3,
+    "rx_fcs_injected": 1,
+    "hardware_fcs_rejection": 1,
+    "hardware_format_rejections": 2,
+    "tx_padded": 1,
+    "rx_er": 1,
+    "rx_dropped": 1,
+    "tx_truncated": 1,
+    "exact_gap_edges": 480,
+    "observed_gaps": [
+      480,
+      640
+    ],
+    "concurrent_frames": 8,
+    "longest_complete_frame_with_preamble": 73,
+    "swapped_nibbles": false,
+    "trace": "14fc18f67e670767321e7925811e87a5046657b159439b8a50103bbc85255593",
+    "boot": "db53fc5a13076b9e1fbfa34c2521f688b4d481b4061dc00cf5067ff4ce2315d2",
+    "fw_bytes": 1458
+  },
+  "100": {
+    "edges": 3091,
+    "good_tx": 9,
+    "rx_clean": 3,
+    "rx_fcs_injected": 1,
+    "hardware_fcs_rejection": 1,
+    "hardware_format_rejections": 2,
+    "tx_padded": 1,
+    "rx_er": 1,
+    "rx_dropped": 1,
+    "tx_truncated": 1,
+    "exact_gap_edges": 48,
+    "observed_gaps": [
+      48,
+      64
+    ],
+    "concurrent_frames": 8,
+    "longest_complete_frame_with_preamble": 73,
+    "swapped_nibbles": true,
+    "trace": "2514f90827cc97119f568d0dd16b78b2e2ff27f435e0a55ade32ac7471e12d20",
+    "boot": "73a3e561a94877aba65c658dd7e86f57f71968e7fa1879787c0347a5395118e2",
+    "fw_bytes": 1470
+  }
+}

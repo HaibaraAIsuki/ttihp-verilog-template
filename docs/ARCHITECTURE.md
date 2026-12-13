@@ -1,5 +1,7 @@
 # Candidate architecture
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
+
 All options below are under evaluation. Evaluate them against identical protocol traces and clock assumptions.
 
 ## Execution and storage choices

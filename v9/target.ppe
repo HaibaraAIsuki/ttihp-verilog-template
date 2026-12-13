@@ -1,0 +1,114 @@
+# 0 SDA, 1 SCL open-drain. 2 selects intentional NACK at address time.
+# X = 0x91 selects the live mailbox. Any other value selects the register file.
+LDX 0x91
+idle: DRIVE 3,0,0
+bus: BRPIN 1,0,bus
+BRPIN 0,0,bus
+edge: BRPIN 1,0,bus
+BRPIN 0,1,edge
+DELAY 2
+BRPIN 1,0,bus
+start: BRPIN 1,1,start
+CALL octet
+BRPIN 2,1,skip
+CMP 0x90
+BEQ write
+CMP 0x91
+BEQ read
+skip: BRPIN 1,0,skip
+BRPIN 1,1,bus
+JUMP bus
+
+write: RXPUT 1024
+CALL ack
+CALL octet
+RXPUT 1024
+CMP 0
+BEQ live
+CMP 1
+BEQ saved
+CMP 2
+BEQ saved
+CMP 3
+BEQ saved
+JUMP skip
+saved: LDX 0
+JUMP pointer
+live: LDX 0x91
+pointer: CALL ack
+
+# Differentiate STOP, repeated START and the first write-data bit.
+first: BRPIN 1,0,first
+SAMPLE 0,MSB
+BRPIN 0,1,one
+zero: BRPIN 1,0,more
+BRPIN 0,0,zero
+DELAY 2
+BRPIN 1,0,more
+JUMP bus
+one: BRPIN 1,0,more
+BRPIN 0,1,one
+DELAY 2
+BRPIN 1,0,more
+JUMP start
+# (pointer << 1) | first_bit is an unambiguous write marker in 0..7.
+more: RXPUT 1024
+COUNT 7
+CALL bits
+RXPUT 1024
+CALL ack
+CALL octet
+RXPUT 1024
+CALL ack
+JUMP idle
+
+read: BRPIN 3,1,regread
+CMPX
+BEQ temperature
+regread: RXPUT 1024
+CALL ack
+DRIVE 2,0,2
+TXGET 2047
+DRIVE 2,0,0
+CALL emit
+BRPIN 0,1,drain
+
+regwait: BRPIN 1,1,regwait
+TXGET 2047
+JUMP second
+drain: TXGET 2047
+JUMP finish
+
+temperature: CALL ack
+SNAP
+TX
+CALL emit
+BRPIN 0,1,early
+tempwait: BRPIN 1,1,tempwait
+TY
+LDX 0x91
+second: CALL emit
+JUMP finish
+early: LDX 0x91
+finish: BRPIN 1,1,finish
+JUMP idle
+
+octet: COUNT 8
+bits: BRPIN 1,0,bits
+SAMPLE 0,MSB
+fall: BRPIN 1,1,fall
+LOOP bits
+RET
+ack: DRIVE 1,0,1
+ah: BRPIN 1,0,ah
+al: BRPIN 1,1,al
+DRIVE 1,0,0
+RET
+emit: COUNT 8
+bit: TXBIT 0,MSB
+eh: BRPIN 1,0,eh
+el: BRPIN 1,1,el
+LOOP bit
+DRIVE 1,0,0
+ninth: BRPIN 1,0,ninth
+RET

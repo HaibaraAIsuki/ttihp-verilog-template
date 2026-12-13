@@ -1,5 +1,7 @@
 # Instruction-set design worksheet
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
+
 Status — open for owner review. The ISA will specify what a program can observe and change. Instruction memory will hold the assembler's encoded words. There are currently no assigned opcodes, binary format or executable PPE-1 programs.
 
 | Semantic family to evaluate | Questions the specification must answer |

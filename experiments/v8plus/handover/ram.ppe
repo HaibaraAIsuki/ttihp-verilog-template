@@ -1,0 +1,37 @@
+# Three-wire RAM read. Local lanes 0 SCLK, 1 shared data, 2 CE.
+# DATA contains a read command. Keep CE low while acquiring the bus.
+DRIVE 7,0,5
+DELAY 220
+DRIVE 4,4,4
+DELAY 220
+COUNT 7
+command:
+TXBIT 1,LSB
+DELAY 56
+DRIVE 1,1,1
+DELAY 56
+DRIVE 1,0,1
+LOOP command
+TXBIT 1,LSB
+DELAY 56
+DRIVE 1,1,1
+DELAY 20
+DRIVE 2,0,0
+DELAY 35
+# The first falling edge after bit seven already clocks out the reply.
+COUNT 7
+reply:
+DRIVE 1,0,1
+DELAY 52
+SAMPLE 1,LSB
+DELAY 3
+DRIVE 1,1,1
+DELAY 56
+LOOP reply
+DRIVE 1,0,1
+DELAY 52
+SAMPLE 1,LSB
+DELAY 5
+DRIVE 4,0,4
+DELAY 220
+END

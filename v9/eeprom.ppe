@@ -1,0 +1,89 @@
+# Mode 0. CS, SCK, MOSI, MISO on lanes 0..3. WEL lives in X.
+LDX 0
+idle: DRIVE 8,0,0
+wait_cs: BRPIN 0,1,wait_cs
+COUNT 7
+opcode: BRPIN 0,1,idle
+BRPIN 1,0,opcode
+SAMPLE 2,MSB
+opfall: BRPIN 0,1,idle
+BRPIN 1,1,opfall
+LOOP opcode
+lastop: BRPIN 0,1,idle
+BRPIN 1,0,lastop
+SAMPLE 2,MSB
+CMP 6
+BEQ enable
+CMP 4
+BEQ disable
+CMP 5
+BEQ status
+CMP 3
+BEQ read
+ignore: BRPIN 0,0,ignore
+JUMP idle
+# Reject an extra clock on either write-latch instruction.
+enable: BRPIN 0,1,idle
+BRPIN 1,1,enable
+enable_after: BRPIN 1,1,ignore
+BRPIN 0,0,enable_after
+LDX 2
+JUMP idle
+disable: BRPIN 0,1,idle
+BRPIN 1,1,disable
+disable_after: BRPIN 1,1,ignore
+BRPIN 0,0,disable_after
+LDX 0
+JUMP idle
+status: TX
+JUMP send
+read: BRPIN 0,1,idle
+BRPIN 1,1,read
+read_after: COUNT 8
+upper: BRPIN 0,1,idle
+BRPIN 1,0,upper
+SAMPLE 2,MSB
+upfall: BRPIN 0,1,idle
+BRPIN 1,1,upfall
+LOOP upper
+CMP 0
+BEQ address
+JUMP ignore
+address: COUNT 7
+lower: BRPIN 0,1,idle
+BRPIN 1,0,lower
+SAMPLE 2,MSB
+lofall: BRPIN 0,1,idle
+BRPIN 1,1,lofall
+LOOP lower
+last: BRPIN 0,1,idle
+BRPIN 1,0,last
+SAMPLE 2,MSB
+CMP 0
+BEQ a0
+CMP 1
+BEQ a1
+CMP 2
+BEQ a2
+CMP 3
+BEQ a3
+JUMP ignore
+a0: TXIMM 0x55
+JUMP send
+a1: TXIMM 0xaa
+JUMP send
+a2: TXIMM 0x00
+JUMP send
+a3: TXIMM 0xff
+send: COUNT 8
+waitfall: BRPIN 0,1,idle
+BRPIN 1,1,waitfall
+shift: BRPIN 0,1,idle
+TXBIT 3,MSB
+rise: BRPIN 0,1,idle
+BRPIN 1,0,rise
+fall: BRPIN 0,1,idle
+BRPIN 1,1,fall
+LOOP shift
+DRIVE 8,0,0
+JUMP ignore

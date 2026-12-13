@@ -1,5 +1,7 @@
 # PPE-1 draft specification
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
+
 Status on 2026-12-02 — requirements analysis. PPE-1 is the working name. A host should be able to load a new protocol after manufacture and demonstrate it with the same silicon.
 
 ## Competition envelope

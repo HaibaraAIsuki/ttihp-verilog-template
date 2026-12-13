@@ -1,42 +1,42 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# PPE-1 V9 protocol engine
 
-# Tiny Tapeout Verilog Project Template
+V9 preserves the C+ top-level ABI, one RV32I controller, four independently programmed engines and six SRAM macros. [V9 programming and tests](docs/V9.md) describes the new group trigger and byte operations. The [digital role matrix](SCOPE.md) describes the inherited regression workloads. Use separate fresh checkouts for check.py and replay.py. Verification is revision-specific. No board or silicon qualification is implied.
 
-- [Read the documentation for project](docs/info.md)
+Review extracted margins, SRAM geometry and minimum input delay assumptions before hardware use.
+The example loader assumes idle exclusive ownership. A stale seal after a rejected command
+can mislead the example client. Do not use it for concurrent or untrusted control.
 
-## What is Tiny Tapeout?
+## Local checks
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+Check the manifest and run the independent digital peer with Python 3.10+ and Icarus Verilog from this directory. No PDK, cross compiler, network or original workspace is required for the direct RTL test.
 
-To learn more and get started, visit https://tinytapeout.com.
+    sha256sum -c MANIFEST.sha256
+    python3 -I -B test/smoke.py
 
-## Set up your Verilog project
+To regenerate the two frozen inputs with the GNU RISC-V bare-metal toolchain (GCC 13.2.0), run the command below. Toolchain differences may change the binaries. The script checks both images and leaves the originals intact.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+    python3 -I -B sdk/firmware.py
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+For the cocotb path use the dependencies in test/requirements.txt and an Icarus installation.
 
-## Enable GitHub actions to build the results page
+    cd test
+    make clean
+    make
+    python -m cocotb_tools.check_results results.xml
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+Both tests boot a real 4 KiB image via the public interface and check PPE, streaming, digital 10/100 RMII and return to PPE. The 100 case permutes both nibbles. The cocotb check also exercises a bad CRC and retry at 10. See docs/info.md and test/fixtures.json.
 
-## Resources
+## SRAM supply routing
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+The parent build failed on 66 Metal4 obstruction crossings. Fifty VPWR stripes
+are now split at the SRAM power-pin gaps. Internal segments connect through
+row straps. Only full-height stripes remain external power ports. The project
+checks both supplies after extension and retains the stock power-grid checker.
 
-## What next?
+LibreLane 3.1.0.dev8 selects a corner before invoking its STA report hook.
+The hook supplies that scene to zero-argument multi-scene power reports.
+All three timing corners remain configured.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+V9 computes a fresh SRAM buffer plan from the post-routing placement before detailed routing. Three-corner electrical checks remain mandatory. Tiny Tapeout precheck performs KLayout DRC. Gate simulations are functional. Review setup and hold at the intended clock and I/O constraints before board use.
+
+See [controller and SDK](docs/Programming.md), [engine ISA](docs/Engine.md) and [verification](docs/Verification.md).

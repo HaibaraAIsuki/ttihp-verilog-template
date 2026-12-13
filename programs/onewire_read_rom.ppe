@@ -1,0 +1,66 @@
+# One externally powered DS18B20 on DQ0. CONFIG 1, pull up DQ externally.
+# Verify idle, issue reset, sample the presence overlap, and wait for recovery.
+EXPECT 0, 1
+DRIVE 1, 0, 1
+COUNT 6
+reset_low:
+DELAY 4096
+LOOP reset_low
+DRIVE 1, 1, 1
+DELAY 3500
+EXPECT 0, 0
+COUNT 6
+reset_high:
+DELAY 3700
+LOOP reset_high
+EXPECT 0, 1
+
+# Read ROM 0x33 travels least significant bit first, 1100 repeated twice.
+COUNT 2
+command:
+CALL write_one
+CALL write_one
+CALL write_zero
+CALL write_zero
+LOOP command
+
+# One hardware loop counter and one return address. Repeat the byte call eight
+# times so the subroutine can use the counter on the eight bit slots.
+CALL read_byte
+CALL read_byte
+CALL read_byte
+CALL read_byte
+CALL read_byte
+CALL read_byte
+CALL read_byte
+CALL read_byte
+END
+
+write_one:
+DRIVE 1, 0, 1
+DELAY 299
+DRIVE 1, 1, 1
+DELAY 3197
+RET
+
+write_zero:
+DRIVE 1, 0, 1
+DELAY 3149
+DRIVE 1, 1, 1
+DELAY 347
+RET
+
+read_byte:
+COUNT 8
+read_bit:
+DRIVE 1, 0, 1
+DELAY 99
+DRIVE 1, 1, 1
+DELAY 623
+SAMPLE 0, LSB
+DELAY 2772
+EXPECT 0, 1
+LOOP read_bit
+# Backpressure pauses only after a complete byte with DQ released high.
+RXPUT FOREVER
+RET

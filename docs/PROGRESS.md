@@ -1,5 +1,7 @@
 # Engineering progress
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
+
 ## Initialization · 2026-12-02
 
 Input snapshot and local Git state are recorded in [HANDOFF.md](../HANDOFF.md). Status is requirements and architecture planning.

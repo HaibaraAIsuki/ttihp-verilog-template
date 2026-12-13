@@ -1,5 +1,7 @@
 # PPE-1 handoff · 2026-12-02
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](docs/V9.md), the [programming guide](docs/Programming.md) and the [engine ISA](docs/Engine.md).
+
 The next design session should produce a workload and timing table for the owner's review. The repository currently contains the upstream example adder and its testbench alongside project planning documents. PPE-1 implementation begins after the relevant architecture decisions.
 
 ## Repository baseline

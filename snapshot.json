@@ -1,0 +1,37 @@
+{
+  "rtl": "V9",
+  "placement": "automatic routing with split SRAM power",
+  "tt_generated": {
+    "DESIGN_NAME": "tt_um_haibara_ppe1_cplus",
+    "VERILOG_FILES": [
+      "dir::tt_um_haibara_ppe1_cplus.v",
+      "dir::ppe_engine.v",
+      "dir::ppe_sample_filter.v",
+      "dir::sram_bb.v",
+      "dir::bb10.v",
+      "dir::bb9.v",
+      "dir::picorv32.v",
+      "dir::owned.v",
+      "dir::stream.v",
+      "dir::router.v",
+      "dir::mac.v"
+    ],
+    "DIE_AREA": "0 0 1724.16 710.64",
+    "FP_DEF_TEMPLATE": "dir::../tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def",
+    "VDD_PIN": "VPWR",
+    "GND_PIN": "VGND",
+    "RT_MAX_LAYER": "Metal4"
+  },
+  "template_sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
+  "picorv32": "https://github.com/YosysHQ/picorv32/blob/ef203c2b0a3fb793280f5114941416c425c5b461/picorv32.v",
+  "ordered_inputs_sha256": {
+    "librelane_plugin_gridcheck.py": "b3d47564013cffe15015f19712a0f6aa059a59bd566e6ee9a0e59e39241a32e2",
+    "librelane_plugin_ppe.py": "d05cecc349011c97533a37be1063ea49b49f51038b741022284ab7d0b1d18b75",
+    "librelane_plugin_sram_pdn.py": "d29be95d737b7151113248f071aa2e28fe929db0a11f3c89978bfb2199ed2d89",
+    "odb_stripes.py": "36a19ceae89c95b91523b83b63af5c39fbcb4bccc49257fbec2a89eda5b10822",
+    "power_scene.tcl": "dd33036f0c820394ea25e1308785b69308ee0d2367e432e12fc0ec983e862948",
+    "verify_grid.tcl": "1b1622ce45a31be053baa7dc36d2a87764d497617fffc9e5932ca5da1185c14a"
+  },
+  "workflow_commit": "3b87b05b738e62103995470f655c4d218d6407fb",
+  "parent": "a8e98a827c919fb2037947ebc40bc956466a846e"
+}

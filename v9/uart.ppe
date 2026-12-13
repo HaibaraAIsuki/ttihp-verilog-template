@@ -1,0 +1,20 @@
+# Publish one coherent pair at a time, 8N1 with 100 clocks/bit.
+DRIVE 1,1,1
+again: SNAP
+BEQ report
+JUMP again
+report: TX
+CALL byte
+TY
+CALL byte
+DELAY 1024
+JUMP again
+byte: DRIVE 1,0,1
+DELAY 98
+COUNT 8
+bit: TXBIT 0,LSB
+DELAY 98
+LOOP bit
+DRIVE 1,1,1
+DELAY 100
+RET

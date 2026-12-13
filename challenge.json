@@ -1,0 +1,9 @@
+{
+  "original": "770efa52d5d7441476820bb27db61efd67f96ade6ffd4c7be80255b6a7b5ca09",
+  "reload": "1ff5bc7f896b8cc2fac86798958d73843c4b2ffa09849b9096e6448afa2e04fc",
+  "reload_message": "PASS 122960 clocks 2 inter-edge cuts",
+  "relay": "ebddbe28812386af795b18533c160a9f2a5c099e6944b2132dfd2eda265f57eb",
+  "relay_message": "PASS 184622 clocks 0 inter-edge cuts",
+  "a/results.json": "8b4c8bed7fabe6d3aecd40324f8f3e4824dcabd6f13ac9d4e9c602b91e649f3f",
+  "r1/relay.json": "912131bbdc9115f73d00cac2e5b0cef6e696bb3060b6747a0a6af6a1edd39d2a"
+}

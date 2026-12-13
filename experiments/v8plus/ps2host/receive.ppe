@@ -1,0 +1,57 @@
+# Host Request-to-Send. The device generates all eleven clock pulses.
+# Open drain local lanes clock 0, data 1. Both begin released.
+inhibit:
+BRPIN 0,1,inhibit
+# Ignore a brief low rather than driving clocks on a glitch.
+DELAY 4096
+DELAY 898
+BRPIN 0,1,inhibit
+release:
+BRPIN 0,0,release
+BRPIN 1,1,inhibit
+DELAY 999
+EXPECT 1,0
+COUNT 7
+data:
+DRIVE 1,0,1
+DELAY 1999
+DRIVE 1,1,1
+DELAY 3
+EXPECT 0,1
+SAMPLE 1,LSB
+DELAY 1993
+LOOP data
+# Eighth data bit. Keep the whole byte in the receive FIFO.
+DRIVE 1,0,1
+DELAY 1999
+DRIVE 1,1,1
+DELAY 3
+EXPECT 0,1
+SAMPLE 1,LSB
+RXPUT 1
+DELAY 1993
+# Odd parity is the high bit of RESULT. The CPU checks it before dispatch.
+DRIVE 1,0,1
+DELAY 1999
+DRIVE 1,1,1
+DELAY 3
+EXPECT 0,1
+SAMPLE 1,LSB
+DELAY 1994
+# The host releases DATA for stop. Pull it low in the second half of high.
+DRIVE 1,0,1
+DELAY 1999
+DRIVE 1,1,1
+DELAY 3
+EXPECT 0,1
+EXPECT 1,1
+DELAY 994
+DRIVE 2,0,2
+DELAY 999
+# Physical ACK is separate from any command-level byte.
+DRIVE 1,0,1
+DELAY 1999
+DRIVE 1,1,1
+DELAY 999
+DRIVE 2,2,2
+END

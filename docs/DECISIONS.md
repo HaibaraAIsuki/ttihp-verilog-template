@@ -1,5 +1,7 @@
 # Decision record
 
+> Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
+
 ## Established project basis on 2026-12-02
 
 | Basis | Authority | Consequence |

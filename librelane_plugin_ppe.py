@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: Apache-2.0
+from decimal import Decimal
+from librelane.steps import Step, StepError
+from librelane.state import DesignFormat
+
+def check_electrical(metrics):
+    corners = ['nom_fast_1p32V_m40C', 'nom_slow_1p08V_125C', 'nom_typ_1p20V_25C']
+    for k in ['route__drc_errors', 'antenna__violating__nets', 'antenna__violating__pins',
+              'design__critical_disconnected_pin__count', 'design__disconnected_pin__count']:
+        if metrics.get(k) != 0:
+            raise StepError(f"Routing metric {k} unavailable or nonzero")
+    for suffix in [''] + ['__corner:' + c for c in corners]:
+        for kind in ['fanout', 'slew', 'cap']:
+            k = 'design__max_' + kind + '_violation__count' + suffix
+            if metrics.get(k) != 0:
+                raise StepError(f"Electrical metric {k} unavailable or nonzero")
+        for kind in ['setup', 'hold']:
+            k = 'timing__' + kind + '__ws' + suffix
+            value = Decimal(str(metrics.get(k, 'NaN')))
+            if not value.is_finite() or value < 0:
+                raise StepError(f"Slack {k} unavailable or negative")
+
+@Step.factory.register()
+class Electrical(Step):
+    id = "Project.Electrical"
+    name = "Require extracted timing, fanout, slew and capacitance at all three corners"
+    inputs = [DesignFormat.SPEF]
+    outputs = []
+
+    def run(self, state_in, **kwargs):
+        check_electrical(state_in.metrics)
+        return {}, {}
+
+from pathlib import Path
+from librelane.steps.openroad import OpenROADStep
+
+@Step.factory.register()
+class Isolate(OpenROADStep):
+    id = "Project.Isolate"
+    name = "Isolate SRAM terminals on the V9 placement"
+    outputs = [DesignFormat.ODB, DesignFormat.DEF, DesignFormat.NETLIST, DesignFormat.POWERED_NETLIST]
+
+    def get_script_path(self):
+        return str(Path(__file__).with_name("isolate.tcl"))
+
+    def run(self, state_in, **kwargs):
+        pdk = Path(self.config['PDK_ROOT']) / self.config['PDK']
+        entries = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
+        if len(entries) != 459:
+            raise StepError(f"Unexpected SRAM terminal count {len(entries)}")
+        output = Path(self.step_dir) / 'terminals.tcl'
+        output.write_text('set plan {\n' + ''.join(entries) + '}\n')
+        return super().run(state_in, **kwargs)
+
+
+def terminal_sites(placement, library):
+    """Assign disjoint legal sites on the actual post-GRT DEF, in integer DBU."""
+    import re
+    from collections import defaultdict
+
+    def dbu(value):
+        scaled = Decimal(value) * 1000
+        if scaled != int(scaled):
+            raise StepError(f'Off-grid LEF dimension {value}')
+        return int(scaled)
+
+    text = placement.read_text()
+    if 'UNITS DISTANCE MICRONS 1000 ;' not in text:
+        raise StepError('Unexpected DEF unit')
+    lef = (library / 'sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef').read_text()
+    widths = {k: dbu(w) for k,w in re.findall(
+        r'^MACRO (\S+).*?^  SIZE ([\d.]+) BY 3\.78 ;', lef, re.M | re.S)}
+    free, orientations = defaultdict(set), {}
+    rows = r'^ROW \S+ CoreSite (\d+) (\d+) (N|FS) DO (\d+) BY 1 STEP 480 0 ;'
+    for a,b,o,n in re.findall(rows, text, re.M):
+        x,y = int(a),int(b)
+        free[y].update(range(x,x+480*int(n),480))
+        orientations[y] = {'N':'R0','FS':'MX'}[o]
+
+    cells = re.findall(r'^\s*- (\S+) (sg13cmos5l_\S+) .*?\+ (?:PLACED|FIXED) \( (\d+) (\d+) \) \S+ ;', text, re.M)
+    macros = re.findall(r'- (\S+) (RM_IHP\S+) \+ FIXED \( (\d+) (\d+) \) (\S+) ;',text)
+    total = int(re.search(r'^COMPONENTS (\d+) ;', text, re.M)[1])
+    if len(macros)!=6 or len(cells)+len(macros)!=total:
+        raise StepError('Unrecognized DEF components')
+    for _,cell,x,y in cells:
+        free[int(y)].difference_update(range(int(x),int(x)+widths[cell],480))
+
+    ends = []
+    for inst,cell,x,y,orient in macros:
+        if orient not in ('N','FS'):
+            raise StepError(f'Unexpected SRAM orientation {orient}')
+        lef = (library / 'sg13cmos5l_sram/lef' / (cell+'.lef')).read_text()
+        height = dbu(re.search(r'SIZE [\d.]+ BY ([\d.]+)',lef)[1])
+        yref = int(y)+(height if orient=='FS' else 0)
+        for pin in re.findall(r'^  PIN (A_(?:(?:DIN|DOUT|BM|ADDR)\[\d+\]|REN|WEN|MEN))$',lef,re.M):
+            if '( '+inst+' '+pin+' )' not in text:
+                continue
+            port = lef.split('  PIN '+pin+'\n')[1].split('  END '+pin+'\n')[0]
+            a,b = re.search(r'LAYER Metal2\s*;\s*RECT ([\d.]+) 0 ([\d.]+) ',port).groups()
+            px = int(x)+(dbu(a)+dbu(b))//2
+            output = pin.startswith('A_DOUT')
+            if ('DIRECTION OUTPUT' in port)!=output:
+                raise StepError(f'Unexpected SRAM terminal {inst}/{pin}')
+            # Allocate wider drivers first. Add a second stage on each enable.
+            priority = 0 if output else 1 if pin.startswith(('A_DIN','A_BM')) else 2
+            ends.append((priority,inst,pin,px,yref))
+            if pin=='A_MEN':
+                ends.append((3,inst,pin,px,yref))
+
+    def nearest(px,py,width):
+        best = None
+        for y,row in free.items():
+            dy=abs(y+1890-py)
+            if dy>120000 or (best and dy>best[0]):
+                continue
+            for x in range((px-120000)//480*480,px+120000,480):
+                cost = dy+abs(x+width//2-px)
+                if (not best or cost<=best[0]) and all(q in row for q in range(x,x+width,480)):
+                    best = min(best or (cost,x,y),(cost,x,y))
+        if best is None:
+            raise StepError('No vacant site near SRAM')
+        return best[1:]
+
+    plan = []
+    for priority,inst,pin,xref,yref in sorted(ends,key=lambda v:v[0]):
+        direction,kind = ('INPUT','sg13cmos5l_buf_2') if priority else ('OUTPUT','sg13cmos5l_buf_4')
+        w=widths[kind]
+        x,y=nearest(xref,yref,w)
+        free[y].difference_update(range(x,x+w,480))
+        plan.append(f'    {{{inst}}} {{{pin}}} {direction} {kind} {x/1000:.3f} {y/1000:.3f} {orientations[y]}\n')
+    return plan
