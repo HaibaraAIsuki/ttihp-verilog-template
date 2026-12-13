@@ -153,14 +153,25 @@ def terminal_sites(placement, library):
         if len(rows_y)<2:
             continue
         gap,lo,hi = max((b-a,a,b) for a,b in zip(rows_y,rows_y[1:]))
-        if gap < 250000:
-            continue
         sinks = [(inst,pin) for inst,pin in pins if (xy[inst][1]<hi)!=(sy<hi)]
-        if not 2 <= len(sinks) <= 5 or len(pins)-len(sinks)>5:
-            continue
-        mx = sum(xy[inst][0] for inst,_ in sinks)//len(sinks)
         width = widths['sg13cmos5l_buf_4']
-        x,y = nearest((sx+mx)//2,(lo+hi)//2,width)
+        xs = [xy[inst][0] for inst,_ in pins]
+        span = max(xs)-min(xs)+rows_y[-1]-rows_y[0]
+        if gap >= 250000 and 2 <= len(sinks) <= 5 and len(pins)-len(sinks)<=5:
+            mx = sum(xy[inst][0] for inst,_ in sinks)//len(sinks)
+            x,y = nearest((sx+mx)//2,(lo+hi)//2,width)
+        elif len(pins)==9 and span >= 250000:
+            # A fully loaded buffer has no capacity left for a single diode.
+            # Split off the four receivers furthest from the driver.
+            def distance(pin):
+                px,py = xy[pin[0]]
+                return abs(px-sx)+abs(py-sy)
+            sinks = sorted((p for p in pins if p[0]!=source[0]),key=distance)[-4:]
+            mx = sum(xy[inst][0] for inst,_ in sinks)//4
+            my = sum(xy[inst][1] for inst,_ in sinks)//4
+            x,y = nearest((sx+mx)//2,(sy+my)//2,width)
+        else:
+            continue
         free[y].difference_update(range(x,x+width,480))
         group = ' '.join(f'{{{inst}}} {{{pin}}}' for inst,pin in sinks)
         splits.append(f'    {{{name}}} {x/1000:.3f} {y/1000:.3f} {orientations[y]} {{{group}}}\n')
