@@ -37,7 +37,7 @@ from librelane.steps.openroad import OpenROADStep
 @Step.factory.register()
 class Isolate(OpenROADStep):
     id = "Project.Isolate"
-    name = "Isolate SRAM terminals on the V9 placement"
+    name = "Isolate SRAM terminals and split long buffered branches"
     outputs = [DesignFormat.ODB, DesignFormat.DEF, DesignFormat.NETLIST, DesignFormat.POWERED_NETLIST]
 
     def get_script_path(self):
@@ -45,11 +45,13 @@ class Isolate(OpenROADStep):
 
     def run(self, state_in, **kwargs):
         pdk = Path(self.config['PDK_ROOT']) / self.config['PDK']
-        entries = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
+        entries, splits = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
         if len(entries) != 459:
             raise StepError(f"Unexpected SRAM terminal count {len(entries)}")
         output = Path(self.step_dir) / 'terminals.tcl'
         output.write_text('set plan {\n' + ''.join(entries) + '}\n')
+        with output.open('a') as stream:
+            stream.write('set splits {\n' + ''.join(splits) + '}\n')
         return super().run(state_in, **kwargs)
 
 
@@ -128,4 +130,38 @@ def terminal_sites(placement, library):
         x,y=nearest(xref,yref,w)
         free[y].difference_update(range(x,x+w,480))
         plan.append(f'    {{{inst}}} {{{pin}}} {direction} {kind} {x/1000:.3f} {y/1000:.3f} {orientations[y]}\n')
-    return plan
+    # Diodes added in detailed routing are loads too. Split long buffered
+    # signal nets with two separated sink clusters before antenna repair.
+    # Leave at most five functional loads per side and reserve a legal
+    # midpoint site from the same grid as the SRAM isolation buffers.
+    xy = {inst:(int(x),int(y)) for inst,_,x,y in cells}
+    drivers = {inst for inst,kind,_,_ in cells if kind.startswith('sg13cmos5l_buf_')}
+    splits = []
+    section = text.split('\nNETS ',1)[1].split('\nEND NETS',1)[0]
+    for entry in section.split('\n    - ')[1:]:
+        name,_,body = entry.partition(' ')
+        if ' + USE SIGNAL' not in body:
+            continue
+        pins = re.findall(r'\( (\S+) (\S+) \)', body.partition(' + USE SIGNAL')[0])
+        if not 7 <= len(pins) <= 9 or any(inst not in xy for inst,_ in pins):
+            continue
+        source = [inst for inst,pin in pins if pin=='X' and inst in drivers]
+        if len(source)!=1:
+            continue
+        sx,sy = xy[source[0]]
+        rows_y = sorted({xy[inst][1] for inst,_ in pins})
+        if len(rows_y)<2:
+            continue
+        gap,lo,hi = max((b-a,a,b) for a,b in zip(rows_y,rows_y[1:]))
+        if gap < 250000:
+            continue
+        sinks = [(inst,pin) for inst,pin in pins if (xy[inst][1]<hi)!=(sy<hi)]
+        if not 2 <= len(sinks) <= 5 or len(pins)-len(sinks)>5:
+            continue
+        mx = sum(xy[inst][0] for inst,_ in sinks)//len(sinks)
+        width = widths['sg13cmos5l_buf_4']
+        x,y = nearest((sx+mx)//2,(lo+hi)//2,width)
+        free[y].difference_update(range(x,x+width,480))
+        group = ' '.join(f'{{{inst}}} {{{pin}}}' for inst,pin in sinks)
+        splits.append(f'    {{{name}}} {x/1000:.3f} {y/1000:.3f} {orientations[y]} {{{group}}}\n')
+    return plan, splits
