@@ -73,3 +73,7 @@ There is no PPE-1 RTL, assembler or protocol program at handoff. No PPE-1 simula
 - [ ] Compare actual CMOS5L memory candidates with a small register-store baseline. List required physical/timing views and clock margins before sizing the core.
 - [ ] Review the architectural and ISA options with the owner and record resolutions in DECISIONS.md.
 - [ ] After review, exercise a minimal loader-to-pin path against a reference trace; add the first reset, bounds and GPIO properties. Record results with assumptions and revision.
+
+### 2026-12-14 — V9.2 local candidate
+
+Baseline 4368b78 returned flags 0xC on the three-nibble-short frame at both speeds. AI assisted with RX alignment, public-pin regression and documentation. In a clean copy of src and test, ran make in test followed by python -m cocotb_tools.check_results results.xml with Icarus Verilog 12.0 and cocotb 2.1.0. All seven RTL tests passed, including the 141-nibble frame at both rates. Hosted implementation, board results and human release review are separate checks.

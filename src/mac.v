@@ -87,6 +87,9 @@ module mac_stream(
  // Sample the second dibit of each nibble to qualify the CRS_DV tail.
  reg receiving,second,bad,dropping,error_seen;
  reg [1:0] low;
+ // Count observed prefix nibbles up to the SFD. Once the delimiter
+ // arrives, use 16 + body/FCS nibbles so byte parity and frame bounds
+ // do not depend on how many leading 5s the PHY delivered.
  reg [11:0] length;
  reg header_error;
  reg [31:0] rx_crc;
@@ -124,7 +127,12 @@ module mac_stream(
      if(second && !terminal)begin
       if(length!=4095)length<=length+1'b1;
       if(length<16)begin
-       if(incoming!=(length==15 ? 4'hd : 4'h5))header_error<=1;
+       // In framed mode accept 8..15 leading 5s and one D. Keep
+       // any earlier error latched. Never synthesize host entries.
+       if(framed && length[3] && incoming==4'hd)
+          length<=12'd16;
+       else if(incoming!=(length==15 ? 4'hd : 4'h5))
+          header_error<=1;
       end else rx_crc<=update(rx_crc,polynomial,incoming);
      end
     end else rx_phase<=rx_phase-1'b1;

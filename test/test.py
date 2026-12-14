@@ -54,6 +54,22 @@ async def exercise(dut,speed):
     await tick(0x40)
     await pulse();await stream()
     await wait_for(route(15));assert route(state()[0])==0x90
+    # The PL PHY exposed twelve 0x5 nibbles before 0xD at 10 Mb/s.
+    # Replay this at both rates. Keep the original FCS and all observed
+    # nibbles. The terminal is a separate entry with zero error flags.
+    body = bytes.fromhex("02000000001102000000002288b5") + bytes(range(46))
+    packet = peer.preamble + body + peer.fcs(body)
+    expected = peer.symbols(packet, 4)[3:]
+    received = []
+    for pads in [0x40] * 3 + [0x40 | (d << 4) for d in peer.symbols(packet, 2)[6:]] + [0] * 6:
+        for _ in range(100 // speed):
+            status, dout, oe = map(route, state())
+            assert oe == 15 and not (dout & 4)
+            if status & 32:
+                received.append((bool(dout & 8), status & 15))
+            await tick(route(0x60), route(pads))
+    assert received == [(False, n) for n in expected] + [(True, 0)], (
+        speed, len(received), received[-2:])
     vectors=peer.make(speed,True)
     with Path(f'{speed}.trace').open('w') as f:
         for ui,pads in vectors[0]:

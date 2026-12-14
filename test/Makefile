@@ -1,4 +1,4 @@
-# V9.1 keeps the C+ ports and sources. Mailbox checks boot real firmware through public pins.
+# V9.2 keeps the C+ source list. RTL and gate tests exercise short RX prefixes.
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 

@@ -23,3 +23,7 @@
 | D6 | Clock and sampling contract | Per-role input timing, synchronizer latency, worst-case paths and post-route timing validation plan. |
 
 For a resolution, append the date, owner, chosen option, rationale, supporting measurements, consequences and any decision it supersedes. Carry the accepted contract into SPEC.md and ISA.md as applicable.
+
+### 2026-12-14 — V9.2 receive alignment
+
+The owner requested a separate candidate for shortened receive preambles with no FPGA compensation. Preserve the original wire symbols at the host port and align length and CRC on the observed delimiter. The proposed 8–15 nibble qualification range covers the measured 12 and the original 15. The interface, ISA, clock and SRAM layout are unchanged. Review the lower bound before release.

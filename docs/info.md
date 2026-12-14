@@ -10,6 +10,6 @@ Run the commands in README.md. With the design selected, release reset and drive
 
 ## External hardware
 
-The example uses a synchronous external host and an independent digital RMII peer at a 50 MHz reference clock. A physical link requires an external PHY, compatible electrical levels and timing verification. Firmware selects the mode and configures the routes. The host supplies frame bodies and drains the receive stream. The datapath handles padding and FCS. This package contains simulated traffic only.
+The example uses a synchronous external host and an independent digital RMII peer at a 50 MHz reference clock. A physical link requires an external PHY, compatible electrical levels and timing verification. Firmware selects the mode and configures the routes. The host supplies frame bodies and drains the receive stream. V9.2 framed receive accepts eight through fifteen 0x5 nibbles followed by 0xD. The host must locate that delimiter in the received nibbles before packing body bytes. The datapath handles padding and FCS. This package contains simulated traffic only.
 
 AI assisted with integration, firmware, test generation and packaging. Human release review is pending.

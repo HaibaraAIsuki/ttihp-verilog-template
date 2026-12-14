@@ -1,6 +1,8 @@
-# PPE-1 V9.1 protocol engine
+# PPE-1 V9.2 protocol engine
 
-V9.1 adds four single-writer mailboxes and independent reader update flags. It preserves the C+ top-level ABI, one RV32I controller, four independently programmed engines and six SRAM macros. [V9.1 programming and tests](docs/V9.md) describes the new group trigger and byte operations. The [digital role matrix](SCOPE.md) describes the inherited regression workloads. Use separate fresh checkouts for check.py and replay.py. Verification is revision-specific. No board or silicon qualification is implied.
+V9.2 accepts a bounded reduction in the digital receive preamble at both MAC rates. The MAC locates the delimiter, preserves the prefix as received and checks frame length and CRC from the destination address. A host must find the delimiter before packing bytes. See [the receive contract](docs/Programming.md#streaming-and-digital-rmii) and [the public-pin regression](test/test.py).
+
+V9.1 added four single-writer mailboxes and independent reader update flags. It preserves the C+ top-level ABI, one RV32I controller, four independently programmed engines and six SRAM macros. [V9.1 programming and tests](docs/V9.md) describes the new group trigger and byte operations. The [digital role matrix](SCOPE.md) describes the inherited regression workloads. Use separate fresh checkouts for check.py and replay.py. Verification is revision-specific. No board or silicon qualification is implied.
 
 Review extracted margins, SRAM geometry and minimum input delay assumptions before hardware use.
 The example loader assumes idle exclusive ownership. A stale seal after a rejected command
