@@ -136,6 +136,7 @@ def terminal_sites(placement, library):
     # midpoint site from the same grid as the SRAM isolation buffers.
     xy = {inst:(int(x),int(y)) for inst,_,x,y in cells}
     drivers = {inst for inst,kind,_,_ in cells if kind.startswith('sg13cmos5l_buf_')}
+    flops = {inst for inst,kind,_,_ in cells if kind.startswith('sg13cmos5l_df')}
     splits = []
     section = text.split('\nNETS ',1)[1].split('\nEND NETS',1)[0]
     for entry in section.split('\n    - ')[1:]:
@@ -143,9 +144,15 @@ def terminal_sites(placement, library):
         if ' + USE SIGNAL' not in body:
             continue
         pins = re.findall(r'\( (\S+) (\S+) \)', body.partition(' + USE SIGNAL')[0])
-        if not 7 <= len(pins) <= 9 or any(inst not in xy for inst,_ in pins):
+        if not 6 <= len(pins) <= 9 or any(inst not in xy for inst,_ in pins):
             continue
-        source = [inst for inst,pin in pins if pin=='X' and inst in drivers]
+        # A long register branch with four remote gates can attract four
+        # diode loads after routing. Separate the remote cluster before
+        # antenna repair. Keep clocks, resets and all drivers on their nets.
+        source = [inst for inst,pin in pins if pin=='Q' and inst in flops]
+        from_flop = bool(source)
+        if not from_flop and len(pins)>=7:
+            source = [inst for inst,pin in pins if pin=='X' and inst in drivers]
         if len(source)!=1:
             continue
         sx,sy = xy[source[0]]
@@ -157,7 +164,9 @@ def terminal_sites(placement, library):
         width = widths['sg13cmos5l_buf_4']
         xs = [xy[inst][0] for inst,_ in pins]
         span = max(xs)-min(xs)+rows_y[-1]-rows_y[0]
-        if gap >= 250000 and 2 <= len(sinks) <= 5 and len(pins)-len(sinks)<=5:
+        if from_flop and (gap<200000 or not 3<=len(sinks)<=4 or len(pins)-len(sinks)>5):
+            continue
+        if from_flop or (gap>=250000 and 2<=len(sinks)<=5 and len(pins)-len(sinks)<=5):
             mx = sum(xy[inst][0] for inst,_ in sinks)//len(sinks)
             x,y = nearest((sx+mx)//2,(lo+hi)//2,width)
         elif len(pins)==9 and span >= 250000:

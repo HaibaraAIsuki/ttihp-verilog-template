@@ -77,3 +77,11 @@ There is no PPE-1 RTL, assembler or protocol program at handoff. No PPE-1 simula
 ### 2026-12-14 — V9.2 local candidate
 
 Baseline 4368b78 returned flags 0xC on the three-nibble-short frame at both speeds. AI assisted with RX alignment, public-pin regression and documentation. In a clean copy of src and test, ran make in test followed by python -m cocotb_tools.check_results results.xml with Icarus Verilog 12.0 and cocotb 2.1.0. All seven RTL tests passed, including the 141-nibble frame at both rates. Hosted implementation, board results and human release review are separate checks.
+
+### 2026-12-14 — V9.2 cable test and physical iteration
+
+On 28da026, two complete sessions on a Raspberry Pi 4B and an ACZ702 PL port matched 20,480 sequential replies and 124 burst replies per speed. The FPGA used the candidate top with portable RAM, a separate four-bank lab host and an RGMII adapter with no prefix restoration. At 10 Mbit/s all 20,480 sequential requests had a reduced prefix. A minimum frame gave 141 nibbles at both the adapter input and the host. At 100 Mbit/s the corresponding count was 144. A one-bit corruption after PHY reception produced flag 0x4 and suppressed the reply. Each subsequent valid frame passed. These finite measurements used the lab partner and do not qualify silicon or saturated throughput.
+
+An additional reverse-order session stopped when a multi-register counter read crossed a frame boundary. A controlled extra frame reproduced the mixed count at both speeds. The Pi now checks the frame counters bracketing each read and retries unstable reads at most three times. The two complete sessions exclude that partial run. The lab bitstream and DUT were unchanged.
+
+A local extracted run on 28da026 stopped on one fanout violation in all three corners. Four antenna diodes added to the five functional loads of CRC polynomial bit 11 exceeded the eight-load limit. The implementation step now isolates a remote group of three or four sinks when a register branch crosses a vertical gap of at least 200 µm and meets the load and cell checks. The plan added one buffer. No RTL, test or signoff limits changed. Physical and official results must be checked against the new commit.
