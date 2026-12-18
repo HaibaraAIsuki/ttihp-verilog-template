@@ -85,3 +85,13 @@ On 28da026, two complete sessions on a Raspberry Pi 4B and an ACZ702 PL port mat
 An additional reverse-order session stopped when a multi-register counter read crossed a frame boundary. A controlled extra frame reproduced the mixed count at both speeds. The Pi now checks the frame counters bracketing each read and retries unstable reads at most three times. The two complete sessions exclude that partial run. The lab bitstream and DUT were unchanged.
 
 A local extracted run on 28da026 stopped on one fanout violation in all three corners. Four antenna diodes added to the five functional loads of CRC polynomial bit 11 exceeded the eight-load limit. The implementation step now isolates a remote group of three or four sinks when a register branch crosses a vertical gap of at least 200 µm and meets the load and cell checks. The plan added one buffer. No RTL, test or signoff limits changed. Physical and official results must be checked against the new commit.
+
+### 2026-12-18 — V9.2 setup study
+
+The main branch was fast-forwarded to the previously validated 3c671b4. The timing work is confined to codex/ppe1-v9.2-setup. The baseline was +0.963682 ns worst setup and +0.104905 ns worst hold at a 20 ns clock period.
+
+Local trials resumed from the same placement before the first changed repair step. A 2.6 ns global-routing setup repair target produced the original DEF. A 3.2 ns target gave +1.608 ns extracted setup. At 3.8 ns the first implementation reached +2.207 ns with two fanout violations. A separate trial tightening the earlier placement target to 3.3 ns failed hold. Those trials were rejected.
+
+The selected trial retained the original placement target. It used a 3.8 ns global-routing repair target plus placement of 23 existing buffers on ten output chains. The buffer move alone preserved the post-isolation netlist. Local routed results were +2.417393 ns worst setup, +0.088105 ns worst hold and 523,897 µm² of standard cells. The electrical checks passed. A Yosys SAT comparison against the V9.2 routed design found equal digital functions for the top outputs and every input of 3,023 flip-flops and six SRAMs, given identical inputs and arbitrary shared state outputs. A negative control forcing a pad enable low failed as intended. Timing, analog behavior and internal SRAM behavior are outside that Boolean comparison. The branch push runs a fresh full flow. Use the GitHub checks for the exact commit when assessing hosted results.
+
+AI assisted with path analysis, physical experiments, verification scripts and this record. Owner review of the optimization is pending.

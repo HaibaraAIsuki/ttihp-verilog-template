@@ -45,13 +45,14 @@ class Isolate(OpenROADStep):
 
     def run(self, state_in, **kwargs):
         pdk = Path(self.config['PDK_ROOT']) / self.config['PDK']
-        entries, splits = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
+        entries, splits, moves = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
         if len(entries) != 459:
             raise StepError(f"Unexpected SRAM terminal count {len(entries)}")
         output = Path(self.step_dir) / 'terminals.tcl'
         output.write_text('set plan {\n' + ''.join(entries) + '}\n')
         with output.open('a') as stream:
             stream.write('set splits {\n' + ''.join(splits) + '}\n')
+            stream.write('set moves {\n' + ''.join(moves) + '}\n')
         return super().run(state_in, **kwargs)
 
 
@@ -137,6 +138,8 @@ def terminal_sites(placement, library):
     xy = {inst:(int(x),int(y)) for inst,_,x,y in cells}
     drivers = {inst for inst,kind,_,_ in cells if kind.startswith('sg13cmos5l_buf_')}
     flops = {inst for inst,kind,_,_ in cells if kind.startswith('sg13cmos5l_df')}
+    kinds = {inst:kind for inst,kind,_,_ in cells}
+    targets, upstream = {}, {}
     splits = []
     section = text.split('\nNETS ',1)[1].split('\nEND NETS',1)[0]
     for entry in section.split('\n    - ')[1:]:
@@ -144,6 +147,18 @@ def terminal_sites(placement, library):
         if ' + USE SIGNAL' not in body:
             continue
         pins = re.findall(r'\( (\S+) (\S+) \)', body.partition(' + USE SIGNAL')[0])
+        # Trace point-to-point data chains backward from the half-cycle
+        # map registers and physical outputs. Ignore fanout and shared nets.
+        if name.startswith(('uio_out[','uio_oe[')):
+            targets[name] = ('PIN',name)
+        if name.startswith(('soc.ports.mapped','soc.ports.gate')):
+            for inst,pin in pins:
+                if pin=='Q' and inst in flops:
+                    targets[name] = (inst,'D')
+        if len(pins)==2:
+            for index,(inst,pin) in enumerate(pins):
+                if inst in xy and pin in ('X','Y'):
+                    upstream[pins[1-index]] = inst
         if not 6 <= len(pins) <= 9 or any(inst not in xy for inst,_ in pins):
             continue
         # A long register branch with four remote gates can attract four
@@ -184,4 +199,31 @@ def terminal_sites(placement, library):
         free[y].difference_update(range(x,x+width,480))
         group = ' '.join(f'{{{inst}}} {{{pin}}}' for inst,pin in sinks)
         splits.append(f'    {{{name}}} {x/1000:.3f} {y/1000:.3f} {orientations[y]} {{{group}}}\n')
-    return plan, splits
+    # Shorten long first hops from complex gates. Keep the last pad
+    # driver fixed. Reuse only existing wire and placement buffers.
+    moves = []
+    for _,sink in sorted(targets.items()):
+        chain = []
+        driver = upstream.get(sink)
+        while driver and driver.startswith(('place','wire')) and driver in drivers:
+            chain.append(driver)
+            driver = upstream.get((driver,'A'))
+        if not chain or not driver or not kinds[driver].startswith(('sg13cmos5l_nor4_', 'sg13cmos5l_a21oi_')):
+            continue
+        ax,ay = xy[driver]
+        fx,fy = xy[chain[-1]]
+        if abs(fx-ax)+abs(fy-ay)<140000:
+            continue
+        end = chain.pop(0) if sink[0]=='PIN' else sink[0]
+        bx,by = xy[end]
+        size = len(chain)
+        # Target 400 um or less on the following stages before site snapping.
+        span = max(1,abs(bx-ax)+abs(by-ay))
+        first = max(0,span-400000*size)
+        for j,inst in enumerate(reversed(chain)):
+            offset = first+(span-first)*j//size
+            width = widths[kinds[inst]]
+            x,y = nearest(ax+(bx-ax)*offset//span,ay+(by-ay)*offset//span,width)
+            free[y].difference_update(range(x,x+width,480))
+            moves.append(f'    {{{inst}}} {kinds[inst]} {x/1000:.3f} {y/1000:.3f} {orientations[y]}\n')
+    return plan, splits, moves

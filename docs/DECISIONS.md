@@ -27,3 +27,9 @@ For a resolution, append the date, owner, chosen option, rationale, supporting m
 ### 2026-12-14 — V9.2 receive alignment
 
 The owner requested a separate candidate for shortened receive preambles with no FPGA compensation. Preserve the original wire symbols at the host port and align length and CRC on the observed delimiter. The proposed 8–15 nibble qualification range covers the measured 12 and the original 15. The interface, ISA, clock and SRAM layout are unchanged. Review the lower bound before release.
+
+### 2026-12-18 — Keep V9.2 timing optimization on a separate branch
+
+The owner promoted 3c671b4 to the personal fork's main branch and requested an evaluation of worst setup slack above 2 ns without functional changes. Keep RTL, ISA, SRAMs, pin behavior, clock edges and the external timing budget fixed. The candidate increases the setup repair target during global routing and repositions existing buffers on long, point-to-point output chains. Keep the ASIC operating point at 50 MHz. The optimization target guides the resizer. Post-route timing analysis still uses the same input and output delays, loading, derating, uncertainty and process corners as V9.2.
+
+The output register bank updates on a falling edge. Several paths therefore have only half a clock period before the next active edge. Placing the first buffer closer to a complex gate limits the wire capacitance directly driven by that gate. The remaining buffers share the distance to the destination. The pass leaves the last pad driver in place and skips shared nets, clock cells and dedicated hold delays. Evaluate all three corners, electrical violations and equivalence before considering promotion.

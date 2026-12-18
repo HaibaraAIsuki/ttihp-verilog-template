@@ -47,6 +47,12 @@ foreach {name x y orient sinks} $splits {
     incr m
 }
 
+foreach {inst cell x y orient} $moves {
+    set buf [$block findInst $inst]
+    if {[[$buf getMaster] getName] ne $cell} {error "unexpected buffer $inst"}
+    place_inst -name $inst -location [list $x $y] -orientation $orient -status PLACED
+}
+
 global_connect
 check_placement -verbose
 global_route -end_incremental -congestion_iterations 80 -verbose
