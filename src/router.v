@@ -10,7 +10,11 @@ module ppe_router #(parameter FULL=0)(
  output wire [7:0] pad_oe,
  output reg enabled,stream,guard,rejected
 );
- reg [3:0] ins[0:15],outs[0:15];
+ reg [3:0] ins[0:15];
+ // Register two one-hot fields per output when the parked map is written.
+ // A lease requires all slots, so unwritten selectors need no reset.
+ reg [3:0] out_bank[0:15],out_lane[0:15];
+ wire [1:0] bank_index=FULL ? data[7:6] : {data[7],slot[2]};
  reg [15:0] mask,od,written;
  reg [15:0] mapped;
  reg [7:0] gate;
@@ -20,10 +24,13 @@ module ppe_router #(parameter FULL=0)(
  genvar j;
  generate for(j=0;j<16;j=j+1) begin: pin
     wire [3:0] si=FULL ? ins[j] : {ins[j][3],j[2],ins[j][1:0]};
-    wire [3:0] so=FULL ? outs[j] : {outs[j][3],j[2],outs[j][1:0]};
+    wire [15:0] select={{4{out_bank[j][3]}},{4{out_bank[j][2]}},
+                        {4{out_bank[j][1]}},{4{out_bank[j][0]}}} & {4{out_lane[j]}};
+    wire value=|(select & logical_out);
+    wire drive=|(select & logical_oe);
     assign logical_in[j]=enabled ? physical_in[si] : 1'b1;
-    assign selected_data[j]=mask[j] && logical_oe[so] && !od[j] && logical_out[so];
-    assign selected_enable[j]=mask[j] && logical_oe[so] && !(od[j] && logical_out[so]);
+    assign selected_data[j]=mask[j] && drive && !od[j] && value;
+    assign selected_enable[j]=mask[j] && drive && !(od[j] && value);
  end endgenerate
  always @(posedge clk) begin
    if(!live) begin
@@ -36,7 +43,9 @@ module ppe_router #(parameter FULL=0)(
      else if(write_map) begin
        if(enabled || invalid || written[slot]) rejected<=1;
        else begin
-         ins[slot]<=data[3:0]; outs[slot]<=data[7:4];
+         ins[slot]<=data[3:0];
+         out_bank[slot]<=4'b0001 << bank_index;
+         out_lane[slot]<=4'b0001 << data[5:4];
          mask[slot]<=data[8];od[slot]<=data[9];written[slot]<=1;
        end
      end else if(data==0) begin
