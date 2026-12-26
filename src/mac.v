@@ -24,6 +24,8 @@ module mac_stream(
  reg [2:0] tn,rn;
  reg [3:0] tx_phase,rx_phase;
  reg [8:0] idle;
+ // Registered equivalent of |idle. The last gap tick still suppresses TX.
+ reg gap_active;
  reg upper,discard,underflow;
  localparam PRE=0,BODY=1,PAD=2,FCS=3;
  reg [1:0] state;
@@ -32,7 +34,7 @@ module mac_stream(
  reg [31:0] tx_crc;
  wire prefix=framed && state==PRE;
  wire payload=!framed || state==BODY;
- wire tx_en=(tn!=0 || state==PAD || state==FCS) && idle==0;
+ wire tx_en=(tn!=0 || state==PAD || state==FCS) && !gap_active;
  wire [4:0] head=tx[tr];
  wire [3:0] tx_nibble=prefix ? (count==15 ? 4'hd : 4'h5) :
                       state==FCS ? ~tx_crc[3:0] : state==PAD ? 4'b0 : head[3:0];
@@ -45,13 +47,16 @@ module mac_stream(
  wire [8:0] gap=fast ? 9'd48 : 9'd480;
  always @(posedge clk) begin
   if(!rst_n)begin
-   tw<=0;tr<=0;tn<=0;tx_phase<=0;idle<=0;upper<=0;discard<=0;underflow<=0;
+   tw<=0;tr<=0;tn<=0;tx_phase<=0;idle<=0;gap_active<=0;upper<=0;discard<=0;underflow<=0;
    count<=0;need<=120;state<=PRE;tx_crc<=32'hffffffff;
   end else begin
    if(discard && ui[4] && ui[7])discard<=0;
    if(push)begin tx[tw]<={ui[7],ui[3:0]};tw<=tw+1'b1;end
    tn<=tn+push-pop;
-   if(idle!=0)idle<=idle-1'b1;
+   if(gap_active) begin
+    idle<=idle-1'b1;
+    gap_active<=|idle[8:1];
+   end
    if(tx_en)begin
     if(last_sample)begin
      tx_phase<=0;
@@ -63,7 +68,7 @@ module mac_stream(
       end else if(state==FCS)begin
        tx_crc<=tx_crc>>4;
        count<=count+1'b1;
-       if(count==7)begin state<=PRE;count<=0;idle<=gap;end
+       if(count==7)begin state<=PRE;count<=0;idle<=gap;gap_active<=1;end
       end else begin
        if(need!=0)need<=need-1'b1;
        tx_crc<=update(tx_crc,polynomial,tx_nibble);
@@ -73,9 +78,9 @@ module mac_stream(
         tr<=tr+1'b1;
         if(head[4])begin
          if(framed)state<=need>1 ? PAD : FCS;
-         else idle<=gap;
+         else begin idle<=gap;gap_active<=1;end
         end else if(empty_next)begin
-         discard<=1;underflow<=1;idle<=gap;state<=PRE;count<=0;
+         discard<=1;underflow<=1;idle<=gap;gap_active<=1;state<=PRE;count<=0;
         end
        end
       end
