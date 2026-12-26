@@ -35,15 +35,37 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
  wire io=a[31:8]==24'h40;
  wire [2:0] lane=a[4:2];
  wire [31:0] result;
+ wire [1:0] arm_hit,fire_hit;
  genvar i;
  generate for(i=0;i<2;i=i+1) begin: core
   if(i<CPUS) begin
+   // Mirror the PicoRV32 request register enables. Hold the tag through
+   // stalls and traps. Reads and partial stores replace it with zero.
+   // Only issue on the selected registered request can cause effects.
+   wire la_read,la_write;
+   wire [31:0] la_addr;
+   wire [3:0] la_wstrb;
+   wire capture_target=!trap[i] && (la_read || la_write);
+   wire word_write=la_write && !la_read && (&la_wstrb);
+   reg arm_q,fire_q;
+   always @(posedge clk) begin
+    if(!live) begin arm_q<=0;fire_q<=0;end
+    else if(capture_target) begin
+     arm_q<=word_write && la_addr==32'h4028;
+     fire_q<=word_write && la_addr==32'h402c;
+    end
+   end
+   assign arm_hit[i]=arm_q;
+   assign fire_hit[i]=fire_q;
    picorv32 #(.ENABLE_COUNTERS(0),.ENABLE_COUNTERS64(0)) cpu(
     .clk(clk),.resetn(live),.trap(trap[i]),.mem_valid(valid[i]),
+    .mem_la_read(la_read),.mem_la_write(la_write),
+    .mem_la_addr(la_addr),.mem_la_wstrb(la_wstrb),
     .mem_ready(ack[i]),.mem_addr(addr[i]),.mem_wdata(wd[i]),
     .mem_wstrb(be[i]),.mem_rdata(result),.irq(32'b0),
     .pcpi_wr(1'b0),.pcpi_rd(32'b0),.pcpi_wait(1'b0),.pcpi_ready(1'b0));
   end else begin
+   assign arm_hit[i]=0; assign fire_hit[i]=0;
    assign valid[i]=0; assign trap[i]=0; assign addr[i]=0; assign wd[i]=0; assign be[i]=0;
   end
  end endgenerate
@@ -97,8 +119,8 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
  wire cmd=issue && io && a[7:5]==4 && (&strb) && lane<N && owner && !stream_mode && !quiet;
  // Group operations are one-shot word writes. A masked group must
  // own an engine lease. Any intervening member command disarms it.
- wire arm=issue && a==32'h4028 && (&strb);
- wire fire=issue && a==32'h402c && (&strb);
+ wire arm=issue && arm_hit[pick1];
+ wire fire=issue && fire_hit[pick1];
  wire [3:0] member_ready;
  wire [3:0] launches, armed;
  wire [3:0] addressed=cmd ? (4'b1 << lane[1:0]) : 4'b0;
