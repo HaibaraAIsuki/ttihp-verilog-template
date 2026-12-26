@@ -14,8 +14,11 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp27a
+        # V9.3 comparison only. Reproduce the V9.2 main hardening job 50294209903.
+        uses: TinyTapeout/tt-gds-action@715292c32fb10dbb8efe8e4378e66828e6977c05
         with:
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
+          librelane-version: 3.1.0rc1
           pdk: ihp-sg13cmos5l # or ihp-sg13g2
 
   precheck:

@@ -99,3 +99,7 @@ AI assisted with path analysis, physical experiments, verification scripts and t
 ### 2026-12-26 — V9.3 combined
 
 Applied [this experimental subset](V93.md) to 8e3a8f66043337175d456f6d170028d4cef9f36b. The isolated RTL passed python3 -IB test/smoke.py at both MAC rates and all seven local cocotb cases using make -B and python -m cocotb_tools.check_results results.xml (Icarus 12.0, cocotb 2.0.1). The peer traces and expected results are unchanged. Layout comparison and independent review are separate. AI assisted with implementation and tests.
+
+### 2026-12-26 — V9.3 comparison tooling
+
+The initial combined SHA 34eb05f passed GitHub RTL and documentation jobs. [GDS](https://github.com/HaibaraAIsuki/ttihp-verilog-template/actions/runs/51957704414) stopped at GRT-0116 under a newer version of the ttihp27a action. Compare against the V9.2 main build using its exact hardening action and support tool commits. Keep the RTL and physical checks fixed. See [the comparison notes](V93.md) for the bundled digital checks, limits and instructions. AI prepared the controlled comparison. Owner review is pending.

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+[tasks]
+full prove fullmode
+part prove partmode
+fullcov cover fullmode
+partcov cover partmode
+
+[options]
+prove: mode prove
+prove: depth 8
+cover: mode cover
+cover: depth 46
+multiclock on
+
+[engines]
+smtbmc boolector
+
+[script]
+prove: read -formal baseline.sv candidate.sv compare.sv
+cover: read -formal -DORDERED_SLOTS baseline.sv candidate.sv compare.sv
+fullmode: chparam -set FULL 1 compare
+partmode: chparam -set FULL 0 compare
+prep -top compare
+
+[files]
+baseline.sv
+candidate.sv
+compare.sv

@@ -1,0 +1,22 @@
+[options]
+mode prove
+depth 5
+
+[engines]
+smtbmc boolector
+
+[script]
+read_verilog -formal -sv old.v
+rename mac_stream legacy
+read_verilog -formal -sv chip.v
+proc
+memory_map
+expose */w:tx[?] */w:tw */w:tr */w:tn */w:tx_phase */w:rx_phase */w:idle */w:upper */w:discard */w:underflow */w:state */w:count */w:need */w:tx_crc */w:receiving */w:second */w:bad */w:dropping */w:error_seen */w:low */w:length */w:rx_crc */w:header_error */w:rr */w:rw */w:rn */w:rx[?] mac_stream/w:incoming mac_stream/w:nibbled mac_stream/w:terminal mac_stream/w:gap_active
+read_verilog -formal -sv equiv.sv
+prep -top compat -flatten
+opt -full
+
+[files]
+old.v
+chip.v
+equiv.sv
