@@ -1,8 +1,12 @@
-# PPE-1 V9.3 A protocol engine
+# PPE-1 V9.3 combined protocol engine
 
 Experimental revision from [V9.2](https://github.com/HaibaraAIsuki/ttihp-verilog-template/tree/8e3a8f66043337175d456f6d170028d4cef9f36b). See the [comparison](docs/V93.md). The reference clock remains 50 MHz.
 
 - A · Register full-word PPE command targets alongside the PicoRV32 request.
+- B · Compute instruction SRAM enable in parallel with the next address.
+- C · Track the MAC transmit gap with a registered active flag.
+- D · Predecode output routes into one-hot bank and lane selectors.
+- E · Register group ARM and FIRE targets alongside the PicoRV32 request.
 
 V9.2 accepts a bounded reduction in the digital receive preamble at both MAC rates. The MAC locates the delimiter, preserves the prefix as received and checks frame length and CRC from the destination address. A host must find the delimiter before packing bytes. See [the receive contract](docs/Programming.md#streaming-and-digital-rmii) and [the public-pin regression](test/test.py).
 

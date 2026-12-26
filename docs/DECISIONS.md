@@ -34,6 +34,6 @@ The owner promoted 3c671b4 to the personal fork's main branch and requested an e
 
 The output register bank updates on a falling edge. Several paths therefore have only half a clock period before the next active edge. Placing the first buffer closer to a complex gate limits the wire capacitance directly driven by that gate. The remaining buffers share the distance to the destination. The pass leaves the last pad driver in place and skips shared nets, clock cells and dedicated hold delays. Evaluate all three corners, electrical violations and equivalence before considering promotion.
 
-### 2026-12-26 — V9.3 A
+### 2026-12-26 — V9.3 combined
 
 The owner requested the first five Issue 1 experiments separately and together on a dedicated branch. Keep main at V9.2. The clock sweep evaluates 65 MHz without changing the 50 MHz interface contract. No release or protocol changes were approved.

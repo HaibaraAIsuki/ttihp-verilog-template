@@ -96,6 +96,6 @@ The selected trial retained the original placement target. It used a 3.8 ns glob
 
 AI assisted with path analysis, physical experiments, verification scripts and this record. Owner review of the optimization is pending.
 
-### 2026-12-26 — V9.3 A
+### 2026-12-26 — V9.3 combined
 
 Applied [this experimental subset](V93.md) to 8e3a8f66043337175d456f6d170028d4cef9f36b. The isolated RTL passed python3 -IB test/smoke.py at both MAC rates and all seven local cocotb cases using make -B and python -m cocotb_tools.check_results results.xml (Icarus 12.0, cocotb 2.0.1). The peer traces and expected results are unchanged. Layout comparison and independent review are separate. AI assisted with implementation and tests.
