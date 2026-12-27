@@ -1,4 +1,4 @@
-# V9.3 retains the C+ source list and short-prefix RTL and gate tests.
+# Public-pin regressions include profile acceptance and rejection on all four PPEs.
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 
@@ -47,7 +47,15 @@ VERILOG_SOURCES += $(CURDIR)/tb.v
 TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:
-COCOTB_TEST_MODULES = test
+COCOTB_TEST_MODULES = test,b601
 
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+# Optional fixture check. Normal RTL and gate runs use the committed image.
+.PHONY: check-b601-image
+check-b601-image:
+	mkdir -p build
+	riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -Os -ffreestanding -nostdlib -msmall-data-limit=0 -T ../sdk/rv.ld ../sdk/crt.S b601.c -o build/b601.elf
+	riscv64-unknown-elf-objcopy -O binary build/b601.elf build/b601.bin
+	python3 -c 'from pathlib import Path; assert Path("build/b601.bin").read_bytes() == bytes.fromhex(Path("b601.code").read_text())'

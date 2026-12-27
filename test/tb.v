@@ -1,10 +1,10 @@
-// V9.3 preserves the public-pin regressions at both MAC rates.
-// V9.1 mailbox exchange and group launch is exercised through the same pins in RTL and gate tests.
+// The same pin-only fixture exercises B601 selection, mailbox exchange,
+// group launch, both MAC rates and the original targets in RTL and GL.
 `default_nettype none
 `timescale 1ns / 1ps
 
 /* This testbench just instantiates the module and makes some convenient wires
-   that can be driven / tested by the cocotb test.py.
+   that can be driven / tested by the cocotb tests.
 */
 module tb ();
 

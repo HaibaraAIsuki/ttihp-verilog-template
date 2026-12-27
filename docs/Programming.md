@@ -122,6 +122,17 @@ Engine status gives RX head in 31:24, sealed in 23, stop requested in 22, TX cou
 
 `Engine::load` clears the engine, configures its pins, appends the words and checks SEAL. `start` checks the sealed status and submits data and length. The hardware START command checks the nonzero length against the loaded length. Raw commands can bypass the SDK seal policy. Check the controller rejection flag and engine status after issuing commands. A wait timeout leaves the engine state unchanged. Request a cooperative stop at a program checkpoint or use engine PARK to abort and release outputs. PARK retains the image and resets the engine configuration, including open-drain defaults. Reconfigure before reusing a push-pull image.
 
+## Optional B601 profile
+
+PPE0 and PPE1 can use a sampled-level guard and a 128-word table. PPE2 and PPE3 run ordinary programs. All four start in the base profile and use the same public pin interface.
+
+1. CLEAR, APPEND the 256 words and SEAL the full image including table words. Require the sealed bit with fault and running clear.
+2. Set WINDOW to an inclusive code interval in words 0 through 127. For example, write `0x000a0700` to select words 0 through 7.
+3. On an idle PPE0 or PPE1 write `0x000eb601` to `0x4080` or `0x4084` respectively. Check fault bit 2 at `0x4040` or `0x4044`. A rejected selection faults the engine. PARK clears a fault and retains the loaded image. CLEAR before changing profiles.
+4. Configure drive and filtering after WINDOW. START with `0x00050100` for the full 256-word image, or use an eligible group launch. Observe the [guard and table timing](Engine.md#b601-profile-on-ppe0-and-ppe1) when budgeting a program.
+
+The `b601_pair` cocotb test uses the same 256-word image on all four engines. It expects the last two engines to reject profile selection, then parks them and runs their legacy entry points. The fixture in [test/b601.code](../test/b601.code) is the linked RV32I image before padding and boot framing. With the project RISC-V GCC 13.2.0 toolchain and cocotb installed, use `make -C test check-b601-image` to check the linked bytes against [test/b601.c](../test/b601.c). Normal tests require no cross compiler.
+
 ## Pin mapping and handoff
 
 Without a lease, narrow mode routes engine `e` output bit 0 to UIO`e` and its local input `j` to UIO`(e+j) mod 8`. Wide mode routes engine 0 to even UIO indices and engine 1 to odd indices, in increasing order. Engines 2 and 3 can read those same even and odd banks respectively but have no wide-mode output. UI and UO remain outside these legacy engine mappings.

@@ -12,6 +12,12 @@
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+Project.ExtendPowerStripes": "Project.VerifyExtendedGrid",
       "+OpenROAD.ResizerTimingPostGRT": "Project.Isolate",
+      "+OpenROAD.RepairAntennasPostDRT": "Project.SpreadRoute",
+      "+Project.SpreadRoute": "Project.SpreadAntenna",
+      "+Project.SpreadAntenna": "Project.BoundaryRoute",
+      "+Project.BoundaryRoute": "Project.BoundaryAntenna",
+      "+Project.BoundaryAntenna": "Project.FinishRoute",
+      "+Project.FinishRoute": "Project.FinishAntenna",
       "+OpenROAD.STAPostPNR": "Project.Electrical"
     }
   },

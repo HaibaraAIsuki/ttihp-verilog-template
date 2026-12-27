@@ -1,4 +1,6 @@
-# PPE-1 V9.3 protocol engine
+# PPE-1 B601 · 2+2 protocol engine
+
+PPE0 and PPE1 support the optional B601 profile. PPE2 and PPE3 remain standard. The [2+2 design and physical checks](docs/B601.md) describe the 50 MHz implementation derived from V9.3 ABC. The profile is off by default. Review [the programming contract](docs/Programming.md) before issuing a profile command.
 
 V9.3 combines three cycle-preserving changes to command dispatch, instruction fetch and Ethernet transmission. The board profile remains at 50 MHz. See [the V9.3 changes and verification instructions](docs/V93.md).
 
@@ -28,7 +30,7 @@ For the cocotb path use the dependencies in test/requirements.txt and an Icarus 
     make
     python -m cocotb_tools.check_results results.xml
 
-Both tests boot a real 4 KiB image via the public interface and check PPE, streaming, digital 10/100 RMII and return to PPE. The 100 case permutes both nibbles. The cocotb check also exercises a bad CRC and retry at 10. See docs/info.md and test/fixtures.json.
+The two original pin tests boot a real 4 KiB image via the public interface and check PPE, streaming, digital 10/100 RMII and return to PPE. The 100 case permutes both nibbles. The cocotb check also exercises a bad CRC and retry at 10. The b601_pair case checks the enhanced pair and the rejection path on ordinary engines. See docs/info.md and test/fixtures.json.
 
 ## SRAM supply routing
 

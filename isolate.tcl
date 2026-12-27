@@ -4,6 +4,27 @@ set_routing_layers -signal Metal2-Metal4
 set_global_routing_layer_adjustment Metal2-Metal4 0.1
 global_route -start_incremental
 set block [ord::get_db_block]
+if {[llength $rewire] != 3*1799 || [llength $extras] != 6*430} {
+    error "Unexpected 2+2 constant or delay edit count"
+}
+foreach {keep drop load} $rewire {
+    set a [$block findInst $keep]
+    set b [$block findInst $drop]
+    set c [$block findInst $load]
+    if {[[$a getMaster] getName] ne "sg13cmos5l_tiehi" || [[$b getMaster] getName] ne "sg13cmos5l_tiehi" || [[$c getMaster] getName] ne "sg13cmos5l_dfrbpq_1"} {error "tie master"}
+    set src [[$a findITerm L_HI] getNet]
+    if {[$src getSigType] ne "SIGNAL" || [llength [$src getBTerms]] != 0} {
+        error "Unexpected retained constant net"
+    }
+    set old [[$b findITerm L_HI] getNet]
+    set pin [$c findITerm RESET_B]
+    if {[$old getId] != [[$pin getNet] getId] || [$old getSigType] ne "SIGNAL" || [llength [$old getITerms]] != 2 || [llength [$old getBTerms]] != 0 || [llength [$src getITerms]] >= 4} {error "constant/reset ownership"}
+    $pin disconnect
+    $pin connect $src
+    odb::dbInst_destroy $b
+    odb::dbNet_destroy $old
+}
+
 set n 0
 foreach {inst pin direction cell x y orient} $plan {
     set term [[$block findInst $inst] findITerm $pin]
@@ -52,6 +73,23 @@ foreach {inst cell x y orient} $moves {
     if {[[$buf getMaster] getName] ne $cell} {error "unexpected buffer $inst"}
     place_inst -name $inst -location [list $x $y] -orientation $orient -status PLACED
 }
+
+set q 0
+foreach {name pin kind x y orient} $extras {
+    set rx [$block findInst $name]
+    set dest [$rx findITerm $pin]
+    set before [$dest getNet]
+    if {[$dest getIoType] ne "INPUT" || [$before getSigType] ne "SIGNAL" || ($pin ne "D" && $pin ne "A")} {error "invalid delay receiver"}
+    set after [odb::dbNet_create $block shortbranch_$q]
+    set pad [odb::dbInst_create $block [[ord::get_db] findMaster $kind] padshort_$q]
+    $dest disconnect
+    $dest connect $after
+    [$pad findITerm A] connect $before
+    [$pad findITerm X] connect $after
+    place_inst -name padshort_$q -location [list $x $y] -orientation $orient -status PLACED
+    incr q
+}
+puts "Branch delay elements $q"
 
 global_connect
 check_placement -verbose

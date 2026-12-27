@@ -174,7 +174,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
      end
    end
    assign member_ready[i]=fs[7] && !active[i] && !fault[i];
-   ppe_engine p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
+   ppe_engine #(.ENHANCED(i < 2)) p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
     .inbox_fresh(reader_fresh[i]),.inbox_sel(selector[2*i+:2]),.snapshot(snapshot[i]),
     .publish(publish[i]),.publication(pub_data[16*i+:16]),.clk(clk),.rst_n(live),.cmd_valid(targets[i]),
     .cmd(d[19:16]),.arg(d[15:0]),.pin_in(leased ? {4'hf,inputs[4*i+:4]} : wide[i%2] ? {4'hf,bank_pins} : rotated[7:0]),

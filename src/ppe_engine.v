@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 `default_nettype none
-module ppe_engine (
+// Experimental B601. A verified image may opt in on an enhanced engine.
+// The declaration is sticky across PARK and faults until the image is cleared.
+module ppe_engine #(parameter ENHANCED=1) (
     input wire clk,
     input wire rst_n,
     input wire cmd_valid,
@@ -121,7 +123,9 @@ module ppe_engine (
     // An idle/DONE request can arrive just after natural completion.
     wire request_cmd = cmd_valid && cmd == C_REQUEST && arg == 0;
     wire request = request_cmd && running && !fault;
-    wire selecting = cmd_valid && cmd == C_WINDOW && !running && !fault &&
+    reg profile;
+    wire isolated = (ENHANCED != 0) && profile;
+    wire selecting = (!isolated || !arg[15]) && cmd_valid && cmd == C_WINDOW && !running && !fault &&
                      arg[7:0] <= arg[15:8] && {1'b0,arg[15:8]} < length;
     wire host_action = cmd_valid && cmd != C_NOP && cmd != C_READ && !tx_push && !rx_pop && !request_cmd;
     wire clearing = cmd_valid && cmd == C_CLEAR;
@@ -132,16 +136,28 @@ module ppe_engine (
         .enable(filter_enable), .observed(sampled)
     );
 
+
+    reg guard_en, guard_level;
+    reg [1:0] guard_lane;
+    reg [7:0] guard_pc;
+    wire guard_hit = isolated && guard_en && sampled[guard_lane] == guard_level;
+
+    reg tbl_op;
+    wire returning = isolated && tbl_op;
+    wire tbl_req = isolated && insn[15:8] == 8'ha5 && insn[5:0] == 0;
+    wire [7:0] tbl_addr = {insn[7:6],rx[5:0]};
+    wire tbl_bad = !tbl_addr[7]; // B601 always has exactly 256 uploaded words
+    wire in_exec = pc < length && pc >= {1'b0, base} && pc <= {1'b0,last};
     // Publishing is a retirement effect. The receiver sees the previous
     // committed pair on a simultaneous snapshot.
-    wire mail_retire = rst_n && running && !fault && !host_action &&
+    wire mail_retire = rst_n && !guard_hit && !returning && running && !fault && !host_action &&
         pc < length && pc >= {1'b0,base} && pc <= {1'b0,last};
     assign publish = mail_retire && insn == 16'ha108;
     // A107 is the original V9 SNAP. A110..A117 carry the source in bits 1:0.
     assign inbox_sel = insn[4] ? insn[1:0] : 2'd1;
     assign snapshot = mail_retire && (insn == 16'ha107 || insn[15:2] == 14'h2844);
 
-    wire execute_queue = rst_n && !fault && !host_action && running &&
+    wire execute_queue = rst_n && !guard_hit && !returning && !fault && !host_action && running &&
                          pc < length && pc >= {1'b0, base} && pc <= {1'b0, last} && op == I_QUEUE;
     wire queue_ready = imm[11] ? (rx_count != 2) : (tx_count != 0);
     wire queue_forever = imm[10:0] == 11'h7ff;
@@ -165,6 +181,16 @@ module ppe_engine (
         if (!running) begin
             next_fetch = base;
             fetch_changed = 1'b0;
+        end else if (guard_hit) begin
+            next_fetch = guard_pc;
+            fetch_changed = 1'b1; // also refetch if returning a table word
+
+        end else if (returning) begin
+            next_fetch = pc[7:0];
+            fetch_changed = in_exec;
+        end else if (tbl_req) begin
+            next_fetch = tbl_addr;
+            fetch_changed = !tbl_bad;
         end else begin
             next_fetch = next_pc[7:0];
             fetch_changed = 1'b1;
@@ -181,14 +207,17 @@ module ppe_engine (
                     {fetch_changed, next_fetch} = {target_changed, target_pc};
                 I_CALL: {fetch_changed, next_fetch} = {target_changed, target_pc};
                 I_RET: {fetch_changed, next_fetch} = {return_changed, return_pc};
-                I_BRPIN: if (sampled[wait_lane] == wait_level)
+                I_BRPIN: if ((!isolated || !imm[8]) && sampled[wait_lane] == wait_level)
                     {fetch_changed, next_fetch} = {target_changed, target_pc};
                 default: ;
             endcase
         end
     end
     wire launch = (group_start || (cmd_valid && cmd == C_START)) && !running && !fault;
-    wire memory_enable = rst_n && (append_ok || launch || (running && fetch_changed));
+    // No upper-half read by speculative fetches, an invalid PC, or a return word.
+    wire data_read = tbl_req && in_exec && !guard_hit && !returning && !host_action;
+    wire read_allowed = !isolated || !next_fetch[7] || data_read;
+    wire memory_enable = rst_n && (append_ok || launch || (running && fetch_changed && read_allowed));
     wire [7:0] memory_addr = append_ok ? length[7:0] : next_fetch;
 `ifdef PPE_PORTABLE_RAM
     // FPGA/formal substitute implements the vendor model's one-edge read.
@@ -243,6 +272,7 @@ module ppe_engine (
 
     task stop_fault;
         begin
+            guard_en <= 0; tbl_op <= 0;
             running <= 1'b0;
             done <= 1'b0;
             fault <= 1'b1;
@@ -256,6 +286,8 @@ module ppe_engine (
         // Housekeeping is one full clock after release; no host/ISA latency.
         if (!running) drive_value <= 0;
         if (!rst_n || clearing || parking || selecting) begin
+            guard_en <= 0; guard_level <= 0; guard_lane <= 0; guard_pc <= 0; tbl_op <= 0;
+            if (!rst_n || clearing) profile <= 0;
             // Reset/CLEAR invalidate storage. PARK and valid WINDOW retain it.
             if (!rst_n || clearing) begin
                 length <= 0;
@@ -292,6 +324,7 @@ module ppe_engine (
         end else if (!fault) begin
             if (request) stop_requested <= 1;
             if (group_start) begin
+                guard_en <= 0; guard_level <= 0; guard_lane <= 0; guard_pc <= 0; tbl_op <= 0;
                 // The group controller has checked every member at once.
                 pc <= {1'b0,base};
                 link_valid <= 0;
@@ -319,6 +352,7 @@ module ppe_engine (
                         C_SEAL: if (length != 0 && arg == upload_crc) begin
                             sealed <= 1;
                         end else begin
+                            profile <= 0;
                             // Invalidate on mismatched checksum. A later PARK
                             // may clear the fault but cannot start this image.
                             length <= 0;
@@ -329,12 +363,17 @@ module ppe_engine (
                             upload_crc <= 16'hffff;
                             stop_fault();
                         end
+                        4'he: if (ENHANCED != 0 && arg == 16'hb601 && sealed &&
+                                   length == 9'd256 && !last[7] && !base[7])
+                            profile <= 1;
+                        else stop_fault();
                         C_CONFIG: begin
                             open_drain <= arg[3:0];
                             filter_enable <= arg[7:4];
                         end
                         C_DATA: staged_tx <= arg[7:0];
                         C_START: if (length != 0 && arg == {7'd0, length}) begin
+                            guard_en <= 0; guard_level <= 0; guard_lane <= 0; guard_pc <= 0; tbl_op <= 0;
                             pc <= {1'b0, base};
                             link_valid <= 0;
                             elapsed <= 0;
@@ -354,13 +393,37 @@ module ppe_engine (
                     endcase
                 end
             end else if (running) begin
-                if (pc >= length || pc < {1'b0, base} || pc > {1'b0, last})
+                if (!returning && !in_exec)
                     stop_fault();
+                else if (guard_hit) begin
+                    pc <= {1'b0,guard_pc};
+                    elapsed <= 0;
+                    guard_en <= 0;
+                    tbl_op <= 0;
+                end
+
+                else if (returning) begin
+                    tbl_op <= 0;
+                    if (!in_exec) stop_fault();
+                    else begin
+                        tx <= insn[7:0];
+                        equal <= insn[8];
+                    end
+                end
+                else if (tbl_req) begin
+                    if (tbl_bad) stop_fault();
+                    else begin
+                        pc <= next_pc;
+                        elapsed <= 0;
+                        tbl_op <= 1;
+                    end
+                end
                 else begin
                     pc <= next_pc;
                     elapsed <= 0;
                     case (op)
                         I_END: if (imm == 0) begin
+                            guard_en <= 0; tbl_op <= 0;
                             running <= 0;
                             stop_requested <= 0;
                             done <= 1;
@@ -435,8 +498,14 @@ module ppe_engine (
                             pc <= {1'b0, return_pc};
                             link_valid <= 0;
                         end
-                        I_BRPIN: if (imm[8] != 0 || bad_target)
+                        I_BRPIN: if (bad_target || (imm[8] && !isolated))
                             stop_fault();
+                        else if (imm[8]) begin
+                            guard_en <= 1;
+                            guard_lane <= wait_lane;
+                            guard_level <= wait_level;
+                            guard_pc <= target_pc;
+                        end
                         else if (sampled[wait_lane] == wait_level)
                             pc <= {1'b0, target_pc};
                         // E000 is explicit failure. E001 is a cooperative stop point.
@@ -444,6 +513,7 @@ module ppe_engine (
                             // A program places CHECKPOINT after it has finished
                             // STOP, idle symbols or another protocol boundary.
                             if (stop_requested || request) begin
+                                guard_en <= 0; tbl_op <= 0;
                                 running <= 0;
                                 done <= 1;
                                 stop_requested <= 0;
@@ -475,6 +545,7 @@ module ppe_engine (
                                     {x,y} <= inbox_valid ? inbox : 16'b0;
                                 end
                                 8: ; // PUBLISH
+                                10: if (isolated) guard_en <= 0; else stop_fault();
                                 20, 21, 22, 23: equal <= inbox_fresh;
                                 9: equal <= rx == x;
                                 default: stop_fault();

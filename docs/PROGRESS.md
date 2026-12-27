@@ -1,5 +1,13 @@
 # Engineering progress
 
+### 2026-12-27 — Main integration of 2+2 B601 from V9.3 ABC
+
+The owner requested integration and a new hosted Tiny Tapeout GDS run. Baseline cc316b64d2b71048ace906a7afad8c0a56368976, [design and local results](B601.md), [physical plan](../physical22/README.md). The prior 2+2 physical experiments included a coarse layout with off-grid hotspots, a fine layout with detours and slew/capacitance failures, and a further repair with 1.246 fF excess capacitance. The final two-driver correction passed the three electrical views. It remains sensitive to changes in parasitics. Use the actual hosted artifacts to evaluate reproducibility before treating any local margin as a hosted result.
+
+Ran make -C test check-b601-image, make GATES=no and make GATES=yes in separate test directories, and python -m cocotb_tools.check_results results.xml for each simulation. Eight tests passed in RTL and on the local rfinal functional netlist, including b601_pair. The new case rejected 0, 1, 3 and 4 enhanced engines in separate controls. Both archived MAC pin digests matched in python3 -IB test/smoke.py. The controller handover test python3 -IB check.py passed the two campaigns on the integrated RTL. The archived TT tool generated the expected merged configuration. A private LibreLane replay of Project.Isolate reproduced the original calibrated DEF and ODB. The three incremental global route checks were legal. The final detailed route replay matched the prior final placement, database and gate netlist. Checked the reference with python3 -IB physical22/check.py on the local final folder.
+
+AI implemented and tested the integration, prepared the local analysis and recorded risk boundaries. The owner selected the candidate. Independent technical review is pending. The original workflow files are retained. Hosted test, GDS, precheck, gate and viewer outcomes belong to the exact push run. No physical submission or silicon qualification is claimed.
+
 > Historical planning record from 2 December 2026. For the merged design see [V9](V9.md), the [programming guide](Programming.md) and the [engine ISA](Engine.md).
 
 ## Initialization · 2026-12-02
