@@ -35,15 +35,36 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
  wire io=a[31:8]==24'h40;
  wire [2:0] lane=a[4:2];
  wire [31:0] result;
+ wire [N-1:0] command_hit[0:1];
  genvar i;
  generate for(i=0;i<2;i=i+1) begin: core
   if(i<CPUS) begin
+   // Mirror the PicoRV32 request register enables. Hold the tag through
+   // stalls and traps. Reads and partial stores replace it with zero.
+   // Only issue on the selected registered request can cause effects.
+   wire la_read,la_write;
+   wire [31:0] la_addr;
+   wire [3:0] la_wstrb;
+   wire capture_target=!trap[i] && (la_read || la_write);
+   wire word_write=la_write && !la_read && (&la_wstrb);
+   reg [N-1:0] commands;
+   integer k;
+   always @(posedge clk) begin
+    if(!live) commands<=0;
+    else if(capture_target)
+     for(k=0;k<N;k=k+1)
+      commands[k]<=word_write && la_addr==32'h4080+4*k;
+   end
+   assign command_hit[i]=commands;
    picorv32 #(.ENABLE_COUNTERS(0),.ENABLE_COUNTERS64(0)) cpu(
     .clk(clk),.resetn(live),.trap(trap[i]),.mem_valid(valid[i]),
+    .mem_la_read(la_read),.mem_la_write(la_write),
+    .mem_la_addr(la_addr),.mem_la_wstrb(la_wstrb),
     .mem_ready(ack[i]),.mem_addr(addr[i]),.mem_wdata(wd[i]),
     .mem_wstrb(be[i]),.mem_rdata(result),.irq(32'b0),
     .pcpi_wr(1'b0),.pcpi_rd(32'b0),.pcpi_wait(1'b0),.pcpi_ready(1'b0));
   end else begin
+   assign command_hit[i]=0;
    assign valid[i]=0; assign trap[i]=0; assign addr[i]=0; assign wd[i]=0; assign be[i]=0;
   end
  end endgenerate
@@ -94,14 +115,14 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
    .enabled(leased),.stream(stream_mode),.guard(quiet),.rejected(deny));
  assign remapped_uo=pout[7:0];
  wire owner = CPUS==1 || lane[0]==pick1;
- wire cmd=issue && io && a[7:5]==4 && (&strb) && lane<N && owner && !stream_mode && !quiet;
+ wire [N-1:0] targets=issue && owner && !stream_mode && !quiet ? command_hit[pick1] : 0;
  // Group operations are one-shot word writes. A masked group must
  // own an engine lease. Any intervening member command disarms it.
  wire arm=issue && a==32'h4028 && (&strb);
  wire fire=issue && a==32'h402c && (&strb);
  wire [3:0] member_ready;
  wire [3:0] launches, armed;
- wire [3:0] addressed=cmd ? (4'b1 << lane[1:0]) : 4'b0;
+ wire [3:0] addressed=targets;
  wire group_error;
  group_control group(.clk(clk),.live(live),.available(leased && !quiet && !stream_mode && !deny),
     .cancel(control || config_map),.addressed(addressed),.ready(member_ready),
@@ -155,7 +176,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
    assign member_ready[i]=fs[7] && !active[i] && !fault[i];
    ppe_engine p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
     .inbox_fresh(reader_fresh[i]),.inbox_sel(selector[2*i+:2]),.snapshot(snapshot[i]),
-    .publish(publish[i]),.publication(pub_data[16*i+:16]),.clk(clk),.rst_n(live),.cmd_valid(cmd && lane==i),
+    .publish(publish[i]),.publication(pub_data[16*i+:16]),.clk(clk),.rst_n(live),.cmd_valid(targets[i]),
     .cmd(d[19:16]),.arg(d[15:0]),.pin_in(leased ? {4'hf,inputs[4*i+:4]} : wide[i%2] ? {4'hf,bank_pins} : rotated[7:0]),
     .pin_out(po),.pin_oe(pe),.result(res),.running(active[i]),.done(done[i]),
     .fault(fault[i]),.fifo_status(fs),.fifo_head(fh));

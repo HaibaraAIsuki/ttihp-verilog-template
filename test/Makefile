@@ -1,4 +1,4 @@
-# V9.2 keeps the C+ source list. RTL and gate tests exercise short RX prefixes.
+# V9.3 retains the C+ source list and short-prefix RTL and gate tests.
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 

@@ -154,27 +154,40 @@ module ppe_engine (
     // output while disabled. No read is necessary for a held instruction
     // or a taken branch to its own address. A START always primes the port,
     // including a restart at the same address after writes or a prior fault.
+    // Select the enable alongside the address. Sequential advance always
+    // changes the low byte, even at 0xff. Only taken branches and RET
+    // need comparisons, which can run before the address mux.
+    wire target_changed = target_pc != pc[7:0];
+    wire return_changed = return_pc != pc[7:0];
+    reg fetch_changed;
     reg [7:0] next_fetch;
     always @* begin
-        if (!running)
+        if (!running) begin
             next_fetch = base;
-        else begin
+            fetch_changed = 1'b0;
+        end else begin
             next_fetch = next_pc[7:0];
+            fetch_changed = 1'b1;
             case (op)
-                I_DELAY: if (elapsed != imm) next_fetch = pc[7:0];
-                I_WAIT: if (sampled[wait_lane] != wait_level) next_fetch = pc[7:0];
-                I_QUEUE: if (!queue_ready) next_fetch = pc[7:0];
-                I_LOOP: if (count != 1) next_fetch = target_pc;
-                I_JUMP: if (!imm[8] || equal) next_fetch = target_pc;
-                I_CALL: next_fetch = target_pc;
-                I_RET: next_fetch = return_pc;
-                I_BRPIN: if (sampled[wait_lane] == wait_level) next_fetch = target_pc;
+                I_DELAY: if (elapsed != imm)
+                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
+                I_WAIT: if (sampled[wait_lane] != wait_level)
+                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
+                I_QUEUE: if (!queue_ready)
+                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
+                I_LOOP: if (count != 1)
+                    {fetch_changed, next_fetch} = {target_changed, target_pc};
+                I_JUMP: if (!imm[8] || equal)
+                    {fetch_changed, next_fetch} = {target_changed, target_pc};
+                I_CALL: {fetch_changed, next_fetch} = {target_changed, target_pc};
+                I_RET: {fetch_changed, next_fetch} = {return_changed, return_pc};
+                I_BRPIN: if (sampled[wait_lane] == wait_level)
+                    {fetch_changed, next_fetch} = {target_changed, target_pc};
                 default: ;
             endcase
         end
     end
     wire launch = (group_start || (cmd_valid && cmd == C_START)) && !running && !fault;
-    wire fetch_changed = next_fetch != pc[7:0];
     wire memory_enable = rst_n && (append_ok || launch || (running && fetch_changed));
     wire [7:0] memory_addr = append_ok ? length[7:0] : next_fetch;
 `ifdef PPE_PORTABLE_RAM

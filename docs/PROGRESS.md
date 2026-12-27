@@ -95,3 +95,11 @@ Local trials resumed from the same placement before the first changed repair ste
 The selected trial retained the original placement target. It used a 3.8 ns global-routing repair target plus placement of 23 existing buffers on ten output chains. The buffer move alone preserved the post-isolation netlist. Local routed results were +2.417393 ns worst setup, +0.088105 ns worst hold and 523,897 µm² of standard cells. The electrical checks passed. A Yosys SAT comparison against the V9.2 routed design found equal digital functions for the top outputs and every input of 3,023 flip-flops and six SRAMs, given identical inputs and arbitrary shared state outputs. A negative control forcing a pad enable low failed as intended. Timing, analog behavior and internal SRAM behavior are outside that Boolean comparison. The branch push runs a fresh full flow. Use the GitHub checks for the exact commit when assessing hosted results.
 
 AI assisted with path analysis, physical experiments, verification scripts and this record. Owner review of the optimization is pending.
+
+### 2026-12-27 — V9.3 A+B+C
+
+Started a separate worktree from 8e3a8f66043337175d456f6d170028d4cef9f36b. Restored src/owned.v from 46ecc40a, src/ppe_engine.v from 03bda790 and src/mac.v from 45f7b94d. The V9.2 router and the original ARM/FIRE comparisons are preserved. The existing main interface and clock budgets remain unchanged. Reference input hashes follow the updated source. Digital golden observations are unchanged.
+
+Run python3 -IB test/smoke.py, make -B in test, python -m cocotb_tools.check_results results.xml there, and [the ABC comparison suite](V93.md#verification). The branch and main builds should use the same tested Git object. AI prepared the RTL and tests. Hardware operation at a higher frequency requires independent evaluation.
+
+The first functional run passed the two archived MAC traces, seven cocotb cases, launch checks, A+B+C suite and all five deliberate faults. The mailbox proof initially tried to execute the run directory because the shell exported ABC. Removing that variable restored the solver. The unmodified mailbox proof and covers passed. With seeds 930026 and 930027, the CPU comparison matched 624 MMIO transactions and 119,564 pin-edge samples. These checks cover digital behavior under the stated assumptions.

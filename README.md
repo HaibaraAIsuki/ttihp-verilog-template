@@ -1,4 +1,6 @@
-# PPE-1 V9.2 protocol engine
+# PPE-1 V9.3 protocol engine
+
+V9.3 combines three cycle-preserving changes to command dispatch, instruction fetch and Ethernet transmission. The board profile remains at 50 MHz. See [the V9.3 changes and verification instructions](docs/V93.md).
 
 V9.2 accepts a bounded reduction in the digital receive preamble at both MAC rates. The MAC locates the delimiter, preserves the prefix as received and checks frame length and CRC from the destination address. A host must find the delimiter before packing bytes. See [the receive contract](docs/Programming.md#streaming-and-digital-rmii) and [the public-pin regression](test/test.py).
 
