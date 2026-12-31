@@ -1,24 +1,19 @@
-# PPE-1 · Two enhanced engines and two ordinary engines
+# PPE-1 B601 full75c physical trial
 
-The hosted flow starts from Verilog. The standard project configuration keeps the 8 × 4 IHP SG13CMOS5L tile boundary, SRAM placement and 20 ns clock. These files supply placement constraints and local modifications to the standard LibreLane Classic flow. No previous database, timing result or layout is an input.
+This branch runs the [Tiny Tapeout GDS workflow](../.github/workflows/gds.yaml) from the B601 RTL with updated SRAM coordinates, cell placement, buffer sizing and routing inputs. The tile outline, user pins and 20 ns clock are unchanged. The flow requires no previous layout or checkpoint.
 
-## Sequence
+The [flow configuration](../src/config.json) inserts the [project steps](../librelane_plugin_ppe.py) into LibreLane Classic. Project.SetupCTS and Project.SetupGRT apply timing repairs. Project.Isolate checks the mapped cells and sites before it applies the physical plans. Project.Electrical checks extracted timing, fanout, slew and capacitance at three corners. A change to the netlist, tools or floorplan can invalidate the placement plans. Investigate any anchor mismatch before reusing them.
 
-1. The existing Project.Isolate step retains its original SRAM isolation and long-branch splitting. It combines eligible static RESET_B tie-high sources by proximity with at most three sinks per driver and a 24 µm center-to-center Manhattan radius. It places 430 additional non-inverting delay cells from hold.json at register D or SRAM isolation A inputs, then distributes surplus logic into nearby free sites.
-2. Ordinary detailed routing and post-route antenna repair produce a fresh routed database. The three refinement steps apply rfine.tcl, rbound.tcl and rfinal.tcl in order. The plans contain 1,141, 17 and 2 edits respectively. They are incremental and some cells move more than once.
-3. Each edit checks the instance, cell type and prior coordinates. The Tcl removes existing wires only for incident signal nets, verifies legal placement, and reruns incremental global routing. The installed detailed routing deck runs in full, followed each time by the original post-route antenna repair. Every new step is registered under its own project ID. The standard downstream routing checks, extraction, timing, project electrical checks, stream-out, XOR and LVS remain active.
-4. Use the normal GDS workflow and its separate precheck and gate-level test jobs. Search by step name when reviewing logs. The added steps change the later numeric indices.
+## Local reference
 
-## Requalification
+Local full75c reached 56.259% mean active standard-cell occupancy. Peak occupancy in sliding 100 µm squares was 61.202% with at least 5,000 µm² of legal row area and 53.440% with less positive row area. The denominator is legal row area. The numerator excludes filler and decap cells. Across 33 local timing samples at 50 MHz with 45–55% high time, the minimum setup and hold slacks were 2.089159 ns and 131.908 ps.
 
-The ordered moves were measured on this specific 2+2 implementation. A new netlist, tool version, PDK, thread count or floorplan can invalidate them. Do not disable the anchor checks. Recalculate the plans on matched checkpoints when an anchor changes. Retain the external timing budget. Check density over legal row area and exclude filler and decap cells. The research limits are 80% for 100 µm square windows with at least 5,000 µm² of legal row area and 85% for smaller nonzero legal areas.
+## Hosted verification
 
-For a local run or an extracted GDS_logs artifact, run the following read-only comparison from the project root using Python 3.10 or later. Pass the actual final directory if the artifact was extracted elsewhere.
+Check the GDS, precheck and gate-level jobs for this branch's commit. Compare the extracted final directory from the matching hosted artifact with the local reference.
 
 ~~~sh
 python3 -B physical22/check.py runs/wokwi/final
 ~~~
 
-This optional comparison reports differences against the local rfinal reference. It strips only GDS timestamp fields and SPEF date lines. Review any changed files and repeat the physical measurements before quoting the reference results. The comparison does not replace the hosted precheck, gate tests, independent timing replay, continuous window check or power-up validation. The nominal 50 MHz duty study used 45–55% high time and nominal extracted parasitics. Its 2.010768 ns minimum setup at 55% is sensitive to RC changes. In a separate hypothetical test, increasing every line resistance and capacitance by 2% reduced this to 1.989916 ns. Shared constant drivers can propagate a forced low pulse to multiple registers. Keep the normal reset and image loading sequence after the supply and clock stabilize.
-
-AI prepared the placement plans, integration and local comparison. Independent human signoff is pending.
+Adjust the directory to the artifact location. The comparison ignores GDS timestamps and SPEF date lines. If the views differ, repeat the measurements for the hosted implementation. The comparison alone cannot establish hardware behavior. Independent human review remains pending.

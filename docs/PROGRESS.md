@@ -1,5 +1,13 @@
 # Engineering progress
 
+### 2026-12-31 — B601 full75c hosted GDS trial
+
+The owner requested a separate GitHub Actions build of [full75c](../physical22/README.md) based on dfb5fd8fce32ade8bfa47c5986baa6f68d4ccb90. AI prepared the physical changes, compared the local evidence and assembled the branch. Independent human review and hosted results remain pending. This trial leaves RTL, tests, pin allocation and the official workflows unchanged.
+
+The local run used `bash scripts/trialrun.sh full75c scripts/front70.py full75c t75c 64 --continue` and `CHECK_PAIR=1 bash scripts/assess2.sh full75c core` in the experiment workspace. Routing DRC, LVS, antenna and electrical errors were zero. All 10 local prechecks and 8 gate tests passed. The final DEF SHA-256 was `9d9575842430cd7d960d478c7b24de1881612dd15f1950f5d17327069494a577`.
+
+Checked the 81 packaged project inputs against the run manifest before updating the offline comparison and notes. Ran `python3 -IB physical22/check.py runs/wokwi/final` on the local output, `sha256sum --quiet -c MANIFEST.sha256` and `sha256sum --quiet -c SHA256SUMS` on the staged tree. Confirm the hosted output independently before using the local figures for that build.
+
 ### 2026-12-27 — Main integration of 2+2 B601 from V9.3 ABC
 
 The owner requested integration and a new hosted Tiny Tapeout GDS run. Baseline cc316b64d2b71048ace906a7afad8c0a56368976, [design and local results](B601.md), [physical plan](../physical22/README.md). The prior 2+2 physical experiments included a coarse layout with off-grid hotspots, a fine layout with detours and slew/capacitance failures, and a further repair with 1.246 fF excess capacitance. The final two-driver correction passed the three electrical views. It remains sensitive to changes in parasitics. Use the actual hosted artifacts to evaluate reproducibility before treating any local margin as a hosted result.
