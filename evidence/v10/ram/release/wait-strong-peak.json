@@ -1,0 +1,76 @@
+{
+  "layout": "release",
+  "tag": "idle/strong-peak-8",
+  "vcd": "488c2aa62b92040ac022ba5a14aac2221c22244a6b22ca2ffef679b059a75a17",
+  "inputs": "9e5d8fd55f9c8fa682dda5250ca025eaa03504f7dd6cff4eba8a923640944fcf",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "67a62429c7ce7f0160ad59a26129d08226bfcf3f658a6ba6a3db328bdeb50307",
+  "counts": {
+    "program": {
+      "read": 3580,
+      "write": 0,
+      "enabled": 3580,
+      "distinct": 9
+    },
+    "scratch": {
+      "read": 0,
+      "write": 0,
+      "enabled": 0,
+      "distinct": 0
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 39872,
+      "write": 0,
+      "enabled": 39872,
+      "distinct": 127
+    },
+    "PPE3": {
+      "read": 39872,
+      "write": 0,
+      "enabled": 39872,
+      "distinct": 127
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0002047806629,
+      "scratch": 1.641092422e-05,
+      "PPE0": 0.0002759292838,
+      "PPE1": 0.0002759292838,
+      "PPE2": 0.0006158916513,
+      "PPE3": 0.0006158916513
+    },
+    "slow": {
+      "program": 0.0001632253552,
+      "scratch": 2.028715971e-05,
+      "PPE0": 0.0002317040344,
+      "PPE1": 0.0002317040344,
+      "PPE2": 0.0005151815712,
+      "PPE3": 0.0005151815712
+    },
+    "fast": {
+      "program": 0.0002645698551,
+      "scratch": 2.254867832e-05,
+      "PPE0": 0.0003572676505,
+      "PPE1": 0.0003572676505,
+      "PPE2": 0.0007951230509,
+      "PPE3": 0.0007951230509
+    }
+  }
+}

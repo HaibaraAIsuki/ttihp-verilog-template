@@ -1,0 +1,40 @@
+{
+  "asynchronous_reset_sinks": 2,
+  "buffers_including_clock_and_loads": 5163,
+  "clock_buffer_or_inverter_count": 501,
+  "clock_depth_histogram": {
+    "6": 3038,
+    "7": 24
+  },
+  "clock_sinks": {
+    "falling": 24,
+    "rising": 3038
+  },
+  "components": 86888,
+  "def_sha256": "9d9575842430cd7d960d478c7b24de1881612dd15f1950f5d17327069494a577",
+  "delay_cells": 3365,
+  "flip_flops": 3056,
+  "functional_fanout_histogram": {
+    "1": 26727,
+    "2": 3777,
+    "3": 3420,
+    "4": 1296,
+    "5": 1062,
+    "6": 942,
+    "7": 945,
+    "8": 2033
+  },
+  "functional_max_fanout": 8,
+  "inputs": 19,
+  "longest_reset_manhattan_um": 16.08,
+  "outputs": 24,
+  "protection_diodes": 79,
+  "rams": 6,
+  "reset_ties_by_loads": {
+    "1": 124,
+    "2": 346,
+    "3": 746
+  },
+  "signal_nets": 40202,
+  "tied_reset_sinks": 3054
+}

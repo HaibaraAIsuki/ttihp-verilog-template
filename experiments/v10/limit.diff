@@ -1,0 +1,58 @@
+--- ppe_engine.v
++++ ppe_engine.v
+@@ -181,17 +181,38 @@
+-    // Decode the destination in parallel with the sequential increment,
+-    // target comparisons and stall tests. The previous SRAM word is held
+-    // while a wait, delay, queue or self-branch remains in the same slot.
+-    wire stalled = (op == I_DELAY && elapsed != imm) ||
+-                   (op == I_WAIT && sampled[wait_lane] != wait_level) ||
+-                   (op == I_QUEUE && !queue_ready);
+-    wire branch = (op == I_LOOP && count != 1) ||
+-                  (op == I_JUMP && (!imm[8] || equal)) || op == I_CALL ||
+-                  (op == I_BRPIN && (!isolated || !imm[8]) && sampled[wait_lane] == wait_level);
+-    wire [7:0] regular_addr = branch ? target_pc :
+-                              op == I_RET ? return_pc : next_pc[7:0];
+-    wire regular_read = !stalled && (!branch || target_changed) &&
+-                        (op != I_RET || return_changed);
+-    wire [7:0] next_fetch = !running ? base : guard_hit ? guard_pc :
+-                           returning ? pc[7:0] : tbl_req ? tbl_addr : regular_addr;
+-    wire fetch_changed = guard_hit || (returning ? in_exec :
+-                           tbl_req ? !tbl_bad : regular_read);
++    reg fetch_changed;
++    reg [7:0] next_fetch;
++    always @* begin
++        if (!running) begin
++            next_fetch = base;
++            fetch_changed = 1'b0;
++        end else if (guard_hit) begin
++            next_fetch = guard_pc;
++            fetch_changed = 1'b1; // also refetch if returning a table word
++
++        end else if (returning) begin
++            next_fetch = pc[7:0];
++            fetch_changed = in_exec;
++        end else if (tbl_req) begin
++            next_fetch = tbl_addr;
++            fetch_changed = !tbl_bad;
++        end else begin
++            next_fetch = next_pc[7:0];
++            fetch_changed = 1'b1;
++            case (op)
++                I_DELAY: if (elapsed != imm)
++                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
++                I_WAIT: if (sampled[wait_lane] != wait_level)
++                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
++                I_QUEUE: if (!queue_ready)
++                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
++                I_LOOP: if (count != 1)
++                    {fetch_changed, next_fetch} = {target_changed, target_pc};
++                I_JUMP: if (!imm[8] || equal)
++                    {fetch_changed, next_fetch} = {target_changed, target_pc};
++                I_CALL: {fetch_changed, next_fetch} = {target_changed, target_pc};
++                I_RET: {fetch_changed, next_fetch} = {return_changed, return_pc};
++                I_BRPIN: if ((!isolated || !imm[8]) && sampled[wait_lane] == wait_level)
++                    {fetch_changed, next_fetch} = {target_changed, target_pc};
++                default: ;
++            endcase
++        end
++    end

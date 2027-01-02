@@ -1,0 +1,76 @@
+{
+  "layout": "selected",
+  "tag": "idle/matched-peak-8",
+  "vcd": "a852a8889d131232aa842cfb9ad792a01b030b45e9271f68690d7afadea9203f",
+  "inputs": "fe5f66ba641e9ca6da39f665235d28b920aaef601bff829d55a7064960b5c7c7",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "21257d1e2feca5b5e65a592a93ac2abfe2aa6862e8b849b4fa80978da4c29fed",
+  "counts": {
+    "program": {
+      "read": 3580,
+      "write": 0,
+      "enabled": 3580,
+      "distinct": 9
+    },
+    "scratch": {
+      "read": 0,
+      "write": 0,
+      "enabled": 0,
+      "distinct": 0
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    },
+    "PPE3": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0002047631424,
+      "scratch": 1.6398355e-05,
+      "PPE0": 0.0002759292838,
+      "PPE1": 0.0002759292838,
+      "PPE2": 0.0002759119088,
+      "PPE3": 0.0002759119088
+    },
+    "slow": {
+      "program": 0.0001631923224,
+      "scratch": 2.027106166e-05,
+      "PPE0": 0.0002317040344,
+      "PPE1": 0.0002317040344,
+      "PPE2": 0.0002316866594,
+      "PPE3": 0.0002316866594
+    },
+    "fast": {
+      "program": 0.0002644690394,
+      "scratch": 2.251889055e-05,
+      "PPE0": 0.0003572676505,
+      "PPE1": 0.0003572676505,
+      "PPE2": 0.000357245066,
+      "PPE3": 0.000357245066
+    }
+  }
+}

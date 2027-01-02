@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: Apache-2.0
+# Specialize the two ordinary engines for four fixed ROM addresses.
+# Stage the write latch in TX while idle and shift zero before opcode bits 7:1.
+# Test for low SCK on successive clocks near the expected response edge.
+# CS is checked between polling bursts. This increases the abort latency.
+LDX 0
+idle: DRIVE 8,0,0
+TX
+wait_cs: BRPIN 0,1,wait_cs
+SAMPLE 0,MSB
+COUNT 7
+opcode: BRPIN 0,1,idle
+BRPIN 1,0,opcode
+SAMPLE 2,MSB
+opcodef: BRPIN 0,1,idle
+BRPIN 1,1,opcodef
+LOOP opcode
+COUNT 8
+CMP 2
+BEQ status_last
+lastop: BRPIN 0,1,idle
+BRPIN 1,0,lastop
+SAMPLE 2,MSB
+CMP 3
+BEQ read
+CMP 6
+BEQ enable
+CMP 4
+BEQ disable
+ignore: BRPIN 0,0,ignore
+JUMP idle
+# Reject an extra clock on either write-latch instruction.
+enable: BRPIN 0,1,idle
+BRPIN 1,1,enable
+enable_after: BRPIN 1,1,ignore
+BRPIN 0,0,enable_after
+LDX 2
+JUMP idle
+disable: BRPIN 0,1,idle
+BRPIN 1,1,disable
+disable_after: BRPIN 1,1,ignore
+BRPIN 0,0,disable_after
+LDX 0
+JUMP idle
+read: BRPIN 0,1,idle
+BRPIN 1,1,read
+upper: BRPIN 0,1,idle
+BRPIN 1,0,upper
+SAMPLE 2,MSB
+upperf: BRPIN 0,1,idle
+BRPIN 1,1,upperf
+LOOP upper
+CMP 0
+BEQ address
+JUMP ignore
+address:
+COUNT 6
+lower: BRPIN 0,1,idle
+BRPIN 1,0,lower
+SAMPLE 2,MSB
+lowerf: BRPIN 0,1,idle
+BRPIN 1,1,lowerf
+LOOP lower
+CMP 0
+BEQ pick2
+JUMP ignore
+# Decode the two low address bits before the first response bit.
+pick2: BRPIN 0,1,idle
+BRPIN 1,0,pick2
+BRPIN 2,1,upper2
+lower2: BRPIN 0,1,idle
+BRPIN 1,1,lower2
+JUMP pair01
+upper2: BRPIN 0,1,idle
+BRPIN 1,1,upper2
+JUMP pair23
+pair01: BRPIN 0,1,idle
+BRPIN 1,0,pair01
+BRPIN 2,1,a1
+TXIMM 85
+wf85: BRPIN 1,0,xwf85
+BRPIN 1,0,xwf85
+BRPIN 1,0,xwf85
+BRPIN 1,0,xwf85
+BRPIN 0,1,idle
+BRPIN 1,1,wf85
+xwf85: TXBIT 3,MSB
+JUMP rise0
+a1: TXIMM 170
+wf170: BRPIN 1,0,xwf170
+BRPIN 1,0,xwf170
+BRPIN 1,0,xwf170
+BRPIN 1,0,xwf170
+BRPIN 0,1,idle
+BRPIN 1,1,wf170
+xwf170: TXBIT 3,MSB
+JUMP rise0
+pair23: BRPIN 0,1,idle
+BRPIN 1,0,pair23
+BRPIN 2,1,a3
+TXIMM 0
+wf0: BRPIN 1,0,xwf0
+BRPIN 1,0,xwf0
+BRPIN 1,0,xwf0
+BRPIN 1,0,xwf0
+BRPIN 0,1,idle
+BRPIN 1,1,wf0
+xwf0: TXBIT 3,MSB
+JUMP rise0
+a3: TXIMM 255
+wf255: BRPIN 1,0,xwf255
+BRPIN 1,0,xwf255
+BRPIN 1,0,xwf255
+BRPIN 1,0,xwf255
+BRPIN 0,1,idle
+BRPIN 1,1,wf255
+xwf255: TXBIT 3,MSB
+JUMP rise0
+# Distinguish 0x05 from 0x04 using the final command bit.
+status_last: BRPIN 0,1,idle
+BRPIN 1,0,status_last
+BRPIN 2,1,status
+JUMP disable
+status:
+waitfall: BRPIN 1,0,xwaitfall
+BRPIN 1,0,xwaitfall
+BRPIN 1,0,xwaitfall
+BRPIN 1,0,xwaitfall
+BRPIN 1,0,xwaitfall
+BRPIN 0,1,idle
+BRPIN 1,1,waitfall
+xwaitfall: TXBIT 3,MSB
+rise0: BRPIN 0,1,idle
+BRPIN 1,0,rise0
+fall0: BRPIN 0,1,idle
+BRPIN 1,0,xfall0
+BRPIN 1,0,xfall0
+BRPIN 1,0,xfall0
+BRPIN 1,0,xfall0
+BRPIN 1,0,xfall0
+BRPIN 0,1,idle
+BRPIN 1,1,fall0
+xfall0: TXBIT 3,MSB
+rise1: BRPIN 0,1,idle
+BRPIN 1,0,rise1
+fall1: BRPIN 0,1,idle
+BRPIN 1,0,xfall1
+BRPIN 1,0,xfall1
+BRPIN 1,0,xfall1
+BRPIN 1,0,xfall1
+BRPIN 1,0,xfall1
+BRPIN 0,1,idle
+BRPIN 1,1,fall1
+xfall1: TXBIT 3,MSB
+rise2: BRPIN 0,1,idle
+BRPIN 1,0,rise2
+fall2: BRPIN 0,1,idle
+BRPIN 1,0,xfall2
+BRPIN 1,0,xfall2
+BRPIN 1,0,xfall2
+BRPIN 1,0,xfall2
+BRPIN 1,0,xfall2
+BRPIN 0,1,idle
+BRPIN 1,1,fall2
+xfall2: TXBIT 3,MSB
+rise3: BRPIN 0,1,idle
+BRPIN 1,0,rise3
+fall3: BRPIN 0,1,idle
+BRPIN 1,0,xfall3
+BRPIN 1,0,xfall3
+BRPIN 1,0,xfall3
+BRPIN 1,0,xfall3
+BRPIN 1,0,xfall3
+BRPIN 0,1,idle
+BRPIN 1,1,fall3
+xfall3: TXBIT 3,MSB
+rise4: BRPIN 0,1,idle
+BRPIN 1,0,rise4
+fall4: BRPIN 0,1,idle
+BRPIN 1,0,xfall4
+BRPIN 1,0,xfall4
+BRPIN 1,0,xfall4
+BRPIN 1,0,xfall4
+BRPIN 1,0,xfall4
+BRPIN 0,1,idle
+BRPIN 1,1,fall4
+xfall4: TXBIT 3,MSB
+rise5: BRPIN 0,1,idle
+BRPIN 1,0,rise5
+fall5: BRPIN 0,1,idle
+BRPIN 1,0,xfall5
+BRPIN 1,0,xfall5
+BRPIN 1,0,xfall5
+BRPIN 1,0,xfall5
+BRPIN 1,0,xfall5
+BRPIN 0,1,idle
+BRPIN 1,1,fall5
+xfall5: TXBIT 3,MSB
+rise6: BRPIN 0,1,idle
+BRPIN 1,0,rise6
+fall6: BRPIN 0,1,idle
+BRPIN 1,0,xfall6
+BRPIN 1,0,xfall6
+BRPIN 1,0,xfall6
+BRPIN 1,0,xfall6
+BRPIN 1,0,xfall6
+BRPIN 0,1,idle
+BRPIN 1,1,fall6
+xfall6: TXBIT 3,MSB
+rise7: BRPIN 0,1,idle
+BRPIN 1,0,rise7
+fall7: BRPIN 0,1,idle
+BRPIN 1,1,fall7
+DRIVE 8,0,0
+JUMP ignore

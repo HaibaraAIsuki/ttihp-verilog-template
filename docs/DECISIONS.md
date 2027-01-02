@@ -41,3 +41,30 @@ The owner selected the A+B+C combination for testing and promotion to main after
 ### 2026-12-27 — Promote the B601 2+2 experimental design
 
 The owner requested promotion of the measured 2+2 implementation and a hosted GDS run on the personal main branch. Select PPE0 and PPE1 for opt-in B601 operation. Keep the two standard engines, four-engine pin contract, six SRAMs, clock rate and original reset and reload requirements. Include the physical refinements of rfinal. See [implementation and risks](B601.md). This approval covers the repository and hosted build. It does not authorize a manufacturing order or further changes to the architecture. Earlier drafts exploring V9.4, V9.5 and V10 retain their research status.
+
+### 2027-01-01 — Evaluate four enhanced PPEs on a V10 branch
+
+The owner requested a separate V10 implementation, correction of four defects, front-end and layout optimization, formal verification, GDS, FPGA testing and a comparison. The reference remains [2+2 at 31c4024](https://github.com/HaibaraAIsuki/ttihp-verilog-template/tree/31c4024ff537c6acdb2c0fb8d26d564d4a80f3fa). Preserve the reference branch and release tag. The new branch enables opt-in B601 on all four PPEs. Existing instructions, SRAM organization, ports and 50 MHz operating contract remain in place.
+
+The working candidate retains in-order retirement. AI evaluated pipeline options, optimized the load sequence and address selection, and fixed an additional jump-link side effect found during verification. See the [comparison](V10.md) and [proof boundaries](V10-verification.md). The owner has not yet accepted these implementation choices for promotion. Changing the processor organization, merging, releasing and submitting hardware remain separate decisions. Dates here use project-local time (UTC+8).
+
+### 2027-01-01 — Include the controller FENCE correction in V10
+
+The owner chose the second option after the additional counterexample.
+Change the hardware on the V10 branch and repeat formal verification, FPGA
+testing, physical optimization and the hosted GDS build. Retaining the
+prior hardware with an image filter would preserve the earlier physical
+results but leave arbitrary RV32 code exposed. FENCE now suppresses the
+writeback request for every value of rd, rs1, fm and the ordering masks.
+The instruction remains an in-order operation. No new opcode, privilege
+mode, SRAM, interface or pin is added. Keep the original 2+2 release intact.
+The subsequent arbitrary-wait check exposed a second effect on misaligned
+control transfers. Suppressing the link write alone allowed a fetch of
+the rounded address, which could change sticky MMIO diagnostics. The
+selected correction checks bit 1 of the existing next PC before both
+look-ahead and registered issue. This preserves the configured trap
+behavior and aligned path without adding a pipeline stage, a cache,
+an exception handler or a new ISA feature. The [mapping comparison](V10.md)
+includes an alternative expression and the FENCE-only control.
+
+Review of the new results and authorization to promote or submit are pending.

@@ -1,0 +1,143 @@
+{
+  "raw": {
+    "source": "17e4511d094573556beb80e7318b352fabaeecf574c6a1b6a54a91e7ac48d982",
+    "model": "9c593fc9b46b4664bd5116fad13e505b6e57eb7bfe1fb227327691771af3ae4a",
+    "script": "fc4fa01d0ddad09cddfa02514dac7af03c29013927b149db6ba722afb968b688",
+    "scene": "nom_typ_1p20V_25C",
+    "supply_V": 1.2,
+    "odb": "b21ced118d710d029e70214a1ba0d84f33ae33a175934fde86577af9d56319e4",
+    "tcl": "d41fd0055639a3e00280e5d9ae4ac9be49c80f17205cd6c7a00b989ff498a1cc",
+    "log": "82ec4ded01753f4e412e0fef65b685c91b265fe3801a6457f7e307fb2b70fc88",
+    "instances": 86888,
+    "clipped_W": {},
+    "load_factor": 1,
+    "total_W": 0.014294992597101973,
+    "rails": {
+      "VPWR": {
+        "csv": "6a21928ec6634d794eaffb4ec728eb781c80c40046c083d37d3fed975c7e9daf",
+        "printed_W": 0.0143,
+        "reverse32_W": 0.014293210580945015,
+        "node_avg_V": 0.000293,
+        "node_max_V": 0.00212
+      },
+      "VGND": {
+        "csv": "533324c8c7a43760310dcd998cca67f1616b12588edaf54259eb0a9c2e716742",
+        "printed_W": 0.0143,
+        "reverse32_W": 0.014293210580945015,
+        "node_avg_V": 6.82e-05,
+        "node_max_V": 0.000922
+      }
+    }
+  },
+  "zero": {
+    "source": "17e4511d094573556beb80e7318b352fabaeecf574c6a1b6a54a91e7ac48d982",
+    "model": "9c593fc9b46b4664bd5116fad13e505b6e57eb7bfe1fb227327691771af3ae4a",
+    "script": "fc4fa01d0ddad09cddfa02514dac7af03c29013927b149db6ba722afb968b688",
+    "scene": "nom_typ_1p20V_25C",
+    "supply_V": 1.2,
+    "odb": "b21ced118d710d029e70214a1ba0d84f33ae33a175934fde86577af9d56319e4",
+    "tcl": "e1e0db4c901e7f925a64a4cb0a444fcde0263db57d7bf936480002825c3eb039",
+    "log": "c8a77ebb68d9df1a5e98b214240863a1a303874a5ff7a7334eee9c2defc70272",
+    "instances": 86888,
+    "clipped_W": {},
+    "load_factor": 0,
+    "total_W": 0.0,
+    "rails": {
+      "VPWR": {
+        "csv": "52fb2f5991ca4b1a7de8b9690f0559fef506fb8dcb628fc1a3a97415cfb18a67",
+        "printed_W": 0.0,
+        "reverse32_W": 0.0,
+        "node_avg_V": 0.000169,
+        "node_max_V": 0.00153,
+        "spice": "2500ff8d81fd2860ce71f453face6c37e7760c02ebdda8310e2ae9a58308cfae"
+      },
+      "VGND": {
+        "csv": "cc527b5a8c64cfc22f8fddfdaec1928468649d583536f2b1a063ece03428ec54",
+        "printed_W": 0.0,
+        "reverse32_W": 0.0,
+        "node_avg_V": 3.63e-05,
+        "node_max_V": 0.00042,
+        "spice": "7539e613af37a80042263894df7583fd49da113c76c9c7da8ff34002a714a56e"
+      }
+    }
+  },
+  "solver": "2a40223c92767b3ec35ba651d520c74c62a583d8393deeb062903a00411dcc97",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "rails": {
+    "VPWR": {
+      "demand_A": 0.011912493830918311,
+      "source_A": 0.011912493830523908,
+      "kcl_A": 8.73844589353509e-15,
+      "node_max_V": 0.0005892825286978607,
+      "node_avg_V": 0.00012335755350465288,
+      "nodes": 415450,
+      "resistors": 553643,
+      "sources": 2491,
+      "terminals": 86894,
+      "duplicates": 220,
+      "background": {
+        "demand_A": 0.0158017216173869,
+        "source_A": 0.015801721616867152,
+        "kcl_A": 2.441688344567705e-14,
+        "node_max_V": 0.0015304201153583938,
+        "node_avg_V": 0.0001656405652393918
+      },
+      "delta_error_V": 9.966207151035995e-07,
+      "background_error_V": 5.665706320802377e-07,
+      "omitted_error_V": 0.0005899999999998684,
+      "terminal_max_V": 0.0005892825286978607
+    },
+    "VGND": {
+      "demand_A": 0.011912493830918311,
+      "source_A": 0.011912493830920379,
+      "kcl_A": 3.873176735932904e-16,
+      "node_max_V": 0.000502728087724451,
+      "node_avg_V": 3.2096711353597614e-05,
+      "nodes": 443253,
+      "resistors": 616937,
+      "sources": 9849,
+      "terminals": 86888,
+      "duplicates": 229,
+      "background": {
+        "demand_A": 0.0158021216173869,
+        "source_A": 0.01580212161738956,
+        "kcl_A": 4.961198936020658e-16,
+        "node_max_V": 0.0004197704888798597,
+        "node_avg_V": 3.644414099531304e-05
+      },
+      "delta_error_V": 9.962191321357381e-07,
+      "background_error_V": 5.150579384431643e-07,
+      "omitted_error_V": 0.0005020000000000001,
+      "terminal_max_V": 0.000502728087724451
+    }
+  },
+  "median_loss_V": 0.00013663443227439738,
+  "p99_loss_V": 0.000489747706798314,
+  "powered_loss_V": 0.0006523868866306878,
+  "powered_instance": "FILLER_59_966",
+  "worst_loss_V": 0.0006523868866306878,
+  "instance": "FILLER_59_966",
+  "VPWR": [
+    0.0003116042183834467,
+    "VDD",
+    "Metal1",
+    467.531,
+    227.396
+  ],
+  "VGND": [
+    0.00034078266824724116,
+    "VSS",
+    "Metal1",
+    467.508,
+    230.203
+  ],
+  "memories_V": {
+    "soc.engine\\[0\\].genblk1.p.sram": 0.0003313541557475768,
+    "soc.engine\\[1\\].genblk1.p.sram": 0.00032003722280618806,
+    "soc.engine\\[2\\].genblk1.p.sram": 0.0005250282067517679,
+    "soc.engine\\[3\\].genblk1.p.sram": 0.0005283334517798029,
+    "soc.genblk3.data0.genblk2.mb": 0.0002884586548270836,
+    "soc.program_ram.genblk1.mb": 0.0005893034699429308
+  }
+}

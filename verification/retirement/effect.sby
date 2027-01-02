@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+[tasks]
+alu
+shift
+ctrl
+data
+other
+misdirect
+goals
+mutate
+[options]
+goals: mode cover
+~goals: mode bmc
+mutate: expect fail
+depth 23
+[engines]
+smtbmc boolector
+[script]
+alu: read -sv -formal -DRISCV_FORMAL -DEFFECT -DALU cpu.v
+shift: read -sv -formal -DRISCV_FORMAL -DEFFECT -DSHIFT cpu.v
+ctrl: read -sv -formal -DRISCV_FORMAL -DEFFECT -DCONTROL cpu.v
+data: read -sv -formal -DRISCV_FORMAL -DEFFECT -DDATA cpu.v
+other: read -sv -formal -DRISCV_FORMAL -DEFFECT -DOTHER cpu.v
+misdirect: read -sv -formal -DRISCV_FORMAL -DEFFECT -DMISDIRECT cpu.v
+goals: read -sv -formal -DRISCV_FORMAL -DEFFECT -DGOALS cpu.v
+mutate: read -sv -formal -DRISCV_FORMAL -DEFFECT -DALU -DPICORV32_TESTBUG_002 cpu.v
+chparam -set ENABLE_COUNTERS 0 -set ENABLE_COUNTERS64 0 picorv32
+prep -top picorv32
+[files]
+cpu.v
+effect_check.vh
+model.vh
+contract.vh
+effect.vh
+goals.vh

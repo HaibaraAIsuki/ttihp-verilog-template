@@ -1,0 +1,18 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 42
+[engines]
+smtbmc boolector
+[script]
+read -formal -sv rx_observed.v
+prep -top mac_stream
+[files]
+checksum.vh
+rx.vh
+tx_fcs.vh
+rx_observed.v

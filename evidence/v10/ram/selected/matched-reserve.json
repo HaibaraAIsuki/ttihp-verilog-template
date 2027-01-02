@@ -1,0 +1,76 @@
+{
+  "layout": "selected",
+  "tag": "activity/matched-reserve",
+  "vcd": "74c3302fdd4a6776c91fc21a89acd0b76708a71841f0c34ffdf323cdb916ab2f",
+  "inputs": "94f93f99f4aa1656344dc8bb295a73263d3e465800d4176b4492882fbe1986bf",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "57257805466c9183fa4e70c85b47791a4ec62108d107efc3c3cfe498813c2b71",
+  "counts": {
+    "program": {
+      "read": 10048,
+      "write": 0,
+      "enabled": 10048,
+      "distinct": 8
+    },
+    "scratch": {
+      "read": 1256,
+      "write": 1256,
+      "enabled": 2512,
+      "distinct": 512
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    },
+    "PPE3": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0004774339614,
+      "scratch": 0.0001101621601,
+      "PPE0": 0.0002547604963,
+      "PPE1": 0.0002547604963,
+      "PPE2": 0.0002547444601,
+      "PPE3": 0.0002547444601
+    },
+    "slow": {
+      "program": 0.0003686142154,
+      "scratch": 9.456047701e-05,
+      "PPE0": 0.0002140722208,
+      "PPE1": 0.0002140722208,
+      "PPE2": 0.0002140562574,
+      "PPE3": 0.0002140562574
+    },
+    "fast": {
+      "program": 0.0006249681464,
+      "scratch": 0.0001457239268,
+      "PPE0": 0.0003299582168,
+      "PPE1": 0.0003299582168,
+      "PPE2": 0.0003299370874,
+      "PPE3": 0.0003299370874
+    }
+  }
+}

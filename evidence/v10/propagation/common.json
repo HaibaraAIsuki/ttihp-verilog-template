@@ -1,0 +1,86 @@
+{
+  "samples": 130327,
+  "boot": "2d79596e74371fd47fe2fe698b5d89d1dabedb2aca57391b0a46a23cfcceb275",
+  "bits": 8192,
+  "groups": 256,
+  "input": "1ef66eadd82ebee580e32e725dddc747b626e96f7b2c3bbeac0c694cc2ce3c6e",
+  "schedules": [
+    [
+      [
+        5,
+        4,
+        66
+      ],
+      [
+        5,
+        4,
+        66
+      ],
+      [
+        7,
+        4,
+        16
+      ],
+      [
+        7,
+        4,
+        16
+      ]
+    ],
+    [
+      [
+        6,
+        4,
+        65
+      ],
+      [
+        6,
+        4,
+        65
+      ],
+      [
+        7,
+        5,
+        16
+      ],
+      [
+        7,
+        5,
+        16
+      ]
+    ]
+  ],
+  "release": {
+    "rtl": {
+      "bb10.v": "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed",
+      "bb9.v": "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121",
+      "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+      "owned.v": "bcb11a56d8804634e7c606ffae03add5a1f59b9789fd4910b0863827d011cc62",
+      "picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+      "ppe_engine.v": "12b70bb59137eff3bedca19456e023cb83c7927a4685f6523a82044b432f31ad",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "router.v": "c371967c8bfdc9a7aa2325fa3a030ab6c428d6cd96033da972137e434f68e16a",
+      "sram_bb.v": "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9",
+      "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+      "tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e"
+    },
+    "vectors": "e5c70bb441209b48eccb8aedffd9b2722adc8e9a9ea0f694b203a37372a63742"
+  },
+  "v10": {
+    "rtl": {
+      "bb10.v": "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed",
+      "bb9.v": "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121",
+      "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+      "owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+      "picorv32.v": "36dc7336bfb3e30922ca5e85c0a1209dcdf0ef7318d6354f5f76dd5bddca271c",
+      "ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+      "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+      "router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+      "sram_bb.v": "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9",
+      "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+      "tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e"
+    },
+    "vectors": "19ff804601c56d15a56a1b7dd9c6562933e351f74955c93c31a7b892febc1472"
+  },
+  "released_high_pin_differences": 512
+}

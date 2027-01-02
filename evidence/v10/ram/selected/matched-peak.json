@@ -1,0 +1,76 @@
+{
+  "layout": "selected",
+  "tag": "activity/matched-peak",
+  "vcd": "d72b862c73f15ea655e2074e96e57306f09f359556aa109cab2503051dfdf46a",
+  "inputs": "0594331cefeaeb4fa7a4029d3271e07b5c815796ae3ca7bbda7d1c804fbee4ec",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "6ebd0f93baaa72cbf563dabad0b673d7808aa512a354819cd3776d6e831c7dc8",
+  "counts": {
+    "program": {
+      "read": 9228,
+      "write": 0,
+      "enabled": 9228,
+      "distinct": 8
+    },
+    "scratch": {
+      "read": 1154,
+      "write": 1154,
+      "enabled": 2308,
+      "distinct": 512
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    },
+    "PPE3": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0004773899855,
+      "scratch": 0.0001101933885,
+      "PPE0": 0.0002760344942,
+      "PPE1": 0.0002760344942,
+      "PPE2": 0.0002760171192,
+      "PPE3": 0.0002760171192
+    },
+    "slow": {
+      "program": 0.0003685828997,
+      "scratch": 9.458533896e-05,
+      "PPE0": 0.0002317797771,
+      "PPE1": 0.0002317797771,
+      "PPE2": 0.0002317624021,
+      "PPE3": 0.0002317624021
+    },
+    "fast": {
+      "program": 0.0006249190192,
+      "scratch": 0.0001457652397,
+      "PPE0": 0.0003574768198,
+      "PPE1": 0.0003574768198,
+      "PPE2": 0.0003574542352,
+      "PPE3": 0.0003574542352
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Assign only the monitor inputs after flatten. Do not replace any driver.
+hierarchy -check -top board
+proc
+flatten
+cd board
+connect -nounset -set mon_issue dut.soc.issue
+connect -nounset -set mon_addr dut.soc.a
+connect -nounset -set mon_wstrb dut.soc.strb
+connect -nounset -set mon_wide dut.soc.wide
+connect -nounset -set mon_fault dut.soc.fault
+connect -nounset -set mon_snap dut.soc.snapshot
+connect -nounset -set mon_valid dut.soc.reader_valid
+connect -nounset -set mon_fresh dut.soc.reader_fresh
+connect -nounset -set mon_payload dut.soc.reader_data
+connect -nounset -set mon_present dut.soc.mail_valid
+connect -nounset -set mon_we dut.soc.core[0].genblk1.cpu.cpuregs_write
+connect -nounset -set mon_wa dut.soc.core[0].genblk1.cpu.latched_rd
+connect -nounset -set mon_wd dut.soc.core[0].genblk1.cpu.cpuregs_wrdata
+connect -nounset -set mon_cpc dut.soc.core[0].genblk1.cpu.reg_pc
+connect -nounset -set mon_halt dut.soc.core[0].genblk1.cpu.trap
+connect -nounset -set mon_fetch dut.soc.core[0].genblk1.cpu.mem_instr
+cd ..
+opt_clean
+check -assert
+write_json observed.json

@@ -1,0 +1,38 @@
+{
+  "models": {
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "simcells.v": "63918d5fd356ffcda0780eccfa4304a9888603a5266bbc1c812bf5a9bdd65b3c"
+  },
+  "testbench": "2044202553ef1e525176af8c7e08be3fe0cd06ac0fee336af3dfedc62c3bdd49",
+  "total": 826,
+  "vectors": {
+    "$_ANDNOT_": 4,
+    "$_AND_": 4,
+    "$_DFFE_PN_": 32,
+    "$_DFFE_PP_": 32,
+    "$_DFF_PN0_": 32,
+    "$_DFF_P_": 16,
+    "$_MUX_": 8,
+    "$_NAND_": 4,
+    "$_NOR_": 4,
+    "$_NOT_": 2,
+    "$_ORNOT_": 4,
+    "$_OR_": 4,
+    "$_SDFFCE_PN0P_": 64,
+    "$_SDFFCE_PP0P_": 64,
+    "$_SDFFCE_PP1P_": 64,
+    "$_SDFFE_PN0P_": 64,
+    "$_SDFFE_PN1P_": 64,
+    "$_SDFFE_PP0N_": 64,
+    "$_SDFFE_PP0P_": 64,
+    "$_SDFFE_PP1P_": 64,
+    "$_SDFF_NP0_": 32,
+    "$_SDFF_PN0_": 32,
+    "$_SDFF_PP0_": 32,
+    "$_XNOR_": 4,
+    "$_XOR_": 4,
+    "sg13cmos5l_dfrbpq_1": 32,
+    "sg13cmos5l_dfrbpq_2": 32
+  }
+}

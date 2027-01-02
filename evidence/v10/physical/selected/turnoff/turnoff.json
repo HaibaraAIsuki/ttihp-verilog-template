@@ -1,0 +1,69 @@
+{
+  "scripts": {
+    "turnoff.py": "212290e96a65b76a5a474573ac293d7d370ea58c8ce5efad51f42281b3720623",
+    "sweep.py": "4446f9a696e3d8d3648161edaea25e1cd82e2ea158d937b9e0b3a2aae59f1574",
+    "cross_rc.py": "af229679c91e121c4d7589fa6afbf51633f62a6553ae79f93295a9b9f45fb9f5",
+    "checks.tcl": "98a6acb820e79ec8e16e8315eebee53eb2758b95cd09d1c9503bc3bd097e1d0a",
+    "reference.json": "9c593fc9b46b4664bd5116fad13e505b6e57eb7bfe1fb227327691771af3ae4a"
+  },
+  "netlist": "3ca5baf9472c6a514ac75aed659cddb7d8f4a71df82378371f563f0ae46e011c",
+  "spef": "b629ea2b0b0726493f73f5b148f252141957e6f79b3bb4ad64c24d326fcd6657",
+  "event": "falling data and OE",
+  "old": false,
+  "shifts": 1,
+  "sources": {
+    "uio_oe[0]": "_56629_",
+    "uio_out[0]": "_56621_",
+    "uio_oe[1]": "_56630_",
+    "uio_out[1]": "_56622_",
+    "uio_oe[2]": "_56631_",
+    "uio_out[2]": "_56623_",
+    "uio_oe[3]": "_56632_",
+    "uio_out[3]": "_56624_",
+    "uio_oe[4]": "_56633_",
+    "uio_out[4]": "_56625_",
+    "uio_oe[5]": "_56634_",
+    "uio_out[5]": "_56626_",
+    "uio_oe[6]": "_56635_",
+    "uio_out[6]": "_56627_",
+    "uio_oe[7]": "_56636_",
+    "uio_out[7]": "_56628_"
+  },
+  "tcl": "bd7c3f5f660843f07740669e9208481587d0e8d4b092ec758c92a122d33935fe",
+  "variants": {
+    "0,0": "b629ea2b0b0726493f73f5b148f252141957e6f79b3bb4ad64c24d326fcd6657",
+    "-5,-5": "56462245c86e853fd5763b237b20e1ee4a109776d43d20cca4e69955a78fc517",
+    "-5,5": "1bb979f4762fbd0c4e93a76a6f08fac04c50cb12f2b562f39187a3e004174ca3",
+    "5,-5": "5490fc221616aac1d0d14e1778549472e8d38898479cf65f6407c2660bd4e163",
+    "5,5": "29235926f8950d1560a9f0116b112f7368dc80a51e2974c39643d7aefd3cec54"
+  },
+  "table": "9504e8bb8d504088dbb636435e66b19d52c2dca038807ae647cb50ff6ffb86aa",
+  "worst": {
+    "minimum": {
+      "high_pct": 45,
+      "corner": "nom_slow_1p08V_125C",
+      "r_pct": 5,
+      "c_pct": 5,
+      "bit": 3,
+      "oe_min_fs": 2251554,
+      "oe_max_fs": 2603541,
+      "out_min_fs": 2175496,
+      "out_max_fs": 2518919,
+      "gap_min_fs": 19571955,
+      "gap_max_fs": 20267365
+    },
+    "nominal_fs": 19578417,
+    "early_possible": 0,
+    "data_first": 0,
+    "cross_view_fs": [
+      18471792,
+      18375179,
+      18397069,
+      18345173,
+      18469081,
+      18399541,
+      18469988,
+      18485210
+    ]
+  }
+}

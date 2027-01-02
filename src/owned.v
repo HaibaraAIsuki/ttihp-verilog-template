@@ -137,7 +137,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
                        d[19:16]==10 || d[19:16]==11;
  wire [3:0] clear_mail=launches | fault[3:0] | (addressed & {4{invalidating_cmd}});
  ppe_mailboxes bank_mail(.clk(clk),.flush(!live || !leased || stream_mode || quiet || control),
-    .clear(clear_mail),.publish(publish),.snapshot(snapshot),.publication(pub_data),
+    .hide(fault[3:0]),.clear(clear_mail),.publish(publish),.snapshot(snapshot),.publication(pub_data),
     .selector(selector),.words(mail),.valid(mail_valid),.inbox(reader_data),
     .inbox_valid(reader_valid),.inbox_fresh(reader_fresh));
  reg [1:0] rejected,wide;
@@ -174,7 +174,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
      end
    end
    assign member_ready[i]=fs[7] && !active[i] && !fault[i];
-   ppe_engine #(.ENHANCED(i < 2)) p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
+   ppe_engine #(.ENHANCED(1'b1)) p(.group_start(launches[i]),.inbox(reader_data[16*i+:16]),.inbox_valid(reader_valid[i]),
     .inbox_fresh(reader_fresh[i]),.inbox_sel(selector[2*i+:2]),.snapshot(snapshot[i]),
     .publish(publish[i]),.publication(pub_data[16*i+:16]),.clk(clk),.rst_n(live),.cmd_valid(targets[i]),
     .cmd(d[19:16]),.arg(d[15:0]),.pin_in(leased ? {4'hf,inputs[4*i+:4]} : wide[i%2] ? {4'hf,bank_pins} : rotated[7:0]),
@@ -200,7 +200,7 @@ module bench #(parameter CPUS=1, N=4, EXTRA=2)(
  bank #(.AW(10)) program_ram(clk,rst_n && (upload || (issue && cpu_space)),
     wordidx,upload ? payload : d,upload ? 4'hf : strb,ram);
  generate
-  if(EXTRA>0) begin
+  if(EXTRA>0) begin: scratch
    localparam W=EXTRA>=4 ? 10 : (EXTRA>=2 ? 9 : 8);
    bank #(.AW(W)) data0(clk,issue && buf_space && a < 4096+(4<<W),a[W+1:2],d,strb,buf0);
   end else assign buf0=0;
@@ -244,24 +244,30 @@ endmodule
 // unread state change only at the rising edge. There is no write bypass.
 module ppe_mailboxes(
  input wire clk,flush,
- input wire [3:0] clear,publish,snapshot,
+ input wire [3:0] hide,clear,publish,snapshot,
  input wire [63:0] publication,
  input wire [7:0] selector,
- output reg [63:0] words,
- output reg [3:0] valid,
+ output wire [63:0] words,
+ output wire [3:0] valid,
  output wire [63:0] inbox,
  output wire [3:0] inbox_valid,inbox_fresh
 );
+ // Apply the registered writer fault before the four read muxes.
+ // Publication and unread history still commit on a rising edge.
+ reg [63:0] stored;
+ reg [3:0] present;
+ assign valid=present & ~hide;
  genvar w,r;
  generate
   for(w=0;w<4;w=w+1) begin: writer
+   assign words[16*w+:16]=hide[w] ? 16'b0 : stored[16*w+:16];
    always @(posedge clk) begin
     if(flush || clear[w]) begin
-     valid[w]<=0;
-     words[16*w+:16]<=0;
+     present[w]<=0;
+     stored[16*w+:16]<=0;
     end else if(publish[w]) begin
-     valid[w]<=1;
-     words[16*w+:16]<=publication[16*w+:16];
+     present[w]<=1;
+     stored[16*w+:16]<=publication[16*w+:16];
     end
    end
   end
@@ -277,7 +283,7 @@ module ppe_mailboxes(
    end
    assign inbox[16*r+:16]=words[16*source+:16];
    assign inbox_valid[r]=valid[source];
-   assign inbox_fresh[r]=unread[source];
+   assign inbox_fresh[r]=unread[source] && !hide[source];
   end
  endgenerate
 endmodule

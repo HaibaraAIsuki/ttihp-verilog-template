@@ -1,0 +1,29 @@
+[tasks]
+alu
+shift
+memory
+control
+other
+goals
+negative
+[options]
+goals: mode cover
+~goals: mode bmc
+negative: expect fail
+depth 33
+[engines]
+smtbmc boolector
+[script]
+read_verilog -sv -DRISCV_FORMAL observed.v
+alu: read -formal -sv -DALU cpu.sv
+shift: read -formal -sv -DSHIFT cpu.sv
+memory: read -formal -sv -DMEMORY cpu.sv
+control: read -formal -sv -DCONTROL cpu.sv
+other: read -formal -sv -DOTHER cpu.sv
+goals: read -formal -sv -DGOALS cpu.sv
+negative: read -formal -sv -DNEGATIVE cpu.sv
+prep -top test_cpu
+[files]
+goals.vh
+observed.v
+cpu.sv

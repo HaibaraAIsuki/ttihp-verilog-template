@@ -1,0 +1,51 @@
+--- owned.v
++++ owned.v
+@@ -138,0 +139,2 @@
++ wire [63:0] raw_mail,raw_inbox;
++ wire [3:0] raw_valid,raw_inbox_valid,raw_fresh;
+@@ -140,3 +142,13 @@
+-    .hide(fault[3:0]),.clear(clear_mail),.publish(publish),.snapshot(snapshot),.publication(pub_data),
+-    .selector(selector),.words(mail),.valid(mail_valid),.inbox(reader_data),
+-    .inbox_valid(reader_valid),.inbox_fresh(reader_fresh));
++    .clear(clear_mail),.publish(publish),.snapshot(snapshot),.publication(pub_data),
++    .selector(selector),.words(raw_mail),.valid(raw_valid),.inbox(raw_inbox),
++    .inbox_valid(raw_inbox_valid),.inbox_fresh(raw_fresh));
++ // Suppress a registered fault before the next read.
++ // The underlying bank still clears synchronously. Keep CPU and PPE views aligned.
++ assign mail_valid = raw_valid & ~fault[3:0];
++ generate for(genvar m=0;m<4;m=m+1) begin: fault_view
++    wire visible_writer = !fault[{1'b0,selector[2*m+:2]}];
++    assign mail[16*m+:16] = fault[m] ? 16'b0 : raw_mail[16*m+:16];
++    assign reader_data[16*m+:16] = visible_writer ? raw_inbox[16*m+:16] : 16'b0;
++    assign reader_valid[m] = raw_inbox_valid[m] && visible_writer;
++    assign reader_fresh[m] = raw_fresh[m] && visible_writer;
++ end endgenerate
+@@ -247 +259 @@
+- input wire [3:0] hide,clear,publish,snapshot,
++ input wire [3:0] clear,publish,snapshot,
+@@ -250,2 +262,2 @@
+- output wire [63:0] words,
+- output wire [3:0] valid,
++ output reg [63:0] words,
++ output reg [3:0] valid,
+@@ -255,5 +266,0 @@
+- // Apply the registered writer fault before the four read muxes.
+- // Publication and unread history still commit on a rising edge.
+- reg [63:0] stored;
+- reg [3:0] present;
+- assign valid=present & ~hide;
+@@ -263 +269,0 @@
+-   assign words[16*w+:16]=hide[w] ? 16'b0 : stored[16*w+:16];
+@@ -266,2 +272,2 @@
+-     present[w]<=0;
+-     stored[16*w+:16]<=0;
++     valid[w]<=0;
++     words[16*w+:16]<=0;
+@@ -269,2 +275,2 @@
+-     present[w]<=1;
+-     stored[16*w+:16]<=publication[16*w+:16];
++     valid[w]<=1;
++     words[16*w+:16]<=publication[16*w+:16];
+@@ -286 +292 @@
+-   assign inbox_fresh[r]=unread[source] && !hide[source];
++   assign inbox_fresh[r]=unread[source];

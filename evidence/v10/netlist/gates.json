@@ -1,0 +1,146 @@
+{
+  "mapped": "71994e9d66d67b7042d2cc93ab0be48418650439d7b54950e038ecdc28f175bb",
+  "final": "3ca5baf9472c6a514ac75aed659cddb7d8f4a71df82378371f563f0ae46e011c",
+  "tests": {
+    "rtl": {
+      "seed": 100403,
+      "duration_ns": {
+        "crc_and_mac_10": 1337042.0,
+        "remapped_mac_100": 629162.0,
+        "group_launch": 305119.99999999977,
+        "eeprom_target": 440740.0,
+        "live_peripherals": 1074940.0,
+        "parallel_handshake": 314600.0,
+        "four_mailboxes": 464320.0,
+        "b601_quad": 775122.0,
+        "precise_trap": 166100.0,
+        "four_tables": 1441582.0,
+        "fast_commands": 1907500.0
+      }
+    },
+    "mapped": {
+      "seed": 100402,
+      "duration_ns": {
+        "crc_and_mac_10": 1337042.0,
+        "remapped_mac_100": 629162.0,
+        "group_launch": 305119.99999999977,
+        "eeprom_target": 440740.0,
+        "live_peripherals": 1074940.0,
+        "parallel_handshake": 314600.0,
+        "four_mailboxes": 464320.0,
+        "b601_quad": 775122.0,
+        "precise_trap": 166100.0,
+        "four_tables": 1441582.0,
+        "fast_commands": 1907500.0
+      }
+    },
+    "routed": {
+      "seed": 100402,
+      "duration_ns": {
+        "crc_and_mac_10": 1337042.0,
+        "remapped_mac_100": 629162.0,
+        "group_launch": 305119.99999999977,
+        "eeprom_target": 440740.0,
+        "live_peripherals": 1074940.0,
+        "parallel_handshake": 314600.0,
+        "four_mailboxes": 464320.0,
+        "b601_quad": 775122.0,
+        "precise_trap": 166100.0,
+        "four_tables": 1441582.0,
+        "fast_commands": 1907500.0
+      }
+    }
+  },
+  "edges": {
+    "mail": {
+      "boot": "77906580f8c80696fc37c035b89aa32f8796519fdea228427e1ca116be3ddfc8",
+      "events": [],
+      "verdict": "PASS both FAIL and END cases, all four slots, statuses, MMIO alias. UO=c1 tick=12136"
+    },
+    "pad": {
+      "boot": "9b3d6582dc5473ca40bb03fa0177a5b6f1a10fa2cbe0cb7e013fa4441e522e08",
+      "events": [
+        "tick 8412 leased= 0 PPE0 drive OE=01 data=01 pads=ff",
+        "tick 8413 leased= 0 PPE0 release OE=00 data=01 pads=ff",
+        "tick 8535 leased= 0 PPE1 drive OE=02 data=02 pads=ff",
+        "tick 8536 leased= 0 PPE1 release OE=00 data=02 pads=ff",
+        "tick 8658 leased= 0 PPE2 drive OE=04 data=04 pads=ff",
+        "tick 8659 leased= 0 PPE2 release OE=00 data=04 pads=ff",
+        "tick 8781 leased= 0 PPE3 drive OE=08 data=08 pads=ff",
+        "tick 8782 leased= 0 PPE3 release OE=00 data=08 pads=ff",
+        "tick 9195 leased= 1 PPE0 drive OE=01 data=01 pads=ff",
+        "tick 9196 leased= 1 PPE0 release OE=00 data=01 pads=ff",
+        "tick 9318 leased= 1 PPE1 drive OE=02 data=02 pads=ff",
+        "tick 9319 leased= 1 PPE1 release OE=00 data=02 pads=ff",
+        "tick 9441 leased= 1 PPE2 drive OE=04 data=04 pads=ff",
+        "tick 9442 leased= 1 PPE2 release OE=00 data=04 pads=ff",
+        "tick 9564 leased= 1 PPE3 drive OE=08 data=08 pads=ff",
+        "tick 9565 leased= 1 PPE3 release OE=00 data=08 pads=ff"
+      ],
+      "verdict": "PASS confirmed four held legacy releases and four held routed releases"
+    },
+    "table": {
+      "boot": "55c5181319c5236fffea9fe3dffddf3aac6b9e8b6cd462268a22734813e9b5fb",
+      "events": [
+        "tick 15864 PPE0 case 0 active 1 input 00 data 01 OE 01 status c4",
+        "tick 15865 PPE0 case 0 active 2 input 00 data 01 OE 01 status c4",
+        "tick 15866 PPE0 case 0 active 3 input 00 data 01 OE 01 status c4",
+        "tick 15867 PPE0 case 0 width 3 status c8 released",
+        "tick 15933 PPE0 case 1 active 1 input 00 data 01 OE 01 status c4",
+        "tick 15934 PPE0 case 1 active 2 input 02 data 01 OE 01 status c4",
+        "tick 15935 PPE0 case 1 active 3 input 00 data 01 OE 01 status c4",
+        "tick 15936 PPE0 case 1 width 3 status c8 released",
+        "tick 16002 PPE0 case 2 active 1 input 00 data 01 OE 01 status c4",
+        "tick 16003 PPE0 case 2 active 2 input 00 data 01 OE 01 status c4",
+        "tick 16004 PPE0 case 2 active 3 input 02 data 01 OE 01 status c4",
+        "tick 16005 PPE0 case 2 width 3 status c8 released",
+        "tick 23581 PPE1 case 0 active 1 input 00 data 02 OE 02 status c4",
+        "tick 23582 PPE1 case 0 active 2 input 00 data 02 OE 02 status c4",
+        "tick 23583 PPE1 case 0 active 3 input 00 data 02 OE 02 status c4",
+        "tick 23584 PPE1 case 0 width 3 status c8 released",
+        "tick 23650 PPE1 case 1 active 1 input 00 data 02 OE 02 status c4",
+        "tick 23651 PPE1 case 1 active 2 input 04 data 02 OE 02 status c4",
+        "tick 23652 PPE1 case 1 active 3 input 00 data 02 OE 02 status c4",
+        "tick 23653 PPE1 case 1 width 3 status c8 released",
+        "tick 23719 PPE1 case 2 active 1 input 00 data 02 OE 02 status c4",
+        "tick 23720 PPE1 case 2 active 2 input 00 data 02 OE 02 status c4",
+        "tick 23721 PPE1 case 2 active 3 input 04 data 02 OE 02 status c4",
+        "tick 23722 PPE1 case 2 width 3 status c8 released",
+        "tick 31298 PPE2 case 0 active 1 input 00 data 04 OE 04 status c4",
+        "tick 31299 PPE2 case 0 active 2 input 00 data 04 OE 04 status c4",
+        "tick 31300 PPE2 case 0 active 3 input 00 data 04 OE 04 status c4",
+        "tick 31301 PPE2 case 0 width 3 status c8 released",
+        "tick 31367 PPE2 case 1 active 1 input 00 data 04 OE 04 status c4",
+        "tick 31368 PPE2 case 1 active 2 input 08 data 04 OE 04 status c4",
+        "tick 31369 PPE2 case 1 active 3 input 00 data 04 OE 04 status c4",
+        "tick 31370 PPE2 case 1 width 3 status c8 released",
+        "tick 31436 PPE2 case 2 active 1 input 00 data 04 OE 04 status c4",
+        "tick 31437 PPE2 case 2 active 2 input 00 data 04 OE 04 status c4",
+        "tick 31438 PPE2 case 2 active 3 input 08 data 04 OE 04 status c4",
+        "tick 31439 PPE2 case 2 width 3 status c8 released",
+        "tick 39015 PPE3 case 0 active 1 input 00 data 08 OE 08 status c4",
+        "tick 39016 PPE3 case 0 active 2 input 00 data 08 OE 08 status c4",
+        "tick 39017 PPE3 case 0 active 3 input 00 data 08 OE 08 status c4",
+        "tick 39018 PPE3 case 0 width 3 status c8 released",
+        "tick 39084 PPE3 case 1 active 1 input 00 data 08 OE 08 status c4",
+        "tick 39085 PPE3 case 1 active 2 input 10 data 08 OE 08 status c4",
+        "tick 39086 PPE3 case 1 active 3 input 00 data 08 OE 08 status c4",
+        "tick 39087 PPE3 case 1 width 3 status c8 released",
+        "tick 39153 PPE3 case 2 active 1 input 00 data 08 OE 08 status c4",
+        "tick 39154 PPE3 case 2 active 2 input 00 data 08 OE 08 status c4",
+        "tick 39155 PPE3 case 2 active 3 input 10 data 08 OE 08 status c4",
+        "tick 39156 PPE3 case 2 width 3 status c8 released"
+      ],
+      "verdict": "PASS witnessed twelve runs, three each on all four engines, tick 39270"
+    }
+  },
+  "proof": {
+    "physical.json": "eae5ed963582d608b01355c2a4e40b27e5bf7ef5660665d070ceaaf5a38c1d4e",
+    "capture/replay.json": "73d98e9a504bd94a8c8eb0d21378608a38e334a6423742bccc00e08981e81df3",
+    "capture/cells/model.json": "c8767f0dac057360489d7a0d7fff161cb1f9c904f7465fce9f6f7f3380640e5a",
+    "cec/proof.json": "86fc3c4c1d9890f07224e0936c4f18f8599d30104fa010fc9109b096c51c9581",
+    "domains/proof.json": "88d6ed21a925a55bd12ec678b2a27c3a3c912cb053595e66b4073af8875984a1",
+    "word/proof.json": "0ba4a7e902f7c6b32c097dff209cc2829eaa239077c98f32b10e852332ad7c17",
+    "word/initial/proof.json": "7785f422291c2aebc93153f0935ba33ad2f9007da51c8f5520b85e9398e30c49"
+  }
+}

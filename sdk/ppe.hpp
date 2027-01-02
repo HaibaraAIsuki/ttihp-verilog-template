@@ -16,6 +16,12 @@ enum class Error : unsigned {ok, invalid, busy, denied, fault, timeout};
 struct Image {const u16 *data; unsigned size; u16 crc;};
 class Engine {
     unsigned id;
+    // A rejected write leaves the old image, SEALED and DONE observable.
+    // Keep sticky diagnostics intact for the caller to acknowledge.
+    bool available() const {return owned() && !rejected() && !(io(28)&6u);}
+    static bool valid(const Image& image) {
+        return image.data && image.size && image.size<=256;
+    }
     void cmd(unsigned op,unsigned arg=0) const {io(128+4*id)=(op<<16)|(arg&65535);}
 public:
     explicit Engine(unsigned n):id(n){}
@@ -24,24 +30,28 @@ public:
     void park() const {if(owned())cmd(11);}
     void request_stop() const {if(owned())cmd(12);}
     Error load(const Image& image,u8 drain=0) const {
-        if(!owned())return Error::denied;
-        if(!image.data || !image.size || image.size>256)return Error::invalid;
+        if(!available())return Error::denied;
+        if(!valid(image))return Error::invalid;
         if(status()&1)return Error::busy;
         cmd(1);cmd(3,drain);
         for(unsigned i=0;i<image.size;++i)cmd(2,image.data[i]);
         cmd(13,image.crc);
+        if(rejected())return Error::denied;
         unsigned s=status();
         return (s&4) || !(s&(1u<<23)) ? Error::fault : Error::ok;
     }
     Error start(const Image& image,u8 byte) const {
+        if(!available())return Error::denied;
+        if(!valid(image))return Error::invalid;
         unsigned s=status();
-        if(!owned())return Error::denied;
         if(s&1)return Error::busy;
         if((s&4) || !(s&(1u<<23)))return Error::fault;
-        cmd(4,byte);cmd(5,image.size);return Error::ok;
+        cmd(4,byte);cmd(5,image.size);
+        if(rejected())return Error::denied;
+        return (status()&4) ? Error::fault : Error::ok;
     }
     Error wait(u8& result,unsigned budget=1024) const {
-        if(!owned())return Error::denied;
+        if(!available())return Error::denied;
         while(budget--){
             unsigned s=status();
             if(s&4)return Error::fault;

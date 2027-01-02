@@ -1,0 +1,212 @@
+{
+  "corner": "nom_typ_1p20V_25C",
+  "annotated": 123852,
+  "unannotated": 0,
+  "total_mW": 14.515004847559764,
+  "nJ_per_byte": 26.163296237726478,
+  "power_W": {
+    "Sequential": [
+      [
+        0.00804531295,
+        2.07427684e-06,
+        1.42412705e-06,
+        0.008048811
+      ],
+      [
+        0.00822117925,
+        4.05822393e-05,
+        1.49365701e-06,
+        0.00826325547
+      ]
+    ],
+    "Combinational": [
+      [
+        1.70155308e-05,
+        0.000133155627,
+        4.52998438e-06,
+        0.000154701134
+      ],
+      [
+        0.000327143003,
+        0.000823267328,
+        4.5528509e-06,
+        0.00115496328
+      ]
+    ],
+    "Clock": [
+      [
+        0.000790268125,
+        0.00193937088,
+        2.04710777e-05,
+        0.00275011011
+      ],
+      [
+        0.000790268125,
+        0.00193937088,
+        2.04710777e-05,
+        0.00275011011
+      ]
+    ],
+    "Macro": [
+      [
+        0.000352602452,
+        0.0,
+        7.9206211e-07,
+        0.000353394513
+      ],
+      [
+        0.00234588678,
+        0.0,
+        7.9206211e-07,
+        0.00234667887
+      ]
+    ],
+    "Pad": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "Total": [
+      [
+        0.00920520723,
+        0.00207459973,
+        2.72185225e-05,
+        0.0113070253
+      ],
+      [
+        0.0116845155,
+        0.00280321529,
+        2.73113274e-05,
+        0.0145150414
+      ]
+    ]
+  },
+  "instance_sums": [
+    {
+      "count": 86888,
+      "names": "e661a43f37d8060d52b3d5c88683bf998692bf79a4098de087d5880ca1976136",
+      "table": "af1e583d0a136caeb45c3ebf819eed04eb72a4d8683e7100af23713314862bdb",
+      "sum_W": [
+        0.009205189532771278,
+        0.002074600510636406,
+        2.721718564571196e-05,
+        0.011307006938199516
+      ]
+    },
+    {
+      "count": 86888,
+      "names": "e661a43f37d8060d52b3d5c88683bf998692bf79a4098de087d5880ca1976136",
+      "table": "32401c295931a4d0f562725d01efbbb1eb18ab159aa6d36d73e31d3096f564b9",
+      "sum_W": [
+        0.011684475998399634,
+        0.00280321890900306,
+        2.7309803235896394e-05,
+        0.014515004847559763
+      ]
+    }
+  ],
+  "tcl": "4d9618e1ede3c86df3274d033e448794ddffb5a8671f22cd5059ef9b2d6de8d7",
+  "spef": "05dfb845137fbf35b9be9ddd6bd408271ad548771f9929a0a1b775fae1747651",
+  "clock": "0d01d7967d177d17be887f4d7aac66586f6ace2f7b20fa5a746622fcb31f4045",
+  "netlist": "64756b486e18b09548a00a3b950878329ae98a2c37ea681a36cd1f466f94c75b",
+  "vcd": "4194b3ccee473e326b5a7eaad8f1539d69b159d5ef92c40e44f49bce8c3ea7e0",
+  "bench": "e612630d4a62c093c7024abc5c161017dd887092cc26ad630e1d45243e7e1762",
+  "inputs": {
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+    "RM_IHPSG13_1P_core_behavioral_bm_bist.v": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+    "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+    "RM_IHPSG13_1P_1024x32_c2_bm_bist.v": "0775d362aafb4c375f37ebfc8820404c363aa60e5ab5cf67c28c4fd330ce095d"
+  },
+  "raw_bytes": 5185310848,
+  "first_ps": 382719999,
+  "last_ps": 1305600000,
+  "workload": {
+    "mode": "strong",
+    "profile": "peak",
+    "timing": [
+      [
+        5,
+        4,
+        16
+      ],
+      [
+        5,
+        4,
+        16
+      ],
+      [
+        5,
+        4,
+        16
+      ],
+      [
+        5,
+        4,
+        16
+      ]
+    ],
+    "addresses": [
+      128,
+      128,
+      4,
+      4
+    ],
+    "groups": 128,
+    "bytes": 512,
+    "samples": 65280,
+    "first": 19136,
+    "active_cycles": 46144,
+    "releases": 0,
+    "input": "601765c450979fd09829d4131aca4c43d73dcdbc38a6311882bb21670dbc9a7b",
+    "vectors": "dcbaa65e7dfd4963b122abbf34aa968fc61bd3bae21f998212f3e2e3ef138c39",
+    "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+    "boot": "2db2fe5b5782fd9c8e88d711c302d59a512a72b6513f52bff15c94786a418ecc"
+  },
+  "propagation": {
+    "screen": {
+      "side": "typ",
+      "netlist": "64756b486e18b09548a00a3b950878329ae98a2c37ea681a36cd1f466f94c75b",
+      "sdf": "1be14f12a982ef337b2622cdaa65f70f3bf4931e8e944c426a7f99c43c504772",
+      "probe": "ad21ee9000f717f6126000901ba4945ec3438f9605e77b971d8154416dd39d02",
+      "timescale_ps": 1,
+      "nonzero_delay_assignments": 95603,
+      "cell_arcs": 102652,
+      "ff_reset_arcs_excluded": 3056,
+      "conditions_reduced_to_output_envelope": 29596,
+      "sink_delays": 83645,
+      "validated_sdf_driver_sink_pairs": 83645,
+      "open_cts_outputs": 5,
+      "output_delays": 38559,
+      "instances": 86888,
+      "zero_combined_delays": 28225,
+      "ports_checked": 24,
+      "constant_or_dummy_outputs": 1624
+    },
+    "wrapped_instances": 38373,
+    "wrappers": 20307,
+    "pin_arcs": 38495,
+    "receiver_arcs": 57108,
+    "outside_ports": 20,
+    "script": "c4d408a3389b8ec2de6108d1a6724440de7eeee2dcee431e4b3efd4afbb2eb81",
+    "timed": "d568e3ca56073e44fb4cff28e8c886227216fcaee4e340564a7d8f379967e546"
+  },
+  "events": {
+    "samples": 65280,
+    "high_ps": 10000,
+    "injected": 0,
+    "releases": 0,
+    "latest_ps": 11742,
+    "index": 19372
+  }
+}

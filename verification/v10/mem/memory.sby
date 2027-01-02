@@ -1,0 +1,42 @@
+[tasks]
+portable normal
+macro physical
+cover reach
+cpu normalcpu
+cpu_macro cpumodel
+example example_cpu
+
+[options]
+normal: mode prove
+physical: mode prove
+normalcpu: mode prove
+cpumodel: mode prove
+example_cpu: mode cover
+reach: mode cover
+depth 5
+reach: depth 12
+example_cpu: depth 65
+
+[engines]
+smtbmc boolector
+
+[script]
+normalcpu: read_verilog -sv picorv32.v
+normalcpu: read -formal -sv -DREAL_CPU -DPPE_PORTABLE_RAM unit.sv
+normal: read -formal -sv -DPPE_PORTABLE_RAM unit.sv
+physical: read -formal -sv -DSYNTHESIS -DFUNCTIONAL models.v unit.sv
+reach: read -formal -sv -DREACH -DPPE_PORTABLE_RAM unit.sv
+cpumodel: read_verilog -sv picorv32.v
+cpumodel: read -formal -sv -DREAL_CPU -DSYNTHESIS -DFUNCTIONAL models.v unit.sv
+example_cpu: read_verilog -sv picorv32.v
+example_cpu: read -formal -sv -DREAL_CPU -DPPE_PORTABLE_RAM -DEXAMPLE unit.sv
+prep -top unit -flatten
+
+[files]
+unit.sv
+check.vh
+physical: models.v
+normalcpu: picorv32.v
+cpumodel: models.v
+cpumodel: picorv32.v
+example_cpu: picorv32.v

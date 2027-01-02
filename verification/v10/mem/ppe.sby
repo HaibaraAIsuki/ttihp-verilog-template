@@ -1,0 +1,16 @@
+[tasks]
+proof
+reach
+[options]
+proof: mode prove
+reach: mode cover
+depth 5
+[engines]
+smtbmc boolector
+[script]
+read -formal -sv -DSYNTHESIS -DFUNCTIONAL models.v ppe_mem.sv
+prep -top ppe_mem -flatten
+[files]
+models.v
+branches.vh
+ppe_mem.sv

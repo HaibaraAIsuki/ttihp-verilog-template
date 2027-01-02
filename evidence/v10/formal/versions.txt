@@ -1,0 +1,8 @@
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
+SBY v0.71-7-gb21f778
+3.2.4
+======== ABC command line "version"
+UC Berkeley, ABC 1.01 (compiled Nov 28 2026 08:23:54)
+Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)
+Python 3.12.3
+riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0

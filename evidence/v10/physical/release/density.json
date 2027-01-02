@@ -1,0 +1,58 @@
+{
+  "def_sha256": "9d9575842430cd7d960d478c7b24de1881612dd15f1950f5d17327069494a577",
+  "cells_sha256": "dff0fbca83165b9f2b8df3fd881c54ae332426f355e102d906a944b61817e923",
+  "plan_sha256": null,
+  "geometry": {
+    "legal_nm2": 866354227200,
+    "active_nm2": 487405900800,
+    "filled": true,
+    "components": 86888,
+    "changes": 0
+  },
+  "mean_pct": 56.259424320611195,
+  "active_die_pct": 39.77988911529167,
+  "active_and_srams_die_pct": 66.90978848097109,
+  "regular": {
+    "limit_pct": 80,
+    "verdict": "PASS",
+    "exact": true,
+    "lower_pct": 61.20164622739555,
+    "upper_pct": 61.20164622739555,
+    "lower_ratio": "1840257/3006875",
+    "upper_ratio": "1840257/3006875",
+    "witness_kind": "vertex",
+    "x_nm": "104960",
+    "y_nm": "610640",
+    "legal_nm2": "9622000000",
+    "used_nm2": "5888822400"
+  },
+  "narrow": {
+    "limit_pct": 85,
+    "verdict": "PASS",
+    "exact": true,
+    "lower_pct": 53.44,
+    "upper_pct": 53.44,
+    "lower_ratio": "334/625",
+    "upper_ratio": "334/625",
+    "witness_kind": "vertex",
+    "x_nm": "333120",
+    "y_nm": "275940",
+    "legal_nm2": "172000000",
+    "used_nm2": "91916800"
+  },
+  "scan": {
+    "regular_vertices": 1533876,
+    "narrow_vertices": 386420,
+    "zero_vertices": 268000,
+    "threshold_vertices": 0,
+    "regular_vertices_over_80": 0,
+    "narrow_vertices_over_85": 0,
+    "empty_tiles": 262774,
+    "x_breaks": 6754,
+    "y_breaks": 324,
+    "vertices": 2188296,
+    "mixed_tiles": 9459,
+    "regular_quadratic_tiles": 0,
+    "narrow_quadratic_tiles": 30
+  }
+}

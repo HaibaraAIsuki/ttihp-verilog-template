@@ -1,0 +1,12 @@
+high_pct,setup_ns,setup_corner,setup_duty,setup_start,setup_end,hold_ns,hold_corner,hold_duty,hold_start,hold_end,pulse_ns,pulse_corner,pulse_duty,pulse_pin,pulse_side
+45,2.392468,nom_slow_1p08V_125C,45,soc.pipe_io.rn[0],soc.ports.mapped[15],0.135057,nom_fast_1p32V_m40C,45,soc.mac_io.idle[4],soc.mac_io.idle[7],8.37016201,nom_slow_1p08V_125C,45,_59305_/CLK,high
+46,2.592468,nom_slow_1p08V_125C,46,soc.pipe_io.rn[0],soc.ports.mapped[15],0.135057,nom_fast_1p32V_m40C,46,soc.mac_io.idle[4],soc.mac_io.idle[7],8.570161819,nom_slow_1p08V_125C,46,_59305_/CLK,high
+47,2.792468,nom_slow_1p08V_125C,47,soc.pipe_io.rn[0],soc.ports.mapped[15],0.135057,nom_fast_1p32V_m40C,47,soc.mac_io.idle[4],soc.mac_io.idle[7],8.770161629,nom_slow_1p08V_125C,47,_59305_/CLK,high
+48,2.992468,nom_slow_1p08V_125C,48,soc.pipe_io.rn[0],soc.ports.mapped[15],0.135057,nom_fast_1p32V_m40C,48,soc.mac_io.idle[4],soc.mac_io.idle[7],8.970161438,nom_slow_1p08V_125C,48,_59305_/CLK,high
+49,3.192468,nom_slow_1p08V_125C,49,soc.pipe_io.rn[0],soc.ports.mapped[15],0.135057,nom_fast_1p32V_m40C,49,soc.mac_io.idle[4],soc.mac_io.idle[7],9.170162201,nom_slow_1p08V_125C,49,_59305_/CLK,high
+50,3.056679,nom_slow_1p08V_125C,50,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,50,soc.mac_io.idle[4],soc.mac_io.idle[7],9.37016201,nom_slow_1p08V_125C,50,_59305_/CLK,high
+51,2.856679,nom_slow_1p08V_125C,51,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,51,soc.mac_io.idle[4],soc.mac_io.idle[7],9.228047371,nom_slow_1p08V_125C,51,_59305_/CLK,low
+52,2.656679,nom_slow_1p08V_125C,52,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,52,soc.mac_io.idle[4],soc.mac_io.idle[7],9.028046608,nom_slow_1p08V_125C,52,_59305_/CLK,low
+53,2.456679,nom_slow_1p08V_125C,53,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,53,soc.mac_io.idle[4],soc.mac_io.idle[7],8.828046799,nom_slow_1p08V_125C,53,_59305_/CLK,low
+54,2.256679,nom_slow_1p08V_125C,54,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,54,soc.mac_io.idle[4],soc.mac_io.idle[7],8.628046989,nom_slow_1p08V_125C,54,_59305_/CLK,low
+55,2.056679,nom_slow_1p08V_125C,55,soc.ports.gate[1],uio_oe[1],0.135057,nom_fast_1p32V_m40C,55,soc.mac_io.idle[4],soc.mac_io.idle[7],8.42804718,nom_slow_1p08V_125C,55,_59305_/CLK,low

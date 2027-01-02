@@ -1,0 +1,39 @@
+{
+  "bench": "55366bf4956c8aec9e0e868d878fdfa977428ee20a573a43a8331f166b551f71",
+  "input": "e5c70bb441209b48eccb8aedffd9b2722adc8e9a9ea0f694b203a37372a63742",
+  "netlist": "20f25990e811d3ac6af740149bc4e6aa2c57e41b80b6f330eb09f32f4ff2624b",
+  "models": {
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+    "RM_IHPSG13_1P_core_behavioral_bm_bist.v": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+    "RM_IHPSG13_1P_256x16_c2_bm_bist.v": "645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+    "RM_IHPSG13_1P_1024x32_c2_bm_bist.v": "0775d362aafb4c375f37ebfc8820404c363aa60e5ab5cf67c28c4fd330ce095d"
+  },
+  "cases": [
+    {
+      "samples": 130327,
+      "high_ps": 9000,
+      "injected": 0,
+      "releases": 0,
+      "latest_ps": 10080,
+      "index": 17844
+    },
+    {
+      "samples": 130327,
+      "high_ps": 10000,
+      "injected": 0,
+      "releases": 0,
+      "latest_ps": 11080,
+      "index": 17844
+    },
+    {
+      "samples": 130327,
+      "high_ps": 11000,
+      "injected": 0,
+      "releases": 0,
+      "latest_ps": 12080,
+      "index": 17844
+    }
+  ]
+}

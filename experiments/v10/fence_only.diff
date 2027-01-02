@@ -1,0 +1,18 @@
+--- picorv32.v
++++ picorv32.v
+@@ -381 +381 @@
+-	// Preserve the original trap state machine.
++	// Preserve the original trap state machine and instruction fetches.
+@@ -385,4 +384,0 @@
+-	// Block a misaligned instruction target before rounding. A read alone
+-	// can change the sticky bad-access or MMIO rejection diagnostics.
+-	wire ppe_fetch_request = (mem_do_prefetch || mem_do_rinst) &&
+-			(!CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ || !next_pc[1]);
+@@ -392 +388 @@
+-	assign mem_la_read = resetn && ((!mem_la_use_prefetched_high_word && !mem_state && (ppe_fetch_request || ppe_read_request)) ||
++	assign mem_la_read = resetn && ((!mem_la_use_prefetched_high_word && !mem_state && (mem_do_rinst || mem_do_prefetch || ppe_read_request)) ||
+@@ -595 +591 @@
+-					if (ppe_fetch_request || ppe_read_request) begin
++					if (mem_do_prefetch || mem_do_rinst || ppe_read_request) begin
+@@ -1840 +1835,0 @@
+-					// A FENCE has no destination, even when rd is nonzero.

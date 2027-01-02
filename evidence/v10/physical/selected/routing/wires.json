@@ -1,0 +1,60 @@
+{
+  "source": "98defd9b51c7d1ef3837b7dbc628a492b4b78a6d13dd797cff0fa0b67d977776",
+  "nets": 40439,
+  "without_route": [],
+  "length_um": 1872784.075,
+  "by_layer_um": {
+    "Metal3": 1040357.3,
+    "Metal2": 602838.65,
+    "Metal4": 229588.125
+  },
+  "by_type_um": {
+    "SIGNAL": 1786474.69,
+    "CLOCK": 86309.385
+  },
+  "vias": 285806,
+  "via_types": {
+    "Via1_YY": 74888,
+    "Via2_YX": 133546,
+    "Via1_XY": 48640,
+    "Via3_XY": 28732
+  },
+  "patches": {
+    "Metal2": 46622,
+    "Metal3": 10558,
+    "Metal4": 710
+  },
+  "peak_length": {
+    "x": 400,
+    "y": 400,
+    "w": 100.0,
+    "h": 100.0,
+    "length_um": 35749.29,
+    "vias": 4727,
+    "wire_um_per_um2": 3.574929,
+    "via_per_um2": 0.4727,
+    "patches": 619,
+    "Metal2_um": 7782.12,
+    "Metal3_um": 19956.4,
+    "Metal4_um": 8010.77
+  },
+  "peak_via": {
+    "x": 400,
+    "y": 400,
+    "w": 100.0,
+    "h": 100.0,
+    "length_um": 35749.29,
+    "vias": 4727,
+    "wire_um_per_um2": 3.574929,
+    "via_per_um2": 0.4727,
+    "patches": 619,
+    "Metal2_um": 7782.12,
+    "Metal3_um": 19956.4,
+    "Metal4_um": 8010.77
+  },
+  "route__vias": 285806,
+  "route__vias__singlecut": 285806,
+  "route__vias__multicut": 0,
+  "route__wirelength": 1872784,
+  "route__wirelength__max": 1779.79
+}

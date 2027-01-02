@@ -1,0 +1,159 @@
+{
+  "generated": {
+    "negative_sha256": "2576a649b8c4dc03e64e797c1a5fac28f980257e48a447da842ee66095e43ec7",
+    "profiles": {
+      "b601": {
+        "accepted": 20283,
+        "bitmap_sha256": "95fd27866837a8ada301faed15c386f53625c7f4dfa78e25daf300092016a4a4",
+        "explicit_fail": 1,
+        "fault": 45253,
+        "mnemonics": {
+          "BEQ": 128,
+          "BRPIN": 1024,
+          "CALL": 128,
+          "CHECKPOINT": 1,
+          "CMP": 256,
+          "CMPX": 1,
+          "COUNT": 255,
+          "DELAY": 4096,
+          "DISARM": 1,
+          "DRIVE": 4096,
+          "END": 1,
+          "EXPECT": 8,
+          "FAIL": 1,
+          "FRESH": 4,
+          "GUARD": 1024,
+          "JUMP": 128,
+          "LDX": 256,
+          "LDY": 256,
+          "LOOKUP": 2,
+          "LOOP": 128,
+          "MATCH": 1,
+          "PUBLISH": 1,
+          "RET": 1,
+          "RXPUT": 2048,
+          "SAMPLE": 8,
+          "SNAP": 5,
+          "STX": 1,
+          "STY": 1,
+          "TX": 1,
+          "TXBIT": 8,
+          "TXFROMRX": 1,
+          "TXGET": 2048,
+          "TXIMM": 256,
+          "TXRELOAD": 1,
+          "TXSIDE": 12,
+          "TY": 1,
+          "WAIT": 4096
+        },
+        "outside_sdk": 45252,
+        "sdk": 20284
+      },
+      "v9": {
+        "accepted": 20792,
+        "bitmap_sha256": "b2e625b4026168f37b1410bd40b41eda6f488fc854925b363d373fca0a0eb9de",
+        "explicit_fail": 1,
+        "fault": 44744,
+        "mnemonics": {
+          "BEQ": 256,
+          "BRPIN": 2048,
+          "CALL": 256,
+          "CHECKPOINT": 1,
+          "CMP": 256,
+          "CMPX": 1,
+          "COUNT": 255,
+          "DELAY": 4096,
+          "DRIVE": 4096,
+          "END": 1,
+          "EXPECT": 8,
+          "FAIL": 1,
+          "FRESH": 4,
+          "JUMP": 256,
+          "LDX": 256,
+          "LDY": 256,
+          "LOOP": 256,
+          "MATCH": 1,
+          "PUBLISH": 1,
+          "RET": 1,
+          "RXPUT": 2048,
+          "SAMPLE": 8,
+          "SNAP": 5,
+          "STX": 1,
+          "STY": 1,
+          "TX": 1,
+          "TXBIT": 8,
+          "TXFROMRX": 1,
+          "TXGET": 2048,
+          "TXIMM": 256,
+          "TXRELOAD": 1,
+          "TXSIDE": 12,
+          "TY": 1,
+          "WAIT": 4096
+        },
+        "outside_sdk": 44743,
+        "sdk": 20793
+      }
+    }
+  },
+  "jobs": {
+    "cover": {
+      "clock_lowering": 2,
+      "depth": 3,
+      "environment_assumptions": 0,
+      "reached": {
+        "bad_lookup": 2,
+        "invalid_return": 2,
+        "invalid_seal": 2,
+        "malformed_command": 2,
+        "pop_overlap": 2,
+        "push_overlap": 2,
+        "reserved_a1": 2,
+        "reserved_tx": 2
+      },
+      "status": "PASS"
+    },
+    "exhaust": [
+      "PASS profile=0 accepted=20792 fault=44744",
+      "PASS profile=1 accepted=20283 fault=45253"
+    ],
+    "mutation": {
+      "assertions": 11,
+      "clock_lowering": 2,
+      "depth": 3,
+      "detected_step": 2,
+      "environment_assumptions": 0,
+      "failed_check": "assert(shared_data==$past(shared_data));",
+      "status": "FAIL"
+    },
+    "prove": {
+      "assertions": 11,
+      "clock_lowering": 2,
+      "depth": 3,
+      "environment_assumptions": 0,
+      "method": "k-induction",
+      "status": "PASS"
+    },
+    "seal": [
+      "PASS SEAL running faulted parked idle restart"
+    ]
+  },
+  "sources": {
+    "sdk/assembler.py": "b3c64ecf310c0ad4f4c9b41742c9664223e471977e25468672b9c22c58364cec",
+    "src/owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+    "src/ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+    "src/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+    "src/tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e",
+    "verification/retirement/ppe/check.py": "49c6f7c29e5fd62822e3303096996d5ba31a92095f5281175ed11de0222880d5",
+    "verification/retirement/ppe/check.sby": "e37098b04676e03efb4138361fea8c3120734eb3dc59ec7dc29afc411465841b",
+    "verification/retirement/ppe/exhaust.sv": "066c9862e625aef82a35c8eeb1ea5c42dab90cac6171932db569890f9f00d76a",
+    "verification/retirement/ppe/forward_properties.vh": "efd070fbe452c4da84ca6c1f419bd0aba32c20c00a4fdcdb799a9114b4f62080",
+    "verification/retirement/ppe/seal.sv": "470122d13d8745313da2d8392e61797f34629efd7452ccfe37aa85394dcf96d5"
+  },
+  "tools": [
+    "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "SBY v0.71-7-gb21f778",
+    "3.2.4",
+    "Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)",
+    "Icarus Verilog runtime version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)"
+  ]
+}

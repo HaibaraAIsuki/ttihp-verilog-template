@@ -1,0 +1,15 @@
+[tasks]
+bmc
+cover
+[options]
+bmc: mode bmc
+cover: mode cover
+depth 296
+[engines]
+smtbmc boolector
+[script]
+read -formal -sv loop.v
+prep -top mac_stream
+[files]
+loop.vh
+loop.v

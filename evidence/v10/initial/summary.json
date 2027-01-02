@@ -1,0 +1,979 @@
+{
+  "sources": {
+    "verification/implementation/activity/idle.py": "1a68e3a1de039e34bc325bf9bf9e11ce33012217d4aca34a25a2e9eaf67b8a82",
+    "verification/initial/bridge.py": "42560654a5a0b6e8d1c123ed78cd3527a9ff54c41a9c9525117e04ddd051d31f",
+    "verification/initial/build.py": "34d0f0ef2e19fb6fbf2f81f8ad4e70dbde114e64a072172a8588a32c2f6da12f",
+    "verification/initial/machine.cpp": "3f7d04b1616687d18a4f0ab5683e5b0a76904442f298aeaf0691394a49a2ed0c",
+    "verification/initial/period.py": "a781818ad1245756a1b18eca5660baa2ba69de4880c847baa0ac0a935b244152",
+    "verification/initial/review.py": "0ca2350c350199482463e38ba9235fe326853b3566e6fb7eef01ef3b169a782a",
+    "verification/initial/run.py": "3c835f268bf2f67e79bf8c930f3e09f41f807d4d56e60aaff0a139347a72f547",
+    "verification/initial/sat.py": "15c19a5924a49a2cff85ca5f4d14e47432412871c4260be6535d9d9e7269a215",
+    "verification/initial/stress.py": "f5ba27fb2b539f74f59ad9aeeb096b8ed6ebe609b1cd1bda801cec938f6f34b5",
+    "verification/v10/netlist/equiv4.py": "10c8258248e422e0d6b5aed9e0f44c7343afcf13af67856004d871066d48b770",
+    "verification/v10/netlist/mapping.py": "ec8d0984becffe2bf05611ef3669153750efcf16d267580a7b1ac277f8096ab0"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "flags": [
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O3"
+  ],
+  "machine": {
+    "netlist": {
+      "netlist_sha256": "3ca5baf9472c6a514ac75aed659cddb7d8f4a71df82378371f563f0ae46e011c",
+      "def_sha256": "98defd9b51c7d1ef3837b7dbc628a492b4b78a6d13dd797cff0fa0b67d977776",
+      "instances": 88188,
+      "nets": 40439,
+      "connected_pin_bits": 123638,
+      "state_elements": 3094,
+      "combinational_instances": 37204
+    },
+    "types": 42,
+    "gates": 37204,
+    "clock_nets": 505,
+    "lifted_cases": 1166,
+    "storage_bits": 68752
+  },
+  "replay": "1d339d75c4b57f846ecb2e3e6a6fb4bc7e964adf6abf9521a09b042babc30315",
+  "orbit": "de0dceeebb594129ddca83bdc41a88e5b3fae8543097a97f5d338de6e5b4a324",
+  "models": "eae5ed963582d608b01355c2a4e40b27e5bf7ef5660665d070ceaaf5a38c1d4e",
+  "observer": "4e8b8de465e1b0eae406418af7ba9e1bb381e685cf709442adcaf0c6d5ec0d83",
+  "network": "587e39c420da1adc085026a3490e7666c4bbfcb9ac7cf5c51cb8eea9ed71f4c3",
+  "cases": {
+    "monitor": {
+      "vectors": "9941f7432d2400686960b99412f6c077aecbf6ca56e3c98f16af744d6317ce09",
+      "samples": 176792,
+      "upper_feedback_free": false,
+      "bits": 4243008,
+      "starts": 12,
+      "memory": [
+        [
+          8,
+          16,
+          6325,
+          782,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          6211,
+          782,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          6209,
+          782,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          6327,
+          788,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          16543,
+          12293,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          490,
+          493,
+          0,
+          8832
+        ]
+      ]
+    },
+    "common": {
+      "vectors": "19ff804601c56d15a56a1b7dd9c6562933e351f74955c93c31a7b892febc1472",
+      "samples": 130327,
+      "upper_feedback_free": true,
+      "bits": 3127848,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          34564,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          34564,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          100099,
+          118,
+          0,
+          2208
+        ],
+        [
+          8,
+          16,
+          100099,
+          118,
+          0,
+          2208
+        ],
+        [
+          10,
+          32,
+          24405,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          2820,
+          2820,
+          0,
+          0
+        ]
+      ]
+    },
+    "compatible-peak": {
+      "vectors": "67224f3bc29bd127b8ca9c4a3d79b70f6e77323b6246cf6b0e345e3b912ab935",
+      "samples": 72645,
+      "upper_feedback_free": true,
+      "bits": 1743480,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          48003,
+          118,
+          0,
+          2208
+        ],
+        [
+          8,
+          16,
+          48003,
+          118,
+          0,
+          2208
+        ],
+        [
+          10,
+          32,
+          12868,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1378,
+          1378,
+          0,
+          0
+        ]
+      ]
+    },
+    "compatible-reserve": {
+      "vectors": "9e8766383ee16963bf17ed2b167fa39ca6adaf877bc65fabfdc2a013fe1139e2",
+      "samples": 76741,
+      "upper_feedback_free": true,
+      "bits": 1841784,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          52099,
+          118,
+          0,
+          2208
+        ],
+        [
+          8,
+          16,
+          52099,
+          118,
+          0,
+          2208
+        ],
+        [
+          10,
+          32,
+          13687,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1481,
+          1481,
+          0,
+          0
+        ]
+      ]
+    },
+    "reprogrammed-peak": {
+      "vectors": "6082fd1ef3b187fcb1a8cf83a37fe636ccfd3f0f3fe6762e8a84dbc421f316b7",
+      "samples": 72645,
+      "upper_feedback_free": true,
+      "bits": 1743480,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          12652,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1363,
+          1363,
+          0,
+          0
+        ]
+      ]
+    },
+    "reprogrammed-reserve": {
+      "vectors": "6ad38bdcca638c3719ac827281fba3c652f54e60f9ffba9dad6ba212a5299a6f",
+      "samples": 76741,
+      "upper_feedback_free": true,
+      "bits": 1841784,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          13472,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1465,
+          1465,
+          0,
+          0
+        ]
+      ]
+    },
+    "matched-peak": {
+      "vectors": "0594331cefeaeb4fa7a4029d3271e07b5c815796ae3ca7bbda7d1c804fbee4ec",
+      "samples": 64453,
+      "upper_feedback_free": true,
+      "bits": 1546872,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          11014,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1158,
+          1158,
+          0,
+          0
+        ]
+      ]
+    },
+    "wait-matched-peak": {
+      "vectors": "fe5f66ba641e9ca6da39f665235d28b920aaef601bff829d55a7064960b5c7c7",
+      "samples": 64453,
+      "upper_feedback_free": true,
+      "bits": 1546872,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          5343,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          0,
+          0,
+          0,
+          16384
+        ]
+      ]
+    },
+    "matched-reserve": {
+      "vectors": "94f93f99f4aa1656344dc8bb295a73263d3e465800d4176b4492882fbe1986bf",
+      "samples": 68549,
+      "upper_feedback_free": true,
+      "bits": 1645176,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          11834,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1260,
+          1260,
+          0,
+          0
+        ]
+      ]
+    },
+    "wait-matched-reserve": {
+      "vectors": "dac3edbaf9e0f4bed89c55dda27c672408951d5070e9c57939b51158939e31c1",
+      "samples": 68549,
+      "upper_feedback_free": true,
+      "bits": 1645176,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          5661,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          0,
+          0,
+          0,
+          16384
+        ]
+      ]
+    },
+    "expanded-peak": {
+      "vectors": "b714988cfadc3b8b26bac9b544c775bec6081578511c3f54b5941e2c4a3e350d",
+      "samples": 64453,
+      "upper_feedback_free": true,
+      "bits": 1546872,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          11014,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1158,
+          1158,
+          0,
+          0
+        ]
+      ],
+      "induction": {
+        "start": "all_running_sample",
+        "prefix": 43,
+        "period": 40,
+        "counter_bits": 32,
+        "store_offset": 21,
+        "load_offset": 28,
+        "fetches": 8,
+        "fixed_non_counter": 1494,
+        "relaxed": [
+          128
+        ],
+        "nodes": 16761,
+        "mask": "17327ba5966e16e4d3afcc78717f6efffa31471f9890cbb35c89d7fa80c114f7",
+        "start_sha256": "456bc2824ad87a1851c9da344a3fc7b42a9818da07b0d22f22b73298e52cd412",
+        "program": "a7ad2a83e0c6d3ba7c249110dfdfc53200ee417424c47fd124f48421d9f62af6",
+        "corrupt_bit_0_detected_at": 35,
+        "counter": "f93199ec702a313e2a156d771efe2ab3f2ab7b73f6c095a3b3147f765fbe0485",
+        "binary": {
+          "entry": {
+            "obligations": 2754,
+            "variables": 0,
+            "clauses": 1,
+            "sha256": "403402bd378554f90f91934470a1a456ffbbe37682cf9debc471fd0353dfdf9c",
+            "verdict": "unsat"
+          },
+          "step": {
+            "obligations": 2677,
+            "variables": 364,
+            "clauses": 997,
+            "sha256": "53c543d6a830044b62b9160205c43d10b5e39c9cc8522aa87792502b52b0e1db",
+            "verdict": "unsat"
+          },
+          "wrap": {
+            "obligations": 2677,
+            "variables": 432,
+            "clauses": 1201,
+            "sha256": "5943705e8f6b4622ee08cf6995543100762f166d70fcb94676691f82af35ee07",
+            "verdict": "sat",
+            "saturating_at": "ffffffff"
+          }
+        },
+        "solvers": {
+          "z3": "Z3 version 4.15.5 - 64 bit",
+          "yices-sat": "Yices 2.8.0. Copyright (c) 2026, SRI International."
+        }
+      }
+    },
+    "wait-expanded-peak": {
+      "vectors": "b8c82a2da6ace21d03aed780c66bf58bbe2d518a9b48462e578ad5d89deb5268",
+      "samples": 64453,
+      "upper_feedback_free": true,
+      "bits": 1546872,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          5343,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          0,
+          0,
+          0,
+          16384
+        ]
+      ],
+      "induction": {
+        "prefix": 12,
+        "period": 116,
+        "edges": 256,
+        "obligations": 399360,
+        "program_reads_per_period": 9,
+        "orbit": "e27256007fc0d64013716bfb07611cd4fb8352fc58751a832146a4ac3d3aa269",
+        "program": "313f3a914c6b85d34787bc718d8978d8b3a78d518e8ffee7f94ce38172fa593c"
+      }
+    },
+    "expanded-reserve": {
+      "vectors": "65bc9e272a2cc1f526226d488eb6541daa7bdde9fe25e26c783aa6469d1b6369",
+      "samples": 68549,
+      "upper_feedback_free": true,
+      "bits": 1645176,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          11834,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          1260,
+          1260,
+          0,
+          0
+        ]
+      ]
+    },
+    "wait-expanded-reserve": {
+      "vectors": "9c9470f8fa0c96002aa191de2bcc394191cb14ec4d4d862ee07f600e9d4e9dd1",
+      "samples": 68549,
+      "upper_feedback_free": true,
+      "bits": 1645176,
+      "starts": 1,
+      "memory": [
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          8,
+          16,
+          17284,
+          256,
+          0,
+          0
+        ],
+        [
+          10,
+          32,
+          5661,
+          1024,
+          0,
+          0
+        ],
+        [
+          9,
+          32,
+          0,
+          0,
+          0,
+          16384
+        ]
+      ]
+    }
+  },
+  "negative": {
+    "omission": {
+      "vectors": "9941f7432d2400686960b99412f6c077aecbf6ca56e3c98f16af744d6317ce09",
+      "samples": 176792,
+      "upper_feedback_free": false,
+      "control": "omission",
+      "detected": {
+        "sample": 8216,
+        "bit": 20,
+        "want": 0,
+        "possible": [
+          0,
+          1
+        ]
+      }
+    },
+    "unconstrained_input": {
+      "vectors": "9941f7432d2400686960b99412f6c077aecbf6ca56e3c98f16af744d6317ce09",
+      "samples": 176792,
+      "upper_feedback_free": true,
+      "control": "unconstrained_input",
+      "detected": {
+        "sample": 39017,
+        "bit": 11,
+        "want": 1,
+        "possible": [
+          0,
+          1
+        ]
+      }
+    },
+    "scratch": {
+      "vectors": "b714988cfadc3b8b26bac9b544c775bec6081578511c3f54b5941e2c4a3e350d",
+      "samples": 64453,
+      "upper_feedback_free": true,
+      "control": "scratch",
+      "detected": "scratch access at cut"
+    }
+  },
+  "boundary": {
+    "expanded-peak": {
+      "go_sample": 8209,
+      "all_running_sample": 18126,
+      "boundary_sample": 18157,
+      "rtl_half_step": 2194,
+      "mmio_sha256": "bc4bbb543932ca3d235e165e94f1034af04e61fd8e15b9e966ce15017274a35b",
+      "requests": 2819,
+      "mmio": 1070,
+      "contract_fields": 147,
+      "unique_source_bits": 629,
+      "values_sha256": "acf0b98b6b417fd659ec90a7bdb3fd3aa8eb9c5698a8722656b71b3776e5bc92",
+      "private_bits": 16384,
+      "private_sha256": "6fe5e00cca6d579dfa15d6df80da0150327aec6a40f85cae91e41aa416a26eb5",
+      "netlist": "3ca5baf9472c6a514ac75aed659cddb7d8f4a71df82378371f563f0ae46e011c",
+      "synthesis": "1571c891f005adb7694c0f9344a9c28145eab6233fa29e3639c819964fef14a1",
+      "primitive": "63322f6d2f38f75eb47f0d9568813633255e802162c06faed5b42ffef5ca4e04",
+      "fixture": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327"
+    },
+    "wait-expanded-peak": {
+      "go_sample": 8209,
+      "all_running_sample": 18126,
+      "boundary_sample": 18157,
+      "rtl_half_step": 2194,
+      "mmio_sha256": "bc4bbb543932ca3d235e165e94f1034af04e61fd8e15b9e966ce15017274a35b",
+      "requests": 2819,
+      "mmio": 1070,
+      "contract_fields": 147,
+      "unique_source_bits": 629,
+      "values_sha256": "acf0b98b6b417fd659ec90a7bdb3fd3aa8eb9c5698a8722656b71b3776e5bc92",
+      "private_bits": 16384,
+      "private_sha256": "6fe5e00cca6d579dfa15d6df80da0150327aec6a40f85cae91e41aa416a26eb5",
+      "netlist": "3ca5baf9472c6a514ac75aed659cddb7d8f4a71df82378371f563f0ae46e011c",
+      "synthesis": "1571c891f005adb7694c0f9344a9c28145eab6233fa29e3639c819964fef14a1",
+      "primitive": "63322f6d2f38f75eb47f0d9568813633255e802162c06faed5b42ffef5ca4e04",
+      "fixture": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327"
+    }
+  },
+  "samples": 1137899,
+  "observed_bits": 27309576
+}

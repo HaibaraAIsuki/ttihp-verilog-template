@@ -1,0 +1,118 @@
+{
+  "generated": {
+    "bridge.vh": "4272b4cd7a7fcca0930170e9c63c14b8ff22b815bb4b51f2859b221cb499beb5",
+    "cache/bad.sby": "367b4f14d9e7c199e8889441e5e3ecf81d8737b0234d26c1f920130819909cb6",
+    "cache/cpu.v": "27d79f2930411e18455c18dcab4102f79aa575a7f14a65739b2e8f3ee65d4433",
+    "contract.vh": "f17e7ca05ef7b31f735cc0f09e14344621ac438cf6b6c84da37dda81de21dbe2",
+    "covers.vh": "4d67c2f03c5d9a95b4c2d9e3801cb837b437aa443bcead1f91a62cf9d56fd27e",
+    "cpu.v": "ea9feba20f8e9ed07ade4d69038c47c7bf1818d8c4d493bd144fecfb2a4fc841",
+    "fetch/bad.sby": "367b4f14d9e7c199e8889441e5e3ecf81d8737b0234d26c1f920130819909cb6",
+    "fetch/cpu.v": "550135a2dfc9b06ffc595737de0cd4767609f8ca1019aa8df86ca96a90cd028c",
+    "model.vh": "a209ee0ad7c4fb7c9c2b06dddb16d1c2e71f519bdfd2778a00ba0effec70ace4",
+    "observe.vh": "b6d93e147d02ecb81cd88e9c54f27ff1825a00b0c370a3b6de0b8bc31b9c3395",
+    "rejected.vh": "966d6a26abbab9273874189f9d7bfde8dfe7f94babd2e41a67909917bd441e8f",
+    "saved.vh": "5f2061c6f2c198ad99f6b8eb55d5990e4e3d78cff4f4b8aa6e4d85cbb52abc9f",
+    "wait.sby": "fcc7cf52f3acddf2de28995934d43c74275e27870675c4b5aa7046c7acb03ad1",
+    "writeback/bad.sby": "367b4f14d9e7c199e8889441e5e3ecf81d8737b0234d26c1f920130819909cb6",
+    "writeback/cpu.v": "e96ec7c0b82fdc9849027a8349b075d4a7af78e5df77b32fa84431d5102f4d72"
+  },
+  "jobs": {
+    "cache": {
+      "assertions": 232,
+      "clock_lowering": 1,
+      "depth": 16,
+      "detected_step": 10,
+      "expected_failure": "assert(instr_fence==is_fence);",
+      "reset_assumptions": 1,
+      "status": "FAIL"
+    },
+    "cover": {
+      "clock_lowering": 1,
+      "depth": 40,
+      "reached": {
+        "BAD_ALU": 8,
+        "BAD_ATOMIC": 8,
+        "BAD_BRANCH": 8,
+        "BAD_CSR": 8,
+        "BAD_CUSTOM": 8,
+        "BAD_EBREAK_RS": 8,
+        "BAD_ECALL_RD": 8,
+        "BAD_FENCE_FUNCT": 8,
+        "BAD_FENCE_I": 8,
+        "BAD_FLOAT": 8,
+        "BAD_JALR": 8,
+        "BAD_LOAD": 8,
+        "BAD_LONG": 8,
+        "BAD_MUL": 8,
+        "BAD_ONES": 8,
+        "BAD_RIGHT_IMM": 8,
+        "BAD_SHIFT_IMM": 8,
+        "BAD_SHORT": 8,
+        "BAD_STORE": 8,
+        "BAD_ZERO": 8,
+        "DATA_FENCE": 18,
+        "DATA_REJECT": 18,
+        "FENCE_ALL_ONES": 8,
+        "FENCE_EMPTY": 8,
+        "FENCE_HELD": 15,
+        "FENCE_OLD_BUG": 8,
+        "FENCE_PAUSE": 8,
+        "FENCE_TSO": 8,
+        "MIS_BRANCH": 8,
+        "MIS_DATA": 8,
+        "MIS_JAL": 6,
+        "MIS_JALR": 8,
+        "RESET_HELD": 15,
+        "TAKEN_HELD": 15,
+        "cached": 20,
+        "direct": 18
+      },
+      "reset_assumptions": 1,
+      "status": "PASS"
+    },
+    "fetch": {
+      "assertions": 232,
+      "clock_lowering": 1,
+      "depth": 16,
+      "detected_step": 6,
+      "expected_failure": "assert(!mem_la_write && mem_la_read==(resetn && !next_pc[1]));",
+      "reset_assumptions": 1,
+      "status": "FAIL"
+    },
+    "prove": {
+      "assertions": 232,
+      "clock_lowering": 1,
+      "depth": 8,
+      "reset_assumptions": 1,
+      "status": "PASS"
+    },
+    "writeback": {
+      "assertions": 232,
+      "clock_lowering": 1,
+      "depth": 16,
+      "detected_step": 8,
+      "expected_failure": "assert(!trap && !cpuregs_write && no_data_issue);",
+      "reset_assumptions": 1,
+      "status": "FAIL"
+    }
+  },
+  "sources": {
+    "src/owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+    "src/picorv32.v": "36dc7336bfb3e30922ca5e85c0a1209dcdf0ef7318d6354f5f76dd5bddca271c",
+    "verification/retirement/contract.py": "1f46cc25149f6a79febfc2622f53deed536dd80795b06a858b7ed4ade30a200b",
+    "verification/retirement/dispatch.sby": "f018c931d12580606dc64929d69a90ac6edb32046612e95aa7a741fcb1080360",
+    "verification/retirement/gen.py": "f6698d89ffd5801f0a688e852a9bf50fdbecbb59e7b31d1e839f63c80f8fcec2",
+    "verification/retirement/observe.vh": "6161798f514eff949086b50f7866b1cae9b1b45fe8fa70c7759c655218333f3a",
+    "verification/retirement/rejected.vh": "f94407692a5c84840803720d0437594621367d1fec07d3cdd62ddf81a82d0f13",
+    "verification/retirement/stalls/bridge.vh": "4272b4cd7a7fcca0930170e9c63c14b8ff22b815bb4b51f2859b221cb499beb5",
+    "verification/retirement/stalls/covers.vh": "4d67c2f03c5d9a95b4c2d9e3801cb837b437aa443bcead1f91a62cf9d56fd27e",
+    "verification/retirement/stalls/run.py": "a3127aa964c42a7f412b095656f5d8a57e4a08ebb49dd08afcee9a6d6359227d",
+    "verification/v10/cpu/cpu.sv": "81844a3ed349d26f733294334afb67842d9a0fde9f59ff98b2c573eb756f951e",
+    "verification/v10/cpu/generate.py": "8f32c8137dd565bfde759e557d772e7e1fe2b96d3fddb9e110e65562c93d744a"
+  },
+  "tools": [
+    "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "SBY v0.71-7-gb21f778",
+    "3.2.4"
+  ]
+}

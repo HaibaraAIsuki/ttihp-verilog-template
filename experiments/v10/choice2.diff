@@ -1,0 +1,5 @@
+--- picorv32.v
++++ picorv32.v
+@@ -1335 +1335 @@
+-							!(reg_next_pc[1] || (latched_stalu && alu_out_q[1]));
++							!(latched_stalu ? alu_out_q[1] : reg_next_pc[1]);

@@ -1,6 +1,10 @@
-# PPE-1 handoff · 2026-12-02
+# PPE-1 V10 handoff · 2027-01-01
 
-> Current design on main · [B601 2+2](docs/B601.md) and [programming guide](docs/Programming.md). Check the current commit and its hosted runs before using a physical result.
+Use [V10](docs/V10.md), [verification](docs/V10-verification.md), the [decision record](docs/DECISIONS.md) and [progress record](docs/PROGRESS.md) for this branch. The [2+2 release](https://github.com/HaibaraAIsuki/ttihp-verilog-template/blob/31c4024ff537c6acdb2c0fb8d26d564d4a80f3fa/README.md) remains the comparison baseline. Keep the 50 MHz pin and memory contract. The owner authorized a separate candidate and comparison. Promotion, publication as a release and manufacturing remain separate owner decisions.
+
+The source of record for the physical implementation is the complete branch including the project plugins, [physical plans](physical10/README.md), constraints, hard macro definitions and top-level metadata. For any change, first run the [local regression](README.md#local-checks). Recheck the generated placement, equivalence, extracted timing and hosted build before reusing physical results. An FPGA report must identify its firmware, fixture and RTL revision. GPIO sampling tells us about the prototype and its wiring only.
+
+## Historical handoff · 2026-12-02
 
 > Historical planning record from 2 December 2026. For the merged design see [V9](docs/V9.md), the [programming guide](docs/Programming.md) and the [engine ISA](docs/Engine.md).
 

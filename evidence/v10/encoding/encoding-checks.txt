@@ -1,0 +1,38 @@
+PASS passive taps matched
+PASS single CPU, four distinct running FFs, profile/table/guard FFs on 4 lanes
+clk     U18 RIOB33_X31Y25.IOB_Y0          IBUF  input  pull=none
+ui[1]   L15 RIOB33_X31Y55.IOB_Y1          IBUF  input  pull=none
+ui[2]   K14 RIOB33_X31Y59.IOB_Y0          IBUF  input  pull=none
+uo[0]   J14 RIOB33_X31Y59.IOB_Y1          OBUFT output pull=none
+ui[0]   G14 RIOB33_SING_X31Y99.IOB_Y1     IBUF  input  pull=none
+uo[1]   H15 RIOB33_X31Y61.IOB_Y0          OBUFT output pull=none
+ui[3]   F16 RIOB33_X31Y87.IOB_Y0          IBUF  input  pull=none
+PASS feedback uio[6] IOBUF.O [11491] to pad sampler [5630]
+uio[6]  E17 RIOB33_X31Y93.IOB_Y0          IOBUF inout  pull=none
+PASS feedback uio[7] IOBUF.O [11492] to pad sampler [9535]
+uio[7]  D18 RIOB33_X31Y93.IOB_Y1          IOBUF inout  pull=none
+ui[4]   D20 RIOB33_X31Y91.IOB_Y1          IBUF  input  pull=none
+ui[5]   F17 RIOB33_X31Y87.IOB_Y1          IBUF  input  pull=none
+ui[6]   E19 RIOB33_X31Y89.IOB_Y1          IBUF  input  pull=none
+ui[7]   G17 RIOB33_X31Y67.IOB_Y0          IBUF  input  pull=none
+uo[2]   G19 RIOB33_X31Y63.IOB_Y0          OBUFT output pull=none
+uo[3]   G20 RIOB33_X31Y63.IOB_Y1          OBUFT output pull=none
+uo[4]   G18 RIOB33_X31Y67.IOB_Y1          OBUFT output pull=none
+uo[5]   H20 RIOB33_X31Y65.IOB_Y1          OBUFT output pull=none
+uo[6]   H16 RIOB33_X31Y73.IOB_Y0          OBUFT output pull=none
+uo[7]   J20 RIOB33_X31Y65.IOB_Y0          OBUFT output pull=none
+uio[0]  J19 RIOB33_X31Y79.IOB_Y1          IOBUF inout  pull=none
+uio[1]  H18 RIOB33_X31Y71.IOB_Y1          IOBUF inout  pull=none
+uio[2]  K19 RIOB33_X31Y79.IOB_Y0          IOBUF inout  pull=none
+uio[3]  J18 RIOB33_X31Y71.IOB_Y0          IOBUF inout  pull=none
+PASS feedback uio[4] IOBUF.O [11489] to pad sampler [5639]
+uio[4]  H17 RIOB33_X31Y73.IOB_Y1          IOBUF inout  pull=none
+PASS feedback uio[5] IOBUF.O [11490] to pad sampler [5638]
+uio[5]  K18 RIOB33_X31Y75.IOB_Y1          IOBUF inout  pull=none
+PASS pinned PL bitstream, pin map, XDC, synthesis ports and I/O features {'IBUF': 9, 'IOBUF': 8, 'OBUFT': 8}
+PASS async select from one initialized FF driving one inversion only
+PASS lower UIO T permanently high, sampled upper pads, hardware stimulus firmware
+PASS starting PS, Pi, FTDI and unloaded PL
+PL configuration DONE
+JPROGRAM sent, will check on an independent connection
+PASS PS and Pi boot IDs unchanged, PL unconfigured as on arrival, FTDI attached and exact pins restored

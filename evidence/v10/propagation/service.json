@@ -1,0 +1,633 @@
+{
+  "peak": {
+    "service": {
+      "release": {
+        "cycles": 54336,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11136,
+            "rises": [
+              5,
+              6
+            ],
+            "releases": [
+              4,
+              5
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11136,
+            "rises": [
+              5,
+              6
+            ],
+            "releases": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "compatible": {
+        "cycles": 54336,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11136,
+            "rises": [
+              5,
+              6
+            ],
+            "releases": [
+              4,
+              5
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11136,
+            "rises": [
+              5,
+              6
+            ],
+            "releases": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "reprogrammed": {
+        "cycles": 54336,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11264,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 11264,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      },
+      "strong": {
+        "cycles": 46144,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      },
+      "matched": {
+        "cycles": 46144,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "cycles": 46144,
+        "samples": 4096,
+        "payload": "0b08d6f4b2d9d4c90b0900209a5e16aa1006404f5cfdc27922311af42aaf9b05",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 9216,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "comparisons": {
+      "release-compatible": {
+        "oe_cycles": 0,
+        "common_drive_data_cycles": 0,
+        "inactive_only_cycles": 188,
+        "extra_high_lane_ticks": null
+      },
+      "release-reprogrammed": {
+        "oe_cycles": 256,
+        "common_drive_data_cycles": 448,
+        "inactive_only_cycles": 156,
+        "extra_high_lane_ticks": null
+      },
+      "strong-matched": {
+        "oe_cycles": 0,
+        "common_drive_data_cycles": 0,
+        "inactive_only_cycles": 120,
+        "extra_high_lane_ticks": 0
+      }
+    },
+    "unchanged_wait_outputs": {
+      "strong": 65280,
+      "matched": 64453,
+      "expanded": 64453
+    }
+  },
+  "reserve": {
+    "service": {
+      "release": {
+        "cycles": 58432,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              5
+            ],
+            "releases": [
+              5
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              5
+            ],
+            "releases": [
+              5
+            ]
+          }
+        ]
+      },
+      "compatible": {
+        "cycles": 58432,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              5
+            ],
+            "releases": [
+              5
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              5
+            ],
+            "releases": [
+              5
+            ]
+          }
+        ]
+      },
+      "reprogrammed": {
+        "cycles": 58432,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 12288,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      },
+      "strong": {
+        "cycles": 50240,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 10368,
+            "rises": [
+              4
+            ],
+            "releases": [
+              5
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 10368,
+            "rises": [
+              4
+            ],
+            "releases": [
+              5
+            ]
+          }
+        ]
+      },
+      "matched": {
+        "cycles": 50240,
+        "samples": 4096,
+        "payload": "e5a4f369ce6826bebe043795ef9cfe8021c0c436ef4736863150ac79ae14d378",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 4,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "cycles": 50240,
+        "samples": 4096,
+        "payload": "0b08d6f4b2d9d4c90b0900209a5e16aa1006404f5cfdc27922311af42aaf9b05",
+        "lanes": [
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          },
+          {
+            "addresses": 128,
+            "enabled": 10240,
+            "rises": [
+              4
+            ],
+            "releases": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "comparisons": {
+      "release-compatible": {
+        "oe_cycles": 0,
+        "common_drive_data_cycles": 0,
+        "inactive_only_cycles": 188,
+        "extra_high_lane_ticks": null
+      },
+      "release-reprogrammed": {
+        "oe_cycles": 256,
+        "common_drive_data_cycles": 288,
+        "inactive_only_cycles": 92,
+        "extra_high_lane_ticks": null
+      },
+      "strong-matched": {
+        "oe_cycles": 128,
+        "common_drive_data_cycles": 0,
+        "inactive_only_cycles": 0,
+        "extra_high_lane_ticks": 128
+      }
+    },
+    "unchanged_wait_outputs": {
+      "strong": 69376,
+      "matched": 68549,
+      "expanded": 68549
+    }
+  },
+  "archive": "438cd8b933f4d18a155e5e23b188a517733ca3dc20400f31057fffa0244f93e3"
+}

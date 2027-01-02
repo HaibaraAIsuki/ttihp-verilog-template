@@ -1,0 +1,28 @@
+[tasks]
+table
+mail
+pad
+[options]
+mode bmc
+table: depth 268
+table: skip 261
+mail: depth 42
+pad: depth 62
+pad: multiclock on
+[engines]
+smtbmc boolector
+[script]
+table: read -formal -sv -DSTRICT -DPPE_PORTABLE_RAM boundary.sv ppe_engine.v ppe_sample_filter.v
+table: prep -top boundary
+mail: read -formal -sv -DPPE_PORTABLE_RAM fixture.sv ppe_engine.v ppe_sample_filter.v
+mail: prep -top witness
+pad: read -formal -sv -DPPE_PORTABLE_RAM ppe_engine.v ppe_sample_filter.v router.v release.sv
+pad: prep -top release_check
+[files]
+boundary.sv
+ppe_engine.v
+ppe_sample_filter.v
+forward_properties.vh
+router.v
+release.sv
+fixture.sv

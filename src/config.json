@@ -48,7 +48,7 @@
     },
     "RM_IHPSG13_1P_512x32_c2_bm_bist": {
       "instances": {
-        "soc.genblk3.data0.genblk2.mb": {
+        "soc.scratch.data0.genblk2.mb": {
           "location": [
             554.4,
             36.6
@@ -127,8 +127,8 @@
   "PDN_MACRO_CONNECTIONS": [
     "soc[.]program_ram[.]genblk1[.]mb VPWR VGND VDD! VSS!",
     "soc[.]program_ram[.]genblk1[.]mb VPWR VGND VDDARRAY! VSS!",
-    "soc[.]genblk3[.]data0[.]genblk2[.]mb VPWR VGND VDD! VSS!",
-    "soc[.]genblk3[.]data0[.]genblk2[.]mb VPWR VGND VDDARRAY! VSS!",
+    "soc[.]scratch[.]data0[.]genblk2[.]mb VPWR VGND VDD! VSS!",
+    "soc[.]scratch[.]data0[.]genblk2[.]mb VPWR VGND VDDARRAY! VSS!",
     "soc[.]engine.+0.+[.]genblk1[.]p[.]sram VPWR VGND VDD! VSS!",
     "soc[.]engine.+0.+[.]genblk1[.]p[.]sram VPWR VGND VDDARRAY! VSS!",
     "soc[.]engine.+1.+[.]genblk1[.]p[.]sram VPWR VGND VDD! VSS!",

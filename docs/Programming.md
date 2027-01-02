@@ -44,11 +44,24 @@ To rebuild the supplied images with the GNU RISC-V bare-metal toolchain, includi
 python3 -I -B sdk/firmware.py
 ```
 
-This builds in `sdk/build/` and compares against `test/10.hex` and `test/100.hex`. Each line is one UI byte for one rising edge. For a custom demo work in a copy. The script stops on the first difference and preserves the newly built file for inspection. For the pulse-only variant, replace sdk/demo.cpp in that copy, then boot sdk/build/10.hex after the expected comparison mismatch. With UI and UIO inputs at zero after start, expect UIO0 driven high for 1,025 clocks (20.50 µs at 50 MHz), followed by release and eventually UO `0xc1`. The comparison script and the packaged regression intentionally expect the original multi-stage demo.
+The default build reproduces the archived `test/10.hex` and `test/100.hex`
+in `sdk/build/`. Both this check and the V9 fixture generator use the
+[original helper](../experiments/v8/sdk/ppe.hpp) so their instruction
+schedules stay reproducible. Each line is one UI byte for one rising edge.
+
+Use `python3 -IB sdk/firmware.py --checked` for a new build with the
+[current SDK](../sdk/ppe.hpp). The images go to `sdk/build/checked/`.
+The extra MMIO checks change controller timing. Run
+`python3 -IB verification/retirement/sdk/check.py` to compare both MAC
+pin traces and exercise error handling on the complete RTL. For the
+pulse-only variant, replace `sdk/demo.cpp` in a copy, use `--checked`
+and boot `sdk/build/checked/10.hex`. With UI and UIO inputs at zero after start, expect UIO0 driven high for 1,025 clocks (20.50 µs at 50 MHz), followed by release and eventually UO `0xc1`. The comparison script and the packaged regression intentionally expect the original multi-stage demo.
 
 ## Controller and SRAM
 
-Compile freestanding little-endian RV32I with `-march=rv32i -mabi=ilp32`. The controller has 32 integer registers and starts at PC zero. Hardware multiply, divide, compressed instructions, IRQ, PCPI and cycle/instruction counters are disabled. Illegal-instruction and misalignment traps are enabled. Use aligned accesses. There is no firmware trap handler here. Reset and reload on a CPU trap. Instruction timing varies with the instruction and memory handshake. Schedule bit timing on the engines or stream logic.
+Compile freestanding little-endian RV32I with `-march=rv32i -mabi=ilp32`. The controller has 32 integer registers and starts at PC zero. Hardware multiply, divide, compressed instructions, IRQ, PCPI and cycle/instruction counters are disabled. Illegal-instruction and misalignment traps are enabled. Align words to four bytes and halfwords to two. In the configured V10 core, a misaligned halfword or word load or store traps before any data request reaches SRAM or MMIO. The prefetch of a different instruction can still occur. Byte accesses at odd addresses remain legal. A taken branch or jump to a target with bit 1 set traps. JALR first clears bit 0. A misaligned JAL or JALR leaves its link destination unchanged. For aligned jumps with a nonzero destination the link is PC + 4. An untaken conditional branch ignores the alignment of its unused target. This change does not add recovery or define unsupported MMIO reads. An instruction target that fails alignment cannot issue a read to the rounded address. There is no firmware trap handler here. Reset and reload on a CPU trap. Instruction timing varies with the instruction and memory handshake. Schedule bit timing on the engines or stream logic.
+
+The controller accepts the base FENCE opcode with funct3 zero. Software should write zero in rd and rs1, as specified by the [RV32I memory ordering rules](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html). The core ignores those fields and issues no register write or load/store for any ordering mask or fm value. This single-issue design completes data accesses in order. FENCE.I, CSR access, privileged instructions and optional extensions outside the implemented subset trap. ECALL and EBREAK also end in the trap state.
 
 | Address or storage | Capacity | Use |
 |---|---:|---|
@@ -115,23 +128,47 @@ Use aligned 32-bit volatile loads and stores. The C++ helper `ppe::io(offset)` a
 | `0x4030–0x403c` | R | [V9.1 mailboxes](V9.md), word stride, valid in bit 16 |
 | `0x4020`, `0x4024` | R/W | Reflected CRC-32 polynomial and expected residue for framed MAC |
 | `0x4040 + 4e` | R | Engine status, `e=0..3` |
-| `0x4080 + 4e` | W | Engine command in bits 19:16, argument in bits 15:0. Set other bits to zero |
+| `0x4080 + 4e` | W | Engine command in bits 19:16, argument in bits 15:0. Write zeros in bits 31:20. Hardware ignores those bits |
 | `0x40c0 + 4i` | W | Route slot `i=0..15`, written once per map |
 
 Engine status gives RX head in 31:24, sealed in 23, stop requested in 22, TX count in 21:20, RX count in 19:18, TX ready in 17, RX valid in 16, result in 15:8, fault in 2, done in 1 and running in 0. Reading does not pop the RX queue. Check RX valid before interpreting the head. Both queues hold two bytes. See [Engine.md](Engine.md) for instruction and command details.
+
+Write zero to unused engine argument bits. At the engine input, CLEAR
+ignores all 16 argument bits and can interrupt execution. NOP and READ
+ignore the argument and allow normal execution to continue. An accepted
+CONFIG or DATA consumes only bits 7:0. TXPUSH requires a zero high byte
+and room in the queue. RXPOP requires a zero argument and available data.
+PARK and REQUEST require zero arguments. An invalid argument for one of
+these four commands faults a fault-free engine. These rules apply to
+commands delivered to the engine. At the group controller, even a NOP
+addressed to an armed member cancels that arm. The 16-bit words stored in
+instruction SRAM have a separate [encoding contract](Engine.md).
+
+In the V10 C++ helper, `load` and `start` require a non-null image
+and a length of 1–256 words before packing a command. An out-of-range
+size cannot truncate to a different valid length. `load`, `start` and
+`wait` return `Error::denied` for an unowned engine, an existing
+controller rejection, a stream lease or the router guard interval.
+Inspect the rejection cause and explicitly acknowledge it before
+retrying. The helper leaves the sticky diagnostic intact. A length
+mismatch detected by START returns `Error::fault`. The engine exposes
+no digest of the resident image for START to check. Use the same
+descriptor as the successful load, and reload when in doubt.
 
 `Engine::load` clears the engine, configures its pins, appends the words and checks SEAL. `start` checks the sealed status and submits data and length. The hardware START command checks the nonzero length against the loaded length. Raw commands can bypass the SDK seal policy. Check the controller rejection flag and engine status after issuing commands. A wait timeout leaves the engine state unchanged. Request a cooperative stop at a program checkpoint or use engine PARK to abort and release outputs. PARK retains the image and resets the engine configuration, including open-drain defaults. Reconfigure before reusing a push-pull image.
 
 ## Optional B601 profile
 
-PPE0 and PPE1 can use a sampled-level guard and a 128-word table. PPE2 and PPE3 run ordinary programs. All four start in the base profile and use the same public pin interface.
+PPE0 through PPE3 can independently select the sampled-level guard and a 128-word table. All four start in the base profile and use the same public pin interface. Ordinary programs can use all 256 words. A B601 program reserves the entire upper half for data. The [2+2 release](https://github.com/HaibaraAIsuki/ttihp-verilog-template/blob/31c4024ff537c6acdb2c0fb8d26d564d4a80f3fa/docs/Programming.md) rejects the B601 command on PPE2 and PPE3. Identify the hardware revision before issuing commands.
 
 1. CLEAR, APPEND the 256 words and SEAL the full image including table words. Require the sealed bit with fault and running clear.
 2. Set WINDOW to an inclusive code interval in words 0 through 127. For example, write `0x000a0700` to select words 0 through 7.
-3. On an idle PPE0 or PPE1 write `0x000eb601` to `0x4080` or `0x4084` respectively. Check fault bit 2 at `0x4040` or `0x4044`. A rejected selection faults the engine. PARK clears a fault and retains the loaded image. CLEAR before changing profiles.
-4. Configure drive and filtering after WINDOW. START with `0x00050100` for the full 256-word image, or use an eligible group launch. Observe the [guard and table timing](Engine.md#b601-profile-on-ppe0-and-ppe1) when budgeting a program.
+3. For idle PPE i, where i is 0 through 3, write `0x000eb601` to `0x4080 + 4*i`. Check fault bit 2 at `0x4040 + 4*i`. A rejected selection faults the engine. PARK clears a fault and retains the loaded image and active profile. CLEAR before changing profiles.
+4. Configure drive and filtering after WINDOW. START with `0x00050100` for the full 256-word image, or use an eligible group launch. Observe the [guard and table timing](Engine.md#b601-profile-on-all-four-engines) when budgeting a program.
 
-The `b601_pair` cocotb test uses the same 256-word image on all four engines. It expects the last two engines to reject profile selection, then parks them and runs their legacy entry points. The fixture in [test/b601.code](../test/b601.code) is the linked RV32I image before padding and boot framing. With the project RISC-V GCC 13.2.0 toolchain and cocotb installed, use `make -C test check-b601-image` to check the linked bytes against [test/b601.c](../test/b601.c). Normal tests require no cross compiler.
+The `b601_quad` cocotb test exercises a malformed selection and valid operation on every engine. The [linked RV32I image](../test/b601.code) precedes boot padding and framing. With RISC-V GCC 13.2.0 and cocotb installed, `make -C test check-v10-images` also checks the 97-word and 99-word SPI fixtures. The [build script](../programs/v10/build.py) produces fully framed loader inputs and private images. The 99-word program assumes all 128 table entries are valid. Use the 97-word version when the branch on a table miss is required.
+
+A writer fault at edge E masks that slot's data, valid and fresh signals by E+1. A read sampled on E still sees the previous commit. Normal END preserves a publication. A CPU read issued before the fault can complete after it. See [the mailbox contract](Engine.md#register-and-mailbox-extensions).
 
 ## Pin mapping and handoff
 

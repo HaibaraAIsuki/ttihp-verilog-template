@@ -1,4 +1,4 @@
-// The same pin-only fixture exercises B601 selection, mailbox exchange,
+// V10 pin-only fixture exercises four concurrent SPI targets, mailbox exchange,
 // group launch, both MAC rates and the original targets in RTL and GL.
 `default_nettype none
 `timescale 1ns / 1ps

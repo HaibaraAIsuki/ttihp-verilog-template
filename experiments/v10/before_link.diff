@@ -1,0 +1,10 @@
+--- picorv32.v
++++ picorv32.v
+@@ -1330,6 +1330 @@
+-					// PPE-1 V10. JAL and JALR otherwise write the link before
+-					// a halfword-only target trips the instruction alignment trap.
+-					// JALR clears bit 0. Only bit 1 distinguishes a bad target.
+-					// Conditional branches have no link (latched_rd is zero).
+-					cpuregs_write = !CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ ||
+-							!(reg_next_pc[1] || (latched_stalu && alu_out_q[1]));
++					cpuregs_write = 1;

@@ -1,0 +1,76 @@
+{
+  "layout": "selected",
+  "tag": "idle/matched-reserve-8",
+  "vcd": "5930cfab96ddf84c22bfa39771f54c20f052419e4482a196a86691ab97e6f0dc",
+  "inputs": "dac3edbaf9e0f4bed89c55dda27c672408951d5070e9c57939b51158939e31c1",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "5d805671783babfe598ed6758e9d3163e557a2a0405aa16381ef7df813c8d1ec",
+  "counts": {
+    "program": {
+      "read": 3898,
+      "write": 0,
+      "enabled": 3898,
+      "distinct": 9
+    },
+    "scratch": {
+      "read": 0,
+      "write": 0,
+      "enabled": 0,
+      "distinct": 0
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    },
+    "PPE3": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 70
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0002047737216,
+      "scratch": 1.639835682e-05,
+      "PPE0": 0.0002546553733,
+      "PPE1": 0.0002546553733,
+      "PPE2": 0.0002546393371,
+      "PPE3": 0.0002546393371
+    },
+    "slow": {
+      "program": 0.0001632001804,
+      "scratch": 2.027106166e-05,
+      "PPE0": 0.0002139966382,
+      "PPE1": 0.0002139966382,
+      "PPE2": 0.0002139806747,
+      "PPE3": 0.0002139806747
+    },
+    "fast": {
+      "program": 0.0002644828055,
+      "scratch": 2.251889237e-05,
+      "PPE0": 0.0003297493095,
+      "PPE1": 0.0003297493095,
+      "PPE2": 0.0003297281801,
+      "PPE3": 0.0003297281801
+    }
+  }
+}

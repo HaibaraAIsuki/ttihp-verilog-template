@@ -19,12 +19,11 @@ int demo(unsigned hart) {
         cmd[i] = 0xda0b3;  // SEAL, CRC over all 256 words, high bytes first
         cmd[i] = 0xa0700;  // WINDOW 0..7
         if ((status[i] & 0x800007) != 0x800000) return 2;
+        cmd[i] = 0xeb600;  // Wrong magic must still fault on all four.
+        if ((status[i] & 0x800007) != 0x800004) return 5;
+        cmd[i] = 0xb0000;  // PARK, preserve sealed image and clear the fault.
         cmd[i] = 0xeb601;
-        if ((status[i] & 0x800007) != (i < 2 ? 0x800000 : 0x800004)) return 3;
-        if (i >= 2) {
-            cmd[i] = 0xb0000;  // PARK clears the expected rejection
-            cmd[i] = 0xa0908;  // select the legacy entry point
-        }
+        if ((status[i] & 0x800007) != 0x800000) return 3;
         cmd[i] = 0x30000;  // push-pull
         cmd[i] = 0x50100;  // START with the full upload length
         unsigned budget = 64;

@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "limit_fault",
+      "start": 0,
+      "boot": "0a4a92cbf628831aeb5b93fa4239d87581c94378065b4f6e253d1a99c4e47d0b",
+      "end": 39501,
+      "status": 193,
+      "commands": 80
+    },
+    {
+      "name": "mail",
+      "start": 39501,
+      "boot": "59617d5c59cc9cf260badfa3596a244de6c796111937572d760e374efb82871f",
+      "end": 52211,
+      "status": 193,
+      "commands": 90
+    },
+    {
+      "name": "release",
+      "start": 52211,
+      "boot": "9cb38dda9e038e55477146e111fb77618f75f8aa1b11b2c06c63d0be92485a36",
+      "end": 62521,
+      "status": 193,
+      "commands": 128
+    },
+    {
+      "name": "legal_wide",
+      "start": 62521,
+      "boot": "e51e20b6f14f1a1288036b27c55ddd1a9001a12d4837eae49b12ec10da6f019b",
+      "end": 70861,
+      "status": 193,
+      "commands": 136
+    },
+    {
+      "name": "bad_read",
+      "start": 70861,
+      "boot": "8f5d255741c79dac1946dc9ec27e47161092a71c14fb8f0793a43faf8a643004",
+      "end": 79201,
+      "status": 225,
+      "commands": 145
+    },
+    {
+      "name": "sw_4015",
+      "start": 79201,
+      "boot": "c9cc0dc5a675472e267d1bb38a52526751536b87b938a6a406b92516cf76c6aa",
+      "end": 87541,
+      "status": 208,
+      "commands": 153
+    },
+    {
+      "name": "sw_4005",
+      "start": 87541,
+      "boot": "bd8861a7bd811f0e7e4698f16519407f2cbf0b646d6777a34e92707fc11b895a",
+      "end": 95881,
+      "status": 208,
+      "commands": 161
+    },
+    {
+      "name": "sh_4005",
+      "start": 95881,
+      "boot": "bf27778c22527aca2a3321172bf8cebd6382e276aefc75ee82c7d8b57fd1c2ab",
+      "end": 104221,
+      "status": 208,
+      "commands": 169
+    },
+    {
+      "name": "sw_4007",
+      "start": 104221,
+      "boot": "7148d946df2b61aa2e59ccb7091b3172eb366761001a8d75f380936c08b011be",
+      "end": 112561,
+      "status": 208,
+      "commands": 177
+    },
+    {
+      "name": "bad_crc",
+      "start": 112561,
+      "boot": "f140ff257ff738d49c5dd9be7e0e2370876bedb8a49ac724fa6723ec80252839",
+      "end": 120901,
+      "status": 97,
+      "commands": 184
+    },
+    {
+      "name": "spi_6_4",
+      "start": 120901,
+      "boot": "33a0add32c9de7eeb1d9cae4aa661bc827f5403bc2b9ce68568db5f240ff3328",
+      "end": 149202,
+      "commands": 1863
+    },
+    {
+      "name": "spi_5_4",
+      "start": 149202,
+      "boot": "33a0add32c9de7eeb1d9cae4aa661bc827f5403bc2b9ce68568db5f240ff3328",
+      "end": 176792,
+      "commands": 3542
+    }
+  ],
+  "stimulus_cycles": 176792,
+  "directed_clocks": 576,
+  "commands": 3542,
+  "edges": 8,
+  "pulses": 12,
+  "nibbles": 98352,
+  "traces": {
+    "boot.hex": "4f1d149b85554c958d2a85808c7a7cbf2549f9613fafc9dff839dae0bb455bd7",
+    "table.hex": "59426f533eb8613ceab1b2091a221c40abcaf0326abe843b428ef903ef2774b4",
+    "levels.txt": "739c77465cb384737cc60d72364bb993d488712b0768825fa153a3f773c5225e",
+    "sequence.txt": "7ad8adcda98316adae4688264499701bab5541a3172de9aaaa4ae8b9ceda942a"
+  }
+}

@@ -1,0 +1,12 @@
+[options]
+mode bmc
+depth 6
+expect fail
+[engines]
+smtbmc boolector
+[script]
+read -formal -sv -DPPE_PORTABLE_RAM mutated.sv
+prep -top unit -flatten
+[files]
+mutated.sv
+check.vh

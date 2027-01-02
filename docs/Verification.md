@@ -1,5 +1,7 @@
 # Verification and limitations
 
+The [V10 verification guide](V10-verification.md) describes the current proofs, negative controls, timing experiments and hardware comparisons. The following checks retain coverage of earlier workloads.
+
 Run from the extracted repository root. The controller upload and protocol handoffs use the top-level pins. The reference peer checks firmware-specific traces. With Python and Icarus installed, run the standalone tests first.
 
     sha256sum -c MANIFEST.sha256
@@ -15,6 +17,6 @@ Review power connectivity after extension. The earlier generator checks
 a partial grid before the macro stripes are added. The project rechecks VPWR
 and VGND and stops on connectivity errors. Check routed timing, electrical
 limits, antennas, LVS, illegal overlaps and the external precheck separately.
-The viewer may publish layout artifacts.
+The V10 branch runs the build and checks. Only the default branch may publish the viewer.
 
 AI assisted with the RTL experiments, firmware, tests, documentation, physical troubleshooting and evidence review. A human owner must review design choices, constraints, licensing and qualification before submission. This is an experimental validation branch. It does not include the entire external research test collection or demonstrate certification.

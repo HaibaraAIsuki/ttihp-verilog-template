@@ -1,0 +1,76 @@
+{
+  "layout": "release",
+  "tag": "idle/strong-reserve-8",
+  "vcd": "04a424aaf92be584e72532808bc5b0dba214b79efcbd0449ed4ce101f6ea4261",
+  "inputs": "a302da71b630b3a94e6c47a1bbfce1f074b86677cd8016bdcbd375f6ff3b3f36",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "f0c1d182e4b43346943c322318cb46e095baa65bb1d60ff0fe2242581c2bb9bf",
+  "counts": {
+    "program": {
+      "read": 3898,
+      "write": 0,
+      "enabled": 3898,
+      "distinct": 9
+    },
+    "scratch": {
+      "read": 0,
+      "write": 0,
+      "enabled": 0,
+      "distinct": 0
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 44096,
+      "write": 0,
+      "enabled": 44096,
+      "distinct": 122
+    },
+    "PPE3": {
+      "read": 44096,
+      "write": 0,
+      "enabled": 44096,
+      "distinct": 122
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0002047912712,
+      "scratch": 1.641093877e-05,
+      "PPE0": 0.0002546553733,
+      "PPE1": 0.0002546553733,
+      "PPE2": 0.0006253493484,
+      "PPE3": 0.0006253493484
+    },
+    "slow": {
+      "program": 0.0001632332569,
+      "scratch": 2.028718154e-05,
+      "PPE0": 0.0002139966382,
+      "PPE1": 0.0002139966382,
+      "PPE2": 0.000523058814,
+      "PPE3": 0.000523058814
+    },
+    "fast": {
+      "program": 0.0002645837667,
+      "scratch": 2.254871288e-05,
+      "PPE0": 0.0003297493095,
+      "PPE1": 0.0003297493095,
+      "PPE2": 0.0008073255303,
+      "PPE3": 0.0008073255303
+    }
+  }
+}

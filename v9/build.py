@@ -3,6 +3,8 @@ from pathlib import Path
 import sys, binascii, subprocess as sp
 here = Path(__file__).resolve().parent
 sdk = here.parent / "sdk"
+# Preserve cycle-exact V9 images with the original Engine helper.
+fixture_headers = here.parent / "experiments/v8/sdk"
 sys.path.insert(0, str(sdk))
 from assembler import assemble, encode_v9
 
@@ -22,7 +24,7 @@ def build(name, programs, client):
     sp.run([gcc+'gcc',*flags,'-c',sdk/'crt.S','-o',folder/'crt.o'],check=True)
     sp.run([gcc+'g++',*flags,'-Os','-ffreestanding','-nostdlib','-fno-exceptions','-fno-rtti',
             '-msmall-data-limit=0','-Wall','-Wextra','-Werror','-DHARTS=1','-DLANES=4',
-            '-I',sdk,'-T',sdk/'rv.ld',folder/'crt.o',folder/'client.cpp','-o',folder/'image.elf'],check=True)
+            '-I',fixture_headers,'-I',sdk,'-T',sdk/'rv.ld',folder/'crt.o',folder/'client.cpp','-o',folder/'image.elf'],check=True)
     sp.run([gcc+'objcopy','-O','binary',folder/'image.elf',folder/'image.bin'],check=True)
     raw = (folder/'image.bin').read_bytes()
     print(name,len(raw),'bytes')

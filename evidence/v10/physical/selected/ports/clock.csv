@@ -1,0 +1,10 @@
+corner,high_pct,sinks,max_slew_ns
+nom_fast_1p32V_m40C,45,3094,0.229787
+nom_typ_1p20V_25C,45,3094,0.25322
+nom_slow_1p08V_125C,45,3094,0.362988
+nom_fast_1p32V_m40C,50,3094,0.229787
+nom_typ_1p20V_25C,50,3094,0.25322
+nom_slow_1p08V_125C,50,3094,0.362988
+nom_fast_1p32V_m40C,55,3094,0.229787
+nom_typ_1p20V_25C,55,3094,0.25322
+nom_slow_1p08V_125C,55,3094,0.362988

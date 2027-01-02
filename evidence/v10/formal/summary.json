@@ -1,0 +1,15 @@
+{
+  "chip_assertions": 1030,
+  "chip_assumptions": [
+    "; yosys-smt2-assume 0 _witness_.check_flatten_chip__boot_vh_35_assume_1640 boot.vh:35.17-35.34"
+  ],
+  "cover_hits": 133,
+  "jobs": {
+    "bmc": 12,
+    "cover": 17,
+    "negative": 9,
+    "prove": 18
+  },
+  "total": 56,
+  "vendor_models": true
+}

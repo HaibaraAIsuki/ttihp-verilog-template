@@ -1,0 +1,38 @@
+[tasks]
+boot
+glue
+ppe
+wireio
+chip
+[options]
+mode prove
+boot: depth 7
+glue: depth 8
+ppe: depth 10
+wireio: depth 10
+chip: depth 12
+multiclock on
+[engines]
+smtbmc boolector
+[script]
+~chip: read_verilog -sv picorv32.v
+chip: read_verilog -formal -sv -DRISCV_FORMAL -DCPU_CHECK picorv32.v
+boot: read_verilog -formal -sv -DBOOT -DPPE_PORTABLE_RAM top.v owned.v formal_top.sv ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+glue: read_verilog -formal -sv -DGLUE -DPPE_PORTABLE_RAM top.v owned.v formal_top.sv ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+chip: read_verilog -formal -sv -DGLUE -DBOOT -DPPE_CHECK -DWIRE_CHECK -DMEM_CHECK -DPPE_PORTABLE_RAM top.v owned.v formal_top.sv ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+ppe: read_verilog -formal -sv -DGLUE -DPPE_CHECK -DPPE_PORTABLE_RAM top.v owned.v formal_top.sv ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+wireio: read_verilog -formal -sv -DGLUE -DWIRE_CHECK -DPPE_PORTABLE_RAM top.v owned.v formal_top.sv ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+prep -top formal_top -flatten
+[files]
+top.v
+owned.v
+formal_top.sv
+boot.vh
+glue.vh
+forward_properties.vh
+picorv32.v
+ppe_engine.v
+ppe_sample_filter.v
+stream.v
+mac.v
+router.v

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+read_json operators.json
+bmuxmap
+bwmuxmap
+demuxmap
+check -assert
+xprop -required -formal -split-outputs -assume-def-inputs
+chformal -remove
+opt_clean
+read_verilog compare.v
+hierarchy -check -top compare
+flatten
+proc
+opt_clean
+check -assert
+opt -fast
+stat
+write_rtlil merged.il
+delete -output w:diff w:eligible w:released
+opt_clean -purge
+opt -fast
+techmap
+opt -fast
+aigmap
+opt_clean
+check -assert
+stat
+write_aiger -symbols signal.aig

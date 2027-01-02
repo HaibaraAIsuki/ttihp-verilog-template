@@ -1,0 +1,73 @@
+{
+  "definition": "98defd9b51c7d1ef3837b7dbc628a492b4b78a6d13dd797cff0fa0b67d977776",
+  "queries": "ac31f2d94fbef5ee82808a63d17bd56618cec0c1cb4a5a870f0814b51299387a",
+  "clocks": 3094,
+  "max_clock_slew_ns": 0.362988,
+  "pairs": 17,
+  "max_origin_distance_um": 604.44,
+  "setup_ports": 378,
+  "hold_ports": 378,
+  "sync_checks": 306,
+  "input_hold": {
+    "signal": "ena",
+    "direction": "input",
+    "start": "ena",
+    "end": "_56407_/RESET_B",
+    "check": "min",
+    "slack_ns": 2.606789,
+    "corner": "nom_slow_1p08V_125C",
+    "high_pct": 45
+  },
+  "output_hold": {
+    "signal": "uo_out[4]",
+    "direction": "output",
+    "start": "_56541_/Q",
+    "end": "uo_out[4]",
+    "check": "min",
+    "slack_ns": 4.707779,
+    "corner": "nom_fast_1p32V_m40C",
+    "high_pct": 45
+  },
+  "sync_hold": {
+    "signal": "soc.engine[3].genblk1.p.synchronized[1]",
+    "first": "_56413_",
+    "second": "_56409_",
+    "intermediate": "padshort_544 padshort_545",
+    "distance_um": 16.26,
+    "corner": "nom_fast_1p32V_m40C",
+    "high_pct": 45,
+    "check": "min",
+    "slack_ns": 0.171195
+  },
+  "input_setup": {
+    "signal": "ui_in[1]",
+    "direction": "input",
+    "start": "ui_in[1]",
+    "end": "_56771_/D",
+    "check": "max",
+    "slack_ns": 8.57664,
+    "corner": "nom_slow_1p08V_125C",
+    "high_pct": 45
+  },
+  "output_setup": {
+    "signal": "uio_oe[1]",
+    "direction": "output",
+    "start": "_56630_/Q",
+    "end": "uio_oe[1]",
+    "check": "max",
+    "slack_ns": 2.056679,
+    "corner": "nom_slow_1p08V_125C",
+    "high_pct": 55
+  },
+  "sync_setup": {
+    "signal": "soc.engine[3].genblk1.p.synchronized[2]",
+    "first": "_56414_",
+    "second": "_56410_",
+    "intermediate": "padshort_570 padshort_571",
+    "distance_um": 149.22,
+    "corner": "nom_slow_1p08V_125C",
+    "high_pct": 45,
+    "check": "max",
+    "slack_ns": 17.966877
+  }
+}

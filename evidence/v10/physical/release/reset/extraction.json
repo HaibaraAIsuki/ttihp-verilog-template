@@ -1,0 +1,236 @@
+{
+  "all_drivers": 1287,
+  "direct_reset_nets": 1216,
+  "groups": {
+    "1": {
+      "nets": 124,
+      "sinks": 124,
+      "stats": {
+        "SS_charge_fraction": {
+          "maximum": 0.2654099,
+          "median": 0.10227565,
+          "p99": 0.2613913
+        },
+        "coupled_fF": {
+          "maximum": 2.124192,
+          "median": 0.6437645,
+          "p99": 1.992421
+        },
+        "ff_load_fF": {
+          "maximum": 9.832642,
+          "median": 6.8941095,
+          "p99": 8.537811
+        },
+        "ff_tau_ps": {
+          "maximum": 0.787959,
+          "median": 0.5276455,
+          "p99": 0.787522
+        },
+        "ground_fF": {
+          "maximum": 2.25186,
+          "median": 0.781985,
+          "p99": 1.516622
+        },
+        "max_R_ohm": {
+          "maximum": 124.944,
+          "median": 84.3466,
+          "p99": 124.9028
+        },
+        "ss_load_fF": {
+          "maximum": 9.116762,
+          "median": 6.1782295000000005,
+          "p99": 7.821931
+        },
+        "ss_tau_ps": {
+          "maximum": 0.698514,
+          "median": 0.467049,
+          "p99": 0.698181
+        },
+        "wire_fF": {
+          "maximum": 4.37605,
+          "median": 1.4375200000000001,
+          "p99": 3.08122
+        }
+      }
+    },
+    "2": {
+      "nets": 346,
+      "sinks": 692,
+      "stats": {
+        "SS_charge_fraction": {
+          "maximum": 0.3024088,
+          "median": 0.12871329999999997,
+          "p99": 0.2929149
+        },
+        "coupled_fF": {
+          "maximum": 6.086377,
+          "median": 1.6869480000000001,
+          "p99": 4.654003
+        },
+        "ff_load_fF": {
+          "maximum": 21.558083,
+          "median": 14.324189,
+          "p99": 17.811104
+        },
+        "ff_tau_ps": {
+          "maximum": 2.247885,
+          "median": 0.9029955000000001,
+          "p99": 1.925611
+        },
+        "ground_fF": {
+          "maximum": 4.626045,
+          "median": 1.685669,
+          "p99": 3.904969
+        },
+        "max_R_ohm": {
+          "maximum": 211.227,
+          "median": 87.3748,
+          "p99": 169.4348
+        },
+        "ss_load_fF": {
+          "maximum": 20.126323,
+          "median": 12.892429,
+          "p99": 16.379344
+        },
+        "ss_tau_ps": {
+          "maximum": 2.021147,
+          "median": 0.8090465,
+          "p99": 1.728142
+        },
+        "wire_fF": {
+          "maximum": 10.6449,
+          "median": 3.41101,
+          "p99": 6.89793
+        }
+      }
+    },
+    "3": {
+      "nets": 746,
+      "sinks": 2238,
+      "stats": {
+        "SS_charge_fraction": {
+          "maximum": 0.2828373,
+          "median": 0.11202405,
+          "p99": 0.2533278
+        },
+        "coupled_fF": {
+          "maximum": 7.538751,
+          "median": 2.1361654999999997,
+          "p99": 5.652007
+        },
+        "ff_load_fF": {
+          "maximum": 28.801655,
+          "median": 21.275364500000002,
+          "p99": 25.714717
+        },
+        "ff_tau_ps": {
+          "maximum": 2.873807,
+          "median": 1.2578070000000001,
+          "p99": 2.24559
+        },
+        "ground_fF": {
+          "maximum": 5.442257,
+          "median": 2.7284465,
+          "p99": 4.651596
+        },
+        "max_R_ohm": {
+          "maximum": 174.2552,
+          "median": 90.2691,
+          "p99": 172.566
+        },
+        "ss_load_fF": {
+          "maximum": 26.654015,
+          "median": 19.1277245,
+          "p99": 23.567077
+        },
+        "ss_tau_ps": {
+          "maximum": 2.599263,
+          "median": 1.1296655,
+          "p99": 2.001215
+        },
+        "wire_fF": {
+          "maximum": 12.4319,
+          "median": 4.9056,
+          "p99": 9.34495
+        }
+      }
+    }
+  },
+  "header": "*SPEF \"ieee 1481-1999\"\n*DESIGN \"tt_um_haibara_ppe1_cplus\"\n*DATE \"02:30:36 Thursday December 31, 2026\"\n*VENDOR \"The OpenROAD Project\"\n*PROGRAM \"OpenROAD\"\n*VERSION \"lln-26.4.post5\"\n*DESIGN_FLOW \"NAME_SCOPE LOCAL\" \"PIN_CAP NONE\"\n*DIVIDER /\n*DELIMITER :\n*BUS_DELIMITER []\n*T_UNIT 1 NS\n*C_UNIT 1 PF\n*R_UNIT 1 OHM\n*L_UNIT 1 HENRY\n\n",
+  "label": "base01",
+  "master_counts": {
+    "sg13cmos5l_dfrbpq_1": 3054
+  },
+  "mixed_recognized_prefixes_by_fanout": {},
+  "netlist_sha256": "64756b486e18b09548a00a3b950878329ae98a2c37ea681a36cd1f466f94c75b",
+  "rcx_threshold": [
+    "[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded."
+  ],
+  "selected": [
+    [
+      "net17639",
+      1,
+      [
+        "ss_load_fF",
+        "coupled_fF"
+      ]
+    ],
+    [
+      "net17243",
+      1,
+      [
+        "ss_tau_ps",
+        "max_R_ohm"
+      ]
+    ],
+    [
+      "net18431",
+      1,
+      [
+        "SS_charge_fraction"
+      ]
+    ],
+    [
+      "net17541",
+      2,
+      [
+        "ss_load_fF",
+        "coupled_fF",
+        "SS_charge_fraction"
+      ]
+    ],
+    [
+      "net17550",
+      2,
+      [
+        "ss_tau_ps",
+        "max_R_ohm"
+      ]
+    ],
+    [
+      "net16650",
+      3,
+      [
+        "ss_load_fF",
+        "coupled_fF",
+        "SS_charge_fraction"
+      ]
+    ],
+    [
+      "net19255",
+      3,
+      [
+        "ss_tau_ps"
+      ]
+    ],
+    [
+      "net19316",
+      3,
+      [
+        "max_R_ohm"
+      ]
+    ]
+  ],
+  "spef_sha256": "05dfb845137fbf35b9be9ddd6bd408271ad548771f9929a0a1b775fae1747651",
+  "unclassified_sinks": 170
+}

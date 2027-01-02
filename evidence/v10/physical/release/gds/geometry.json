@@ -1,0 +1,58 @@
+{
+  "gds_digest": "312fc88962902d4ecefc06f2be8cdec95e3b2aa46ccad34ac96fc3ca0a8da823",
+  "def_digest": "9d9575842430cd7d960d478c7b24de1881612dd15f1950f5d17327069494a577",
+  "klayout": "0.30.14",
+  "comparison": true,
+  "components": 86888,
+  "standard_cells": 86882,
+  "macros": 6,
+  "active_um2": 487405.9008,
+  "signal_pins": 43,
+  "user_pins": 24,
+  "metals": {
+    "Metal1": {
+      "layer": "8/0",
+      "area_um2": 484526.22905,
+      "mean_pct": 39.54486318984551,
+      "peak_pct": 42.648969,
+      "peak_xy_um": [
+        1100.0,
+        500.0
+      ]
+    },
+    "Metal2": {
+      "layer": "10/0",
+      "area_um2": 258982.043475,
+      "mean_pct": 21.13695578034156,
+      "peak_pct": 40.2134,
+      "peak_xy_um": [
+        825.0,
+        75.0
+      ]
+    },
+    "Metal3": {
+      "layer": "30/0",
+      "area_um2": 350581.771725,
+      "mean_pct": 28.61291581035983,
+      "peak_pct": 44.05,
+      "peak_xy_um": [
+        350.0,
+        225.0
+      ]
+    },
+    "Metal4": {
+      "layer": "50/0",
+      "area_um2": 379165.9075,
+      "mean_pct": 30.945825095453863,
+      "peak_pct": 50.58,
+      "peak_xy_um": [
+        850.0,
+        75.0
+      ]
+    }
+  },
+  "window_um": 100,
+  "step_um": 25,
+  "anchors": 1716,
+  "extra_edge_windows": true
+}

@@ -42,7 +42,10 @@ module ppe_engine #(parameter ENHANCED=1) (
     // length is the validity frontier. Only words previously appended after
     // the latest reset/CLEAR may retire. The RAM needs no reset circuitry.
     reg [8:0] length, pc;
+    // Fold the uploaded length into the inclusive upper limit during
+    // programming. A selected window stays fixed on later appends.
     reg [7:0] base, last;
+    reg fixed_window;
     reg [7:0] return_pc;
     reg link_valid;
     wire [8:0] next_pc = pc + 1'b1;
@@ -71,7 +74,7 @@ module ppe_engine #(parameter ENHANCED=1) (
     wire [1:0] lane = insn[1:0];
     wire direction = insn[2];
     wire [7:0] target_pc = insn[7:0];
-    wire bad_target = target_pc < base || target_pc > last || {1'b0, target_pc} >= length;
+    wire bad_target = target_pc < base || target_pc > last;
     wire [7:0] count_value = insn[7:0];
     wire [1:0] wait_lane = insn[11:10];
     wire wait_level = insn[9];
@@ -147,18 +150,18 @@ module ppe_engine #(parameter ENHANCED=1) (
     wire tbl_req = isolated && insn[15:8] == 8'ha5 && insn[5:0] == 0;
     wire [7:0] tbl_addr = {insn[7:6],rx[5:0]};
     wire tbl_bad = !tbl_addr[7]; // B601 always has exactly 256 uploaded words
-    wire in_exec = pc < length && pc >= {1'b0, base} && pc <= {1'b0,last};
+    wire in_exec = pc <= {1'b0,last};
     // Publishing is a retirement effect. The receiver sees the previous
     // committed pair on a simultaneous snapshot.
     wire mail_retire = rst_n && !guard_hit && !returning && running && !fault && !host_action &&
-        pc < length && pc >= {1'b0,base} && pc <= {1'b0,last};
+        in_exec;
     assign publish = mail_retire && insn == 16'ha108;
     // A107 is the original V9 SNAP. A110..A117 carry the source in bits 1:0.
     assign inbox_sel = insn[4] ? insn[1:0] : 2'd1;
     assign snapshot = mail_retire && (insn == 16'ha107 || insn[15:2] == 14'h2844);
 
     wire execute_queue = rst_n && !guard_hit && !returning && !fault && !host_action && running &&
-                         pc < length && pc >= {1'b0, base} && pc <= {1'b0, last} && op == I_QUEUE;
+                         in_exec && op == I_QUEUE;
     wire queue_ready = imm[11] ? (rx_count != 2) : (tx_count != 0);
     wire queue_forever = imm[10:0] == 11'h7ff;
     wire queue_expired = !queue_forever && elapsed == {1'b0, imm[10:0]};
@@ -175,44 +178,23 @@ module ppe_engine #(parameter ENHANCED=1) (
     // need comparisons, which can run before the address mux.
     wire target_changed = target_pc != pc[7:0];
     wire return_changed = return_pc != pc[7:0];
-    reg fetch_changed;
-    reg [7:0] next_fetch;
-    always @* begin
-        if (!running) begin
-            next_fetch = base;
-            fetch_changed = 1'b0;
-        end else if (guard_hit) begin
-            next_fetch = guard_pc;
-            fetch_changed = 1'b1; // also refetch if returning a table word
-
-        end else if (returning) begin
-            next_fetch = pc[7:0];
-            fetch_changed = in_exec;
-        end else if (tbl_req) begin
-            next_fetch = tbl_addr;
-            fetch_changed = !tbl_bad;
-        end else begin
-            next_fetch = next_pc[7:0];
-            fetch_changed = 1'b1;
-            case (op)
-                I_DELAY: if (elapsed != imm)
-                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
-                I_WAIT: if (sampled[wait_lane] != wait_level)
-                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
-                I_QUEUE: if (!queue_ready)
-                    {fetch_changed, next_fetch} = {1'b0, pc[7:0]};
-                I_LOOP: if (count != 1)
-                    {fetch_changed, next_fetch} = {target_changed, target_pc};
-                I_JUMP: if (!imm[8] || equal)
-                    {fetch_changed, next_fetch} = {target_changed, target_pc};
-                I_CALL: {fetch_changed, next_fetch} = {target_changed, target_pc};
-                I_RET: {fetch_changed, next_fetch} = {return_changed, return_pc};
-                I_BRPIN: if ((!isolated || !imm[8]) && sampled[wait_lane] == wait_level)
-                    {fetch_changed, next_fetch} = {target_changed, target_pc};
-                default: ;
-            endcase
-        end
-    end
+    // Decode the destination in parallel with the sequential increment,
+    // target comparisons and stall tests. The previous SRAM word is held
+    // while a wait, delay, queue or self-branch remains in the same slot.
+    wire stalled = (op == I_DELAY && elapsed != imm) ||
+                   (op == I_WAIT && sampled[wait_lane] != wait_level) ||
+                   (op == I_QUEUE && !queue_ready);
+    wire branch = (op == I_LOOP && count != 1) ||
+                  (op == I_JUMP && (!imm[8] || equal)) || op == I_CALL ||
+                  (op == I_BRPIN && (!isolated || !imm[8]) && sampled[wait_lane] == wait_level);
+    wire [7:0] regular_addr = branch ? target_pc :
+                              op == I_RET ? return_pc : next_pc[7:0];
+    wire regular_read = !stalled && (!branch || target_changed) &&
+                        (op != I_RET || return_changed);
+    wire [7:0] next_fetch = !running ? base : guard_hit ? guard_pc :
+                           returning ? pc[7:0] : tbl_req ? tbl_addr : regular_addr;
+    wire fetch_changed = guard_hit || (returning ? in_exec :
+                           tbl_req ? !tbl_bad : regular_read);
     wire launch = (group_start || (cmd_valid && cmd == C_START)) && !running && !fault;
     // No upper-half read by speculative fetches, an invalid PC, or a return word.
     wire data_read = tbl_req && in_exec && !guard_hit && !returning && !host_action;
@@ -294,10 +276,10 @@ module ppe_engine #(parameter ENHANCED=1) (
                 upload_crc <= 16'hffff;
                 sealed <= 0;
                 base <= 0;
-                last <= 8'hff;
+                last <= 8'hff; fixed_window <= 0;
             end else if (selecting) begin
                 base <= arg[7:0];
-                last <= arg[15:8];
+                last <= arg[15:8]; fixed_window <= 1;
             end
             stop_requested <= 0;
             link_valid <= 0;
@@ -345,6 +327,7 @@ module ppe_engine #(parameter ENHANCED=1) (
                     case (cmd)
                         C_APPEND: if (append_ok) begin
                             length <= length + 1'b1;
+                            if (!fixed_window) last <= length[7:0];
                             upload_crc <= next_crc;
                             done <= 1'b0;
                         end else
@@ -358,7 +341,7 @@ module ppe_engine #(parameter ENHANCED=1) (
                             length <= 0;
                             link_valid <= 0;
                             base <= 0;
-                            last <= 8'hff;
+                            last <= 8'hff; fixed_window <= 0;
                             sealed <= 0;
                             upload_crc <= 16'hffff;
                             stop_fault();
@@ -393,7 +376,7 @@ module ppe_engine #(parameter ENHANCED=1) (
                     endcase
                 end
             end else if (running) begin
-                if (!returning && !in_exec)
+                if (!in_exec)
                     stop_fault();
                 else if (guard_hit) begin
                     pc <= {1'b0,guard_pc};
@@ -404,11 +387,8 @@ module ppe_engine #(parameter ENHANCED=1) (
 
                 else if (returning) begin
                     tbl_op <= 0;
-                    if (!in_exec) stop_fault();
-                    else begin
-                        tx <= insn[7:0];
-                        equal <= insn[8];
-                    end
+                    tx <= insn[7:0];
+                    equal <= insn[8];
                 end
                 else if (tbl_req) begin
                     if (tbl_bad) stop_fault();
@@ -485,7 +465,7 @@ module ppe_engine #(parameter ENHANCED=1) (
                         else if (!imm[8] || equal)
                             pc <= {1'b0, target_pc};
                         I_CALL: if (imm[11:8] != 0 || bad_target ||
-                                       link_valid || next_pc >= length || next_pc > {1'b0,last})
+                                       link_valid || next_pc > {1'b0,last})
                             stop_fault();
                         else begin
                             return_pc <= next_pc[7:0];

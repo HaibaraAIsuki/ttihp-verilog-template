@@ -1,0 +1,16 @@
+[tasks]
+precise
+reach
+[options]
+precise: mode bmc
+reach: mode cover
+depth 46
+[engines]
+smtbmc boolector
+[script]
+read_verilog -sv picorv32.v
+read -formal -sv alignment.sv
+prep -top scratch_test
+[files]
+picorv32.v
+alignment.sv

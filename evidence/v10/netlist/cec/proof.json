@@ -1,0 +1,225 @@
+{
+  "capture_sha256": "73d98e9a504bd94a8c8eb0d21378608a38e334a6423742bccc00e08981e81df3",
+  "cell_tests_sha256": "c8767f0dac057360489d7a0d7fff161cb1f9c904f7465fce9f6f7f3380640e5a",
+  "graphs": {
+    "dff": {
+      "sha256": "640d7fdaac9f6dbdd016c2cb6316a69680f8594ac2b641d0faddc5b3580eb9ad",
+      "types": {
+        "$_ANDNOT_": 918,
+        "$_AND_": 5484,
+        "$_MUX_": 8076,
+        "$_NAND_": 3804,
+        "$_NOR_": 1114,
+        "$_NOT_": 783,
+        "$_ORNOT_": 866,
+        "$_OR_": 2651,
+        "$_XNOR_": 473,
+        "$_XOR_": 890,
+        "RM_IHPSG13_1P_1024x32_c2_bm_bist": 1,
+        "RM_IHPSG13_1P_256x16_c2_bm_bist": 4,
+        "RM_IHPSG13_1P_512x32_c2_bm_bist": 1,
+        "sg13cmos5l_dfrbpq_1": 3088
+      },
+      "x_refinements": []
+    },
+    "legal": {
+      "sha256": "e29a290d7e7dba4700a3e2d9c56b7e2e25a78e4158d8479f394ca773e57764d8",
+      "types": {
+        "$_ANDNOT_": 918,
+        "$_AND_": 5484,
+        "$_DFFE_PN_": 4,
+        "$_DFFE_PP_": 1598,
+        "$_DFF_PN0_": 2,
+        "$_DFF_P_": 147,
+        "$_MUX_": 3949,
+        "$_NAND_": 3804,
+        "$_NOR_": 1114,
+        "$_NOT_": 759,
+        "$_ORNOT_": 866,
+        "$_OR_": 2651,
+        "$_SDFFCE_PN0P_": 40,
+        "$_SDFFCE_PP0P_": 79,
+        "$_SDFFCE_PP1P_": 64,
+        "$_SDFFE_PN0P_": 343,
+        "$_SDFFE_PN1P_": 52,
+        "$_SDFFE_PP0N_": 8,
+        "$_SDFFE_PP0P_": 551,
+        "$_SDFFE_PP1P_": 51,
+        "$_SDFF_NP0_": 24,
+        "$_SDFF_PN0_": 102,
+        "$_SDFF_PP0_": 23,
+        "$_XNOR_": 473,
+        "$_XOR_": 890,
+        "RM_IHPSG13_1P_1024x32_c2_bm_bist": 1,
+        "RM_IHPSG13_1P_256x16_c2_bm_bist": 4,
+        "RM_IHPSG13_1P_512x32_c2_bm_bist": 1
+      },
+      "x_refinements": []
+    },
+    "mapped": {
+      "sha256": "d0fa18bdd097d5ae59012da81be402bf10e76f6d2dd430298c62ad30bfb47664",
+      "types": {
+        "RM_IHPSG13_1P_1024x32_c2_bm_bist": 1,
+        "RM_IHPSG13_1P_256x16_c2_bm_bist": 4,
+        "RM_IHPSG13_1P_512x32_c2_bm_bist": 1,
+        "sg13cmos5l_a21o_1": 77,
+        "sg13cmos5l_a21oi_1": 3353,
+        "sg13cmos5l_a221oi_1": 132,
+        "sg13cmos5l_a22oi_1": 352,
+        "sg13cmos5l_and2_1": 622,
+        "sg13cmos5l_and3_1": 113,
+        "sg13cmos5l_and4_2": 27,
+        "sg13cmos5l_dfrbpq_1": 3088,
+        "sg13cmos5l_inv_1": 2292,
+        "sg13cmos5l_mux2_2": 153,
+        "sg13cmos5l_nand2_1": 7282,
+        "sg13cmos5l_nand2b_1": 247,
+        "sg13cmos5l_nand3_1": 1479,
+        "sg13cmos5l_nand3b_1": 110,
+        "sg13cmos5l_nand4_1": 382,
+        "sg13cmos5l_nor2_1": 2192,
+        "sg13cmos5l_nor2b_1": 541,
+        "sg13cmos5l_nor3_1": 951,
+        "sg13cmos5l_nor4_1": 308,
+        "sg13cmos5l_o21ai_1": 4607,
+        "sg13cmos5l_or2_2": 10,
+        "sg13cmos5l_or3_2": 34,
+        "sg13cmos5l_or4_2": 10,
+        "sg13cmos5l_tiehi": 3157,
+        "sg13cmos5l_tielo": 337,
+        "sg13cmos5l_xnor2_1": 979,
+        "sg13cmos5l_xor2_1": 274
+      },
+      "x_refinements": []
+    },
+    "primitive": {
+      "sha256": "6f31f8131b91cf2130fa0386e60a2c67afce5b7bb4771d41cd8bf67e14a54da6",
+      "types": {
+        "$_AND_": 6003,
+        "$_DFFE_PN_": 4,
+        "$_DFFE_PP_": 1598,
+        "$_DFF_PN0_": 2,
+        "$_DFF_P_": 147,
+        "$_MUX_": 8478,
+        "$_NOT_": 1414,
+        "$_OR_": 5973,
+        "$_SDFFCE_PN0P_": 40,
+        "$_SDFFCE_PP0P_": 79,
+        "$_SDFFCE_PP1P_": 64,
+        "$_SDFFE_PN0P_": 344,
+        "$_SDFFE_PN1P_": 52,
+        "$_SDFFE_PP0N_": 8,
+        "$_SDFFE_PP0P_": 551,
+        "$_SDFFE_PP1P_": 51,
+        "$_SDFF_NP0_": 24,
+        "$_SDFF_PN0_": 102,
+        "$_SDFF_PP0_": 23,
+        "$_XOR_": 1610,
+        "$scopeinfo": 17,
+        "RM_IHPSG13_1P_1024x32_c2_bm_bist": 1,
+        "RM_IHPSG13_1P_256x16_c2_bm_bist": 4,
+        "RM_IHPSG13_1P_512x32_c2_bm_bist": 1
+      },
+      "x_refinements": [
+        [
+          "$auto$simplemap.cc:298:simplemap_mux$40303",
+          "A",
+          [
+            "0"
+          ]
+        ],
+        [
+          "$auto$simplemap.cc:298:simplemap_mux$40911",
+          "A",
+          [
+            22390
+          ]
+        ],
+        [
+          "$auto$simplemap.cc:298:simplemap_mux$41471",
+          "B",
+          [
+            5070
+          ]
+        ],
+        [
+          "$auto$simplemap.cc:298:simplemap_mux$41472",
+          "B",
+          [
+            8481
+          ]
+        ],
+        [
+          "$auto$simplemap.cc:474:simplemap_pmux$42965",
+          "A",
+          [
+            18109
+          ]
+        ]
+      ]
+    }
+  },
+  "input_count": 3235,
+  "mac11": [
+    "$auto$ff.cc:337:slice$47290",
+    "$auto$ff.cc:337:slice$83095"
+  ],
+  "models": "eae5ed963582d608b01355c2a4e40b27e5bf7ef5660665d070ceaaf5a38c1d4e",
+  "output_count": 9963,
+  "pc0": "$auto$ff.cc:337:slice$82782",
+  "physical_bridge": {
+    "combinational_instances": 30021,
+    "connected_pin_bits": 107411,
+    "def_sha256": "a0f7f04fe0f7feb7c152ba26113c0a1692bd6339d4f5cc3bacfc7c41300b9521",
+    "instances": 33115,
+    "net_bijection": 33256,
+    "netlist_sha256": "c13a8522fc0227bb22d98bc79dead071e7197c3ab7e509119b7610ffc7a0db7f",
+    "nets": 33256,
+    "state_elements": 3094,
+    "synthesis_json_sha256": "1571c891f005adb7694c0f9344a9c28145eab6233fa29e3639c819964fef14a1",
+    "synthesis_netlist_sha256": "71994e9d66d67b7042d2cc93ab0be48418650439d7b54950e038ecdc28f175bb",
+    "verified_connections": 107411
+  },
+  "proofs": [
+    {
+      "command": [
+        "yosys-abc",
+        "-c",
+        "cec -T 600 -C 100000 legal.blif dff.blif"
+      ],
+      "expected_flip": null,
+      "log": "legal-dff.log",
+      "negative": false
+    },
+    {
+      "command": [
+        "yosys-abc",
+        "-c",
+        "cec -T 600 -C 100000 dff.blif mapped.blif"
+      ],
+      "expected_flip": null,
+      "log": "dff-mapped.log",
+      "negative": false
+    },
+    {
+      "command": [
+        "yosys-abc",
+        "-c",
+        "cec -T 600 -C 100000 primitive.blif legal.blif"
+      ],
+      "expected_flip": null,
+      "log": "primitive-legal.log",
+      "negative": false
+    },
+    {
+      "command": [
+        "yosys-abc",
+        "-c",
+        "cec -T 600 -C 100000 dff.blif corrupt.blif"
+      ],
+      "expected_flip": 9265,
+      "log": "dff-corrupt.log",
+      "negative": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+--- owned.v
++++ owned.v
+@@ -35 +35,3 @@
+- wire io=a[31:8]==24'h40;
++ // Classify the address in parallel with the CPU request register.
++ wire [2:0] regions[0:1];
++ wire io=regions[pick1][2];
+@@ -50,0 +53,10 @@
++   reg [2:0] page;
++   always @(posedge clk) begin
++    if(!live) page<=0;
++    else if(capture_target) begin
++     page[0]<=la_addr<4096;
++     page[1]<=la_addr>=4096 && la_addr<4096+EXTRA*1024;
++     page[2]<=la_addr[31:8]==24'h40;
++    end
++   end
++   assign regions[i]=page;
+@@ -67,0 +80 @@
++   assign regions[i]=0;
+@@ -80,2 +93,2 @@
+- wire control=issue && a==32'h401c && (&strb);
+- wire rate_set=issue && a==32'h4018 && (&strb);
++ wire control=issue && (io && a[7:0]==8'h1c) && (&strb);
++ wire rate_set=issue && (io && a[7:0]==8'h18) && (&strb);
+@@ -85,2 +98,2 @@
+- wire set_poly=issue && a==32'h4020 && (&strb);
+- wire set_residue=issue && a==32'h4024 && (&strb);
++ wire set_poly=issue && (io && a[7:0]==8'h20) && (&strb);
++ wire set_residue=issue && (io && a[7:0]==8'h24) && (&strb);
+@@ -121,2 +134,2 @@
+- wire arm=issue && a==32'h4028 && (&strb);
+- wire fire=issue && a==32'h402c && (&strb);
++ wire arm=issue && (io && a[7:0]==8'h28) && (&strb);
++ wire fire=issue && (io && a[7:0]==8'h2c) && (&strb);
+@@ -147 +160 @@
+- wire change=issue && a==32'h4014 && (&strb);
++ wire change=issue && (io && a[7:0]==8'h14) && (&strb);
+@@ -151 +164 @@
+-     if(issue && a==32'h4010 && (&strb)) rejected[pick1]<=0;
++     if(issue && (io && a[7:0]==8'h10) && (&strb)) rejected[pick1]<=0;
+@@ -197,2 +210,2 @@
+- wire cpu_space=a<4096;
+- wire buf_space=(a>=4096) && (a<4096+EXTRA*1024);
++ wire cpu_space=regions[pick1][0];
++ wire buf_space=regions[pick1][1];
+@@ -224,8 +237,8 @@
+-    else if(a==32'h4010) status<={31'b0,rejected[pick1]};
+-    else if(a==32'h401c) status<={28'b0,deny,quiet,stream_mode,leased};
+-    else if(a==32'h4018) status<={21'b0,use_mac,(transferring ? (use_mac ? ms : gs) : 8'b0),rate};
+-    else if(a==32'h4020) status<=polynomial;
+-    else if(a==32'h4024) status<=residue;
+-    else if(a==32'h4028) status<={24'b0,member_ready,armed};
+-    else if(a==32'h402c) status<={15'b0,mail_valid[1],mail[31:16]};
+-    else if(a[31:4]==28'h403 && a[1:0]==0)
++    else if((io && a[7:0]==8'h10)) status<={31'b0,rejected[pick1]};
++    else if((io && a[7:0]==8'h1c)) status<={28'b0,deny,quiet,stream_mode,leased};
++    else if((io && a[7:0]==8'h18)) status<={21'b0,use_mac,(transferring ? (use_mac ? ms : gs) : 8'b0),rate};
++    else if((io && a[7:0]==8'h20)) status<=polynomial;
++    else if((io && a[7:0]==8'h24)) status<=residue;
++    else if((io && a[7:0]==8'h28)) status<={24'b0,member_ready,armed};
++    else if((io && a[7:0]==8'h2c)) status<={15'b0,mail_valid[1],mail[31:16]};
++    else if(io && a[7:4]==4'h3 && a[1:0]==0)
+@@ -233 +246 @@
+-    else if(a==32'h4014) status<={31'b0,wide[pick1]};
++    else if((io && a[7:0]==8'h14)) status<={31'b0,wide[pick1]};

@@ -1,0 +1,5 @@
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
+SBY v0.71-7-gb21f778
+3.2.4
+Python 3.12.3
+Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)

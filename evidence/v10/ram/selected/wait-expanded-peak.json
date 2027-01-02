@@ -1,0 +1,76 @@
+{
+  "layout": "selected",
+  "tag": "idle/expanded-peak-8",
+  "vcd": "ee8b82c00c25343d7cd94f94c50d61562d97db5669f5524936c710c4a9a805c4",
+  "inputs": "b8c82a2da6ace21d03aed780c66bf58bbe2d518a9b48462e578ad5d89deb5268",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "0805cb246c7a7436ebabba41d63e08ecf87f65888ef2bdfd5607977b9bd68f07",
+  "counts": {
+    "program": {
+      "read": 3580,
+      "write": 0,
+      "enabled": 3580,
+      "distinct": 9
+    },
+    "scratch": {
+      "read": 0,
+      "write": 0,
+      "enabled": 0,
+      "distinct": 0
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE3": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0002047631424,
+      "scratch": 1.6398355e-05,
+      "PPE0": 0.0002759292838,
+      "PPE1": 0.0002759292838,
+      "PPE2": 0.0002759292838,
+      "PPE3": 0.0002759292838
+    },
+    "slow": {
+      "program": 0.0001631923224,
+      "scratch": 2.027106166e-05,
+      "PPE0": 0.0002317040344,
+      "PPE1": 0.0002317040344,
+      "PPE2": 0.0002317040344,
+      "PPE3": 0.0002317040344
+    },
+    "fast": {
+      "program": 0.0002644690394,
+      "scratch": 2.251889055e-05,
+      "PPE0": 0.0003572676505,
+      "PPE1": 0.0003572676505,
+      "PPE2": 0.0003572676505,
+      "PPE3": 0.0003572676505
+    }
+  }
+}

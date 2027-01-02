@@ -1,0 +1,100 @@
+LDX 0
+idle: DRIVE 8,0,0
+wait_cs: BRPIN 0,1,wait_cs
+GUARD 0,1,idle
+COUNT 7
+opcode: BRPIN 1,0,opcode
+SAMPLE 2,MSB
+opcodef: BRPIN 1,1,opcodef
+LOOP opcode
+COUNT 8
+lastop: BRPIN 1,0,lastop
+SAMPLE 2,MSB
+CMP 5
+BEQ status
+BRPIN 2,0,even_op
+CMP 3
+BEQ read
+ignore: BRPIN 0,0,ignore
+JUMP idle
+# Both latch updates end with opcode bit 0. Wait for the fall before decoding.
+even_op: DISARM
+latch_fall: BRPIN 1,0,latch_low
+BRPIN 0,1,idle
+JUMP latch_fall
+latch_low: BRPIN 1,1,ignore
+BRPIN 0,0,latch_low
+CMP 6
+BEQ enable
+CMP 4
+BEQ disable
+JUMP idle
+enable: LDX 2
+JUMP idle
+disable: LDX 0
+JUMP idle
+read: BRPIN 1,1,read
+upper: BRPIN 1,0,upper
+SAMPLE 2,MSB
+upperf: BRPIN 1,1,upperf
+LOOP upper
+CMP 0
+BEQ address
+JUMP ignore
+address:
+msb0: BRPIN 1,0,msb0
+BRPIN 2,1,ignore
+msbf0: BRPIN 1,1,msbf0
+msb1: BRPIN 1,0,msb1
+BRPIN 2,1,seg1
+seg0: BRPIN 1,1,seg0
+COUNT 5
+low0: BRPIN 1,0,low0
+SAMPLE 2,MSB
+low0f: BRPIN 1,1,low0f
+LOOP low0
+end0: BRPIN 1,0,end0
+SAMPLE 2,MSB
+LOOKUP 0
+BEQ send
+JUMP ignore
+seg1: BRPIN 1,1,seg1
+COUNT 5
+low1: BRPIN 1,0,low1
+SAMPLE 2,MSB
+low1f: BRPIN 1,1,low1f
+LOOP low1
+end1: BRPIN 1,0,end1
+SAMPLE 2,MSB
+LOOKUP 1
+BEQ send
+JUMP ignore
+status: TX
+send:
+waitfall: BRPIN 1,1,waitfall
+TXBIT 3,MSB
+rise0: BRPIN 1,0,rise0
+fall0: BRPIN 1,1,fall0
+TXBIT 3,MSB
+rise1: BRPIN 1,0,rise1
+fall1: BRPIN 1,1,fall1
+TXBIT 3,MSB
+rise2: BRPIN 1,0,rise2
+fall2: BRPIN 1,1,fall2
+TXBIT 3,MSB
+rise3: BRPIN 1,0,rise3
+fall3: BRPIN 1,1,fall3
+TXBIT 3,MSB
+rise4: BRPIN 1,0,rise4
+fall4: BRPIN 1,1,fall4
+TXBIT 3,MSB
+rise5: BRPIN 1,0,rise5
+fall5: BRPIN 1,1,fall5
+TXBIT 3,MSB
+rise6: BRPIN 1,0,rise6
+fall6: BRPIN 1,1,fall6
+TXBIT 3,MSB
+rise7: BRPIN 1,0,rise7
+fall7: BRPIN 1,1,fall7
+DRIVE 8,0,0
+JUMP ignore

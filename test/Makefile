@@ -1,4 +1,4 @@
-# Public-pin regressions include profile acceptance and rejection on all four PPEs.
+# V10 public-pin regressions exercise all four B601-capable engines.
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 
@@ -59,3 +59,9 @@ check-b601-image:
 	riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -Os -ffreestanding -nostdlib -msmall-data-limit=0 -T ../sdk/rv.ld ../sdk/crt.S b601.c -o build/b601.elf
 	riscv64-unknown-elf-objcopy -O binary build/b601.elf build/b601.bin
 	python3 -c 'from pathlib import Path; assert Path("build/b601.bin").read_bytes() == bytes.fromhex(Path("b601.code").read_text())'
+
+.PHONY: check-v10-images
+check-v10-images: check-b601-image
+	python3 -IB ../programs/v10/build.py build/v10
+	python3 -c 'from pathlib import Path; assert Path("build/v10/unrolled/host.bin").read_bytes() == bytes.fromhex(Path("quad.code").read_text())'
+	python3 -c 'from pathlib import Path; assert Path("build/v10/fast/host.bin").read_bytes() == bytes.fromhex(Path("fast.code").read_text())'

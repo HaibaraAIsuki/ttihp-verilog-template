@@ -6,7 +6,14 @@ src/bb9.v and src/bb10.v adapt that interface to 512 x 32 and 1024 x 32,
 respectively. The files identify the changes. The PDK, simulation model
 and physical memory views are external. RTL tests use portable memories.
 
-PicoRV32 is redistributed unmodified under the ISC terms in LICENSES/PicoRV32.txt.
+PicoRV32 is redistributed under the ISC terms in LICENSES/PicoRV32.txt.
+PPE-1 V10 modifies the memory request logic in src/picorv32.v to suppress
+misaligned data transfers when misalignment trapping is on and IRQs are off.
+V10 also suppresses JAL and JALR link writes on misaligned instruction
+targets for the noncompressed, trapping, IRQ-disabled controller.
+V10 disables register writeback for all decoded FENCE words, including
+those with nonzero reserved fields. It also blocks a misaligned instruction
+target before rounding could cause a read of another address.
 See snapshot.json for its upstream revision.
 
 CAN and CAN FD reference headers from Pierre Molinaro, codes-can commit 3d3fb704b8adfc2e6d8c018763966e35a8060682. See vendor/can/LICENSE.

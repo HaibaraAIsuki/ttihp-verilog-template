@@ -1,0 +1,120 @@
+{
+  "inputs": {
+    "capture": "73d98e9a504bd94a8c8eb0d21378608a38e334a6423742bccc00e08981e81df3",
+    "word": "374cb5f299581ea05e8b6073cf6737c20efcd351052a7cb0bbcdaaef7170b261",
+    "terms": "74311c1aafd9701f66478c82575b64a3a2a9efc99fc66f02bffc5a36109d00be",
+    "scripts": {
+      "run.py": "aaa4a429f0ae8069c0799c00cb40be6b555a48536d43365932fc9054e0013f32",
+      "cut.py": "4aea1e59254a0001bef1ca00dab309a2929edb9658052d7983d83957e29cb197",
+      "invariant.svh": "4cae563f1e11e7e3d100cdbc083d924bb05eba12f76656686e069c74727ccce4",
+      "observe.svh": "1ef8bd23ab642f798f7064370a32a37120bc17ab50e63a96de3036a742ea4522",
+      "prove.ys": "195c2b9e30e324c3f04c1a104f844e98be30a48a782b2c1e8fc82bf16f619830",
+      "witnesses.json": "71122e5327b1a4307775f889de514062947dfa06a445afa10ebd9fc8b2e52244"
+    },
+    "order": [
+      "src/tt_um_haibara_ppe1_cplus.v",
+      "src/ppe_engine.v",
+      "src/ppe_sample_filter.v",
+      "src/sram_bb.v",
+      "src/bb10.v",
+      "src/bb9.v",
+      "src/picorv32.v",
+      "src/owned.v",
+      "src/stream.v",
+      "src/router.v",
+      "src/mac.v"
+    ]
+  },
+  "versions": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "sby": "SBY v0.71-7-gb21f778",
+    "slang": [
+      "sv-elab revision 35b689f58d20de64b2ea5a933e1f48d1383de104",
+      "slang revision 12.1.0+42710c788"
+    ],
+    "boolector": "3.2.4",
+    "abc": "UC Berkeley, ABC 1.01 (compiled Nov 28 2026 08:23:54)"
+  },
+  "checks": {
+    "native": {
+      "job": "c160e719c1ed93565bd7669476e04b14f6cb998e713a4198d0450dbf7901e0d9",
+      "observed": "bc50697de22be73c6e9a65558872caf9eea27ebe44d5dbe16ef5f71449b150ff",
+      "assumptions": 1,
+      "pdr": 2,
+      "covers": [
+        2,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        9,
+        9,
+        9
+      ]
+    },
+    "slang": {
+      "job": "b182cc25166aae226904c9136f54c5b2e0073798a42637724eec2a55a97693ae",
+      "observed": "bc50697de22be73c6e9a65558872caf9eea27ebe44d5dbe16ef5f71449b150ff",
+      "assumptions": 1,
+      "pdr": 2,
+      "covers": [
+        2,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        9,
+        9,
+        9
+      ]
+    }
+  },
+  "mapping": {
+    "input_bits": 147,
+    "compare_bits": 3819,
+    "posedge": 3095,
+    "negedge": 24,
+    "asynchronous": 2,
+    "boundary": 698,
+    "omitted": 226,
+    "latches": 68,
+    "macros": {
+      "soc.engine[0].genblk1.p.sram": "RM_IHPSG13_1P_256x16_c2_bm_bist",
+      "soc.engine[1].genblk1.p.sram": "RM_IHPSG13_1P_256x16_c2_bm_bist",
+      "soc.engine[2].genblk1.p.sram": "RM_IHPSG13_1P_256x16_c2_bm_bist",
+      "soc.engine[3].genblk1.p.sram": "RM_IHPSG13_1P_256x16_c2_bm_bist",
+      "soc.program_ram.genblk1.mb": "RM_IHPSG13_1P_1024x32_c2_bm_bist",
+      "soc.scratch.data0.genblk2.mb": "RM_IHPSG13_1P_512x32_c2_bm_bist"
+    }
+  },
+  "invalid": {
+    "trap_shift": [
+      1481,
+      1564
+    ],
+    "no_load": [
+      1566,
+      1567
+    ]
+  },
+  "abc": "read_aiger signal.aig; print_stats; dprove -T 420",
+  "result": "UNSATISFIABLE",
+  "hashes": {
+    "word.json": "f5793f3f0e99dce2da6da07e1715a4dd1393af8ee3f47e2867b67ae5ea4ba437",
+    "names.json": "ae501070ea115df27c613e948571b7a73c9a92334b918b671acd57a59da2d05e",
+    "read.ys": "9d46f071234e944749232b358ad0657a1dc0e527896d68b7e0cc6f6fb803b008",
+    "operators.json": "38a81cddd502ab661384fdf758833870218c1a6a22552db664c8fc6b0e2896a7",
+    "compare.v": "b12797f1d467b96026c8e3c9c782fcc8e0cf3e5a13c6b703772f19406d9513c1",
+    "signal.aig": "900ed28aeb47b4f7e5e11f8407e119978bf97adf79d0de29f148d1a0b28a38e8"
+  }
+}

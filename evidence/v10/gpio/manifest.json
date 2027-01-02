@@ -1,0 +1,290 @@
+{
+ "clock_hz": 50000000,
+ "fixture": {
+  "board.bit": "3dcf60ed4e67625b71807ee99a793b3fad26e540818e39cfacaf1e9a11ed14a3",
+  "board.v": "79afa1b95a24c6b44679c11f78e8ea385b7cb4595c60f0288219e5a329d5d2b7",
+  "board.xdc": "4b1f0ea07afd98f3648c22020801ee34378fc26ff40afcdac93df69fc7bad827"
+ },
+ "images": {
+  "enh2.boot": "21a49c075c70d666ab7d0a53b1e3a2cb1fb9587255a5211dbc686e95cfe956da",
+  "enh4.boot": "de9b1bfe84ba98fe79fc4d9eaaa7a1b74d03510a33cb9af0fd40661fa4f09518"
+ },
+ "pins": {
+  "ui[0]": 8,
+  "ui[1]": 11,
+  "ui[2]": 10,
+  "ui[3]": 14,
+  "ui[4]": 17,
+  "ui[5]": 18,
+  "ui[6]": 27,
+  "ui[7]": 22,
+  "uio[0]": 13,
+  "uio[1]": 19,
+  "uio[2]": 16,
+  "uio[3]": 26,
+  "uio[4]": 20,
+  "uio[5]": 21,
+  "uio[6]": 3,
+  "uio[7]": 2,
+  "uo[0]": 9,
+  "uo[1]": 15,
+  "uo[2]": 23,
+  "uo[3]": 24,
+  "uo[4]": 25,
+  "uo[5]": 5,
+  "uo[6]": 6,
+  "uo[7]": 12
+ },
+ "records": {
+  "c1": {
+   "expected": {
+    "abort": 1,
+    "distinct_addresses": [
+     128,
+     128,
+     4,
+     4
+    ],
+    "duration_ns": 1079374203,
+    "edges": 262709,
+    "example": {
+     "addr": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "data": [
+      "55",
+      "ff",
+      "00",
+      "aa"
+     ]
+    },
+    "flags": 0,
+    "group_frames": 8209,
+    "hold_ns": 600,
+    "lane_OE_edges": [
+     65608,
+     65608,
+     65608,
+     65608
+    ],
+    "max_ticks": 5085,
+    "mean_period_ns": 1669.76,
+    "median_period_ns": 1667,
+    "min_ticks": 60,
+    "name": "c1",
+    "negative_slots": 32,
+    "overlap_edges": 65552,
+    "overlap_frames": 8194,
+    "rounds": 64,
+    "samples": 525418,
+    "valid_bytes": 32804,
+    "valid_bytes_per_s": 30391.7,
+    "valid_per_lane": [
+     8201,
+     8201,
+     8201,
+     8201
+    ]
+   },
+   "frames": "75e269a8c3005ab865af7eba2920cc55e4e5d31bfc40706e76d3d2770b07b2bd",
+   "pages": [
+    "MODE hold_ns=600 rounds=64 address_frames=8192",
+    "LINK 00 08 01 fe",
+    "LINK 01 09 02 fd",
+    "LINK 02 0a 04 fb",
+    "LINK 03 0b 08 f7",
+    "LINK 04 0c 10 ef",
+    "LINK 05 0d 20 df",
+    "LINK 06 0e 40 bf",
+    "LINK 07 0f 80 7f",
+    "LINK 08 18 fe 01",
+    "LINK 09 19 fd 02",
+    "LINK 10 1a fb 04",
+    "LINK 11 1b f7 08",
+    "LINK 12 1c ef 10",
+    "LINK 13 1d df 20",
+    "LINK 14 1e bf 40",
+    "LINK 15 1f 7f 80",
+    "LOAD bad=1 payload=41 CRC=61",
+    "LOAD bad=0 payload=41 CRC=51",
+    "PAGES d2 00 10 00 01 35 02 04 02 20 00 48 00 01 48 00 01 48 00 01 48 00 01 3c 00 dd 13 00",
+    "RESULT frames=8210 four_enabled=8194 joint_bits=65552 clocks=262709 per_lane=65608,65608,65608,65608 shortest=60 longest=5085 ns=1079374203 errors=0"
+   ],
+   "sample": "06f9efa09fa8fc055b74107af6f981d89d846c30c371e9d6bbcf6461d32931e3"
+  },
+  "d1": {
+   "expected": {
+    "abort": 1,
+    "distinct_addresses": [
+     128,
+     128,
+     128,
+     128
+    ],
+    "duration_ns": 1079336759,
+    "edges": 262709,
+    "example": {
+     "addr": [
+      0,
+      3,
+      6,
+      9
+     ],
+     "data": [
+      "55",
+      "ff",
+      "08",
+      "59"
+     ]
+    },
+    "flags": 0,
+    "group_frames": 8209,
+    "hold_ns": 600,
+    "lane_OE_edges": [
+     65608,
+     65608,
+     65608,
+     65608
+    ],
+    "max_ticks": 3160,
+    "mean_period_ns": 1668.22,
+    "median_period_ns": 1667,
+    "min_ticks": 67,
+    "name": "d1",
+    "negative_slots": 32,
+    "overlap_edges": 65552,
+    "overlap_frames": 8194,
+    "rounds": 64,
+    "samples": 525418,
+    "valid_bytes": 32804,
+    "valid_bytes_per_s": 30392.7,
+    "valid_per_lane": [
+     8201,
+     8201,
+     8201,
+     8201
+    ]
+   },
+   "frames": "f5b572cb36088a8accd1b2798581b5d5766a030c9186952cd0fef857b80bf5e7",
+   "pages": [
+    "MODE hold_ns=600 rounds=64 address_frames=8192",
+    "LINK 00 08 01 fe",
+    "LINK 01 09 02 fd",
+    "LINK 02 0a 04 fb",
+    "LINK 03 0b 08 f7",
+    "LINK 04 0c 10 ef",
+    "LINK 05 0d 20 df",
+    "LINK 06 0e 40 bf",
+    "LINK 07 0f 80 7f",
+    "LINK 08 18 fe 01",
+    "LINK 09 19 fd 02",
+    "LINK 10 1a fb 04",
+    "LINK 11 1b f7 08",
+    "LINK 12 1c ef 10",
+    "LINK 13 1d df 20",
+    "LINK 14 1e bf 40",
+    "LINK 15 1f 7f 80",
+    "LOAD bad=1 payload=41 CRC=61",
+    "LOAD bad=0 payload=41 CRC=51",
+    "PAGES d2 00 10 00 01 35 02 04 02 20 00 48 00 01 48 00 01 48 00 01 48 00 01 43 00 58 0c 00",
+    "RESULT frames=8210 four_enabled=8194 joint_bits=65552 clocks=262709 per_lane=65608,65608,65608,65608 shortest=67 longest=3160 ns=1079336759 errors=0"
+   ],
+   "sample": "7e0efa8b0517638bff76788f7c60c47b656f2ba62cf059b5cdd4779fb1744c43"
+  },
+  "s1": {
+   "expected": {
+    "distinct_addresses": [
+     128,
+     128,
+     128,
+     128
+    ],
+    "first_lanes": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": 0,
+    "group_frames": 128,
+    "joint_clock_high": 0,
+    "lane_OE_edges": [
+     1024,
+     1024,
+     1024,
+     1024
+    ],
+    "last_lanes": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "name": "s1",
+    "overlap_frames": 128,
+    "post_final_bit_settling_samples": [
+     15,
+     15,
+     0,
+     0
+    ],
+    "post_final_bit_transitions_during_other_clocks": [
+     15,
+     15,
+     0,
+     0
+    ],
+    "samples": 32768,
+    "single_lane_edges": 16384,
+    "valid_bytes": 512,
+    "valid_per_lane": [
+     128,
+     128,
+     128,
+     128
+    ]
+   },
+   "frames": "1286ff158865d112468c96249745d7353fc914f3b751a89b75c036d72e667b19",
+   "pages": [
+    "MODE staggered hold_ns=1300 rounds=1 address_frames=128",
+    "LINK 00 08 01 fe",
+    "LINK 01 09 02 fd",
+    "LINK 02 0a 04 fb",
+    "LINK 03 0b 08 f7",
+    "LINK 04 0c 10 ef",
+    "LINK 05 0d 20 df",
+    "LINK 06 0e 40 bf",
+    "LINK 07 0f 80 7f",
+    "LINK 08 18 fe 01",
+    "LINK 09 19 fd 02",
+    "LINK 10 1a fb 04",
+    "LINK 11 1b f7 08",
+    "LINK 12 1c ef 10",
+    "LINK 13 1d df 20",
+    "LINK 14 1e bf 40",
+    "LINK 15 1f 7f 80",
+    "LOAD bad=1 payload=41 CRC=61",
+    "LOAD bad=0 payload=41 CRC=51",
+    "PAGES d2 00 00 00 00 00 00 00 80 00 00 00 04 00 00 04 00 00 04 00 00 04 00 ab 01 c9 06 00",
+    "RESULT frames=128 four_enabled=128 joint_bits=0 clocks=0 per_lane=1024,1024,1024,1024 shortest=427 longest=1737 ns=92682277 errors=0"
+   ],
+   "sample": "743badbd03a58a4e3d6bc90970550b703da0252ce1ce4d48cdc869aa643fc19b"
+  }
+ },
+ "rtl": {
+  "bb10.v": "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed",
+  "bb9.v": "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121",
+  "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+  "owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+  "picorv32.v": "36dc7336bfb3e30922ca5e85c0a1209dcdf0ef7318d6354f5f76dd5bddca271c",
+  "ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+  "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+  "router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+  "sram_bb.v": "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9",
+  "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+  "tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e"
+ }
+}

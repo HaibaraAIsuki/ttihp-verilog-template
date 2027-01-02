@@ -1,8 +1,8 @@
 project:
-  title: PPE-1 2+2 programmable protocol engine
+  title: PPE-1 V10 programmable protocol engine
   author: HaibaraAIsuki
   discord: ''
-  description: CRC-booted RISC-V controller with four timing engines, two with optional guards and table reads
+  description: CRC-booted RISC-V controller with four timing engines, each with optional guards and table reads
   language: Verilog
   clock_hz: 50000000
   tiles: 8x4

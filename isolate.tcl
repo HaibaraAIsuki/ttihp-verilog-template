@@ -7,8 +7,9 @@ set_global_routing_layer_adjustment Metal3 0.055
 set_global_routing_layer_adjustment Metal4 0.08
 global_route -start_incremental
 set block [ord::get_db_block]
-if {[llength $rewire] != 3*1765 || [llength $extras] != 6*3565} {
-    error "Unexpected 2+2 constant or delay edit count"
+if {[llength $splits] != 5*231 || [llength $moves] != 5*10 ||
+    [llength $rewire] != 3*1783 || [llength $extras] != 6*3746} {
+    error "Unexpected V10 constant or delay edit count"
 }
 foreach {keep drop load} $rewire {
     set a [$block findInst $keep]
@@ -94,93 +95,23 @@ foreach {name pin kind x y orient} $extras {
 }
 puts "Branch delay elements $q"
 
-set physical [file join [file dirname [info script]] physical22]
-source [file join $physical edits.tcl]
-
-ppe_compact $block [file join $physical compact_plan.tcl] 535 766
-
-
-ppe_compact $block [file join $physical second_plan.tcl] 252 190
-
+set physical [file join [file dirname [info script]] physical10]
+source [file join $physical adjust.tcl]
+source [file join $physical branches.tcl]
+ppe_rebalance $block [file join $physical size1.tcl] 711 722 0
 source [file join $physical pool.tcl]
+ppe_rebalance $block [file join $physical size2.tcl] 234 238 0
+ppe_place $block [file join $physical place1.tcl] 17289
+ppe_place $block [file join $physical place2.tcl] 3173
+ppe_rebalance $block [file join $physical size3.tcl] 184 168 1
+ppe_place $block [file join $physical place3.tcl] 2384
+source [file join $physical clocksize.tcl]
+ppe_rebalance $block [file join $physical size4.tcl] 0 342 1
+ppe_rebalance $block [file join $physical size5.tcl] 0 271 1
+ppe_place $block [file join $physical place4.tcl] 692
+source [file join $physical edgefit.tcl]
 
-ppe_compact $block [file join $physical third_plan.tcl] 58 74
-
-ppe_compact $block [file join $physical fourth_plan.tcl] 131 183
-
-ppe_disperse $block [file join $physical scatter.tcl] 20028
-source [file join $physical registers.tcl]
-
-source [file join $physical guard.tcl]
-
-source [file join $physical reset_groups.tcl]
-
-source [file join $physical edges.tcl]
-
-ppe_disperse $block [file join $physical refine.tcl] 1831
-
-source [file join $physical capacity.tcl]
-
-ppe_disperse $block [file join $physical level.tcl] 7605
-
-ppe_compact $block [file join $physical fifth_plan.tcl] 7 15
-
-ppe_disperse $block [file join $physical corridors.tcl] 4391
-
-ppe_compact $block [file join $physical sixth_plan.tcl] 0 366
-
-ppe_disperse $block [file join $physical balance.tcl] 3641
-
-ppe_disperse $block [file join $physical core.tcl] 617
-
-source [file join [file dirname [info script]] physical22 drive.tcl]
-
-source [file join [file dirname [info script]] physical22 short.tcl]
-
-source [file join [file dirname [info script]] physical22 room.tcl]
-
-source [file join [file dirname [info script]] physical22 local.tcl]
-
-source [file join [file dirname [info script]] physical22 clocksize.tcl]
-
-source [file join [file dirname [info script]] physical22 reserve.tcl]
-
-ppe_disperse $block [file join $physical trim.tcl] 866
-
-source [file join [file dirname [info script]] physical22 margin.tcl]
-
-ppe_disperse $block [file join $physical residual.tcl] 2752
-
-source [file join [file dirname [info script]] physical22 diode.tcl]
-
-source [file join [file dirname [info script]] physical22 sampler.tcl]
-
-source [file join [file dirname [info script]] physical22 sampler_hold.tcl]
-
-ppe_disperse $block [file join $physical relief.tcl] 764
-
-ppe_disperse $block [file join $physical access.tcl] 982
-
-source [file join [file dirname [info script]] physical22 length_hold.tcl]
-
-ppe_compact $block [file join $physical seventh_plan.tcl] 5 0
-
-source [file join [file dirname [info script]] physical22 memory_paths.tcl]
-
-ppe_disperse $block [file join $physical perimeter.tcl] 4919
-
-source [file join [file dirname [info script]] physical22 retune.tcl]
-
-source [file join [file dirname [info script]] physical22 recheck.tcl]
-
-ppe_disperse $block [file join $physical channels.tcl] 3844
-
-source [file join [file dirname [info script]] physical22 support.tcl]
-
-source [file join [file dirname [info script]] physical22 drive_path.tcl]
-
-source [file join [file dirname [info script]] physical22 fanout.tcl]
-
+source [file join $physical repair.tcl]
 global_connect
 check_placement -verbose
 global_route -end_incremental -congestion_iterations 80 -verbose

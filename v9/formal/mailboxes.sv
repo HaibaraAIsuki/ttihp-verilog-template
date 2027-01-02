@@ -3,14 +3,17 @@
 // Controls and payloads are unconstrained, including simultaneous requests.
 module check_mailboxes(
     input wire clk, flush,
-    input wire [3:0] clear, publish, snapshot,
+    input wire [3:0] invalidate, fault, publish, snapshot,
     input wire [63:0] publication,
     input wire [7:0] selector
 );
     wire [63:0] words, inbox;
     wire [3:0] valid, inbox_valid, inbox_fresh;
+    // The chip feeds the registered fault both to immediate visibility and
+    // to the next rising-edge clear. Other invalidations are synchronous.
+    wire [3:0] clear = invalidate | fault;
     ppe_mailboxes dut(
-        .clk(clk), .flush(flush), .clear(clear),
+        .clk(clk), .flush(flush), .hide(fault), .clear(clear),
         .publish(publish), .snapshot(snapshot),
         .publication(publication), .selector(selector),
         .words(words), .valid(valid), .inbox(inbox),
@@ -28,7 +31,7 @@ module check_mailboxes(
         wire [15:0] word=words[16*i+:16];
         wire [15:0] payload=publication[16*i+:16];
         always @(posedge clk) if(seen) begin
-            if($past(flush || clear[i])) begin
+            if(fault[i] || $past(flush || clear[i])) begin
                 assert(!valid[i]);
                 assert(word==0);
             end else if($past(publish[i])) begin
@@ -59,6 +62,12 @@ module check_mailboxes(
     end
 
     always @(posedge clk) if(seen) begin
+        // Simultaneous read of a committed word, followed by suppression.
+        cover($past(valid[1] && words[31:16]==16'hac53 && snapshot[0] &&
+                    selector[1:0]==1 && !clear[1] && !flush) &&
+              fault[1] && !valid[1] && !inbox_valid[0] && !inbox_fresh[0] &&
+              selector[1:0]==1 && snapshot[0] && inbox[15:0]==0);
+        cover($past(&fault && !flush) && !fault && !valid && !inbox_fresh && !words);
         // Four distinct words, four simultaneous cross-reads.
         cover($past(&publish && !flush && !clear) && &valid &&
               words==64'h4455_3322_aa55_55aa && &snapshot &&

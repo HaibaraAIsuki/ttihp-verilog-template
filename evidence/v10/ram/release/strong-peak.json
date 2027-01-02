@@ -1,0 +1,76 @@
+{
+  "layout": "release",
+  "tag": "activity/strong-peak",
+  "vcd": "755c3a72ac509a0537e37a4cb379ed5a637fcf07c12630211ef32c453f32429a",
+  "inputs": "dcbaa65e7dfd4963b122abbf34aa968fc61bd3bae21f998212f3e2e3ef138c39",
+  "sources": {
+    "verification/v10/monitor/golden.sv": "6ad643a300e6f5b993526e3634f6551f2cc44a5a9359a1634ac58d0d1e37c9c2",
+    "verification/implementation/activity/ram_monitor.sv": "ce9cc857515d3dfc6a11ce3ad910f982d987ee7636dafee9750bd28c14e7b5e2",
+    "verification/implementation/activity/ram_events.cpp": "eb0e56f6314665efa082d3e77b996979de907cef6ff24c057cecf1b7a6dd2a39"
+  },
+  "events": "3eb74f16d02eb57b78f6a2ea6076ddd628d11cdefe62ea0713116ff907367e52",
+  "counts": {
+    "program": {
+      "read": 9228,
+      "write": 0,
+      "enabled": 9228,
+      "distinct": 8
+    },
+    "scratch": {
+      "read": 1154,
+      "write": 1154,
+      "enabled": 2308,
+      "distinct": 512
+    },
+    "PPE0": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE1": {
+      "read": 17280,
+      "write": 0,
+      "enabled": 17280,
+      "distinct": 206
+    },
+    "PPE2": {
+      "read": 39872,
+      "write": 0,
+      "enabled": 39872,
+      "distinct": 127
+    },
+    "PPE3": {
+      "read": 39872,
+      "write": 0,
+      "enabled": 39872,
+      "distinct": 127
+    }
+  },
+  "power_W": {
+    "typ": {
+      "program": 0.0004774603876,
+      "scratch": 0.000110245026,
+      "PPE0": 0.0002760344942,
+      "PPE1": 0.0002760344942,
+      "PPE2": 0.0006159963086,
+      "PPE3": 0.0006159963086
+    },
+    "slow": {
+      "program": 0.0003687272838,
+      "scratch": 9.465095354e-05,
+      "PPE0": 0.0002317797771,
+      "PPE1": 0.0002317797771,
+      "PPE2": 0.0005152587546,
+      "PPE3": 0.0005152587546
+    },
+    "fast": {
+      "program": 0.0006257900386,
+      "scratch": 0.0001458833431,
+      "PPE0": 0.0003574768198,
+      "PPE1": 0.0003574768198,
+      "PPE2": 0.0007953335298,
+      "PPE3": 0.0007953335298
+    }
+  }
+}

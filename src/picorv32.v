@@ -376,8 +376,20 @@ module picorv32 #(
 	wire mem_done = resetn && ((mem_xfer && |mem_state && (mem_do_rinst || mem_do_rdata || mem_do_wdata)) || (&mem_state && mem_do_rinst)) &&
 			(!mem_la_firstword || (~&mem_rdata_latched[1:0] && mem_xfer));
 
-	assign mem_la_write = resetn && !mem_state && mem_do_wdata;
-	assign mem_la_read = resetn && ((!mem_la_use_prefetched_high_word && !mem_state && (mem_do_rinst || mem_do_prefetch || mem_do_rdata)) ||
+	// PPE-1 V10. With precise traps and no IRQ handler, suppress a bad
+	// data request while the two low address bits are still available.
+	// Preserve the original trap state machine.
+	wire ppe_bad_alignment = CATCH_MISALIGN && !ENABLE_IRQ &&
+			((mem_wordsize == 0 && |reg_op1[1:0]) ||
+			 (mem_wordsize == 1 && reg_op1[0]));
+	// Block a misaligned instruction target before rounding. A read alone
+	// can change the sticky bad-access or MMIO rejection diagnostics.
+	wire ppe_fetch_request = (mem_do_prefetch || mem_do_rinst) &&
+			(!CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ || !next_pc[1]);
+	wire ppe_read_request = mem_do_rdata && !ppe_bad_alignment;
+	wire ppe_write_request = mem_do_wdata && !ppe_bad_alignment;
+	assign mem_la_write = resetn && !mem_state && ppe_write_request;
+	assign mem_la_read = resetn && ((!mem_la_use_prefetched_high_word && !mem_state && (ppe_fetch_request || ppe_read_request)) ||
 			(COMPRESSED_ISA && mem_xfer && (!last_mem_valid ? mem_la_firstword : mem_la_firstword_reg) && !mem_la_secondword && &mem_rdata_latched[1:0]));
 	assign mem_la_addr = (mem_do_prefetch || mem_do_rinst) ? {next_pc[31:2] + mem_la_firstword_xfer, 2'b00} : {reg_op1[31:2], 2'b00};
 
@@ -580,13 +592,13 @@ module picorv32 #(
 			end
 			case (mem_state)
 				0: begin
-					if (mem_do_prefetch || mem_do_rinst || mem_do_rdata) begin
+					if (ppe_fetch_request || ppe_read_request) begin
 						mem_valid <= !mem_la_use_prefetched_high_word;
 						mem_instr <= mem_do_prefetch || mem_do_rinst;
 						mem_wstrb <= 0;
 						mem_state <= 1;
 					end
-					if (mem_do_wdata) begin
+					if (ppe_write_request) begin
 						mem_valid <= 1;
 						mem_instr <= 0;
 						mem_state <= 2;
@@ -1315,7 +1327,12 @@ module picorv32 #(
 			case (1'b1)
 				latched_branch: begin
 					cpuregs_wrdata = reg_pc + (latched_compr ? 2 : 4);
-					cpuregs_write = 1;
+					// PPE-1 V10. JAL and JALR otherwise write the link before
+					// a halfword-only target trips the instruction alignment trap.
+					// JALR clears bit 0. Only bit 1 distinguishes a bad target.
+					// Conditional branches have no link (latched_rd is zero).
+					cpuregs_write = !CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ ||
+							!(reg_next_pc[1] || (latched_stalu && alu_out_q[1]));
 				end
 				latched_store && !latched_branch: begin
 					cpuregs_wrdata = latched_stalu ? alu_out_q : reg_out;
@@ -1820,7 +1837,8 @@ module picorv32 #(
 					end
 				end else begin
 					latched_branch <= instr_jalr;
-					latched_store <= 1;
+					// A FENCE has no destination, even when rd is nonzero.
+					latched_store <= !instr_fence;
 					latched_stalu <= 1;
 					cpu_state <= cpu_state_fetch;
 				end

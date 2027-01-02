@@ -1,0 +1,1008 @@
+{
+  "corners": {
+    "nom_fast_1p32V_m40C": {
+      "probes": {
+        "clkbuf_6_6__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_6__leaf_clk_regs",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.155111283,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.173449144,
+            "slack": 2.226551056
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.059905048,
+            "slack": 2.447495222
+          }
+        },
+        "wire19557/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19556",
+          "loads": 4,
+          "diodes": 0,
+          "wire_pF": 0.330459833,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.345300138,
+            "slack": -0.045300134
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.882521093,
+            "slack": 1.624879003
+          }
+        },
+        "_34321_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11864_",
+          "loads": 8,
+          "diodes": 0,
+          "wire_pF": 0.359627068,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.385218263,
+            "slack": -0.085218236
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.987534285,
+            "slack": 1.51986587
+          }
+        },
+        "_31973_/Y": {
+          "master": "sg13cmos5l_nand3_1",
+          "net": "_10202_",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.321127981,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.324893743,
+            "slack": -0.024893716
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.936389327,
+            "slack": 0.571010828
+          }
+        },
+        "_34379_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11915_",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.206934288,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.23190093,
+            "slack": 0.068099089
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.602592647,
+            "slack": 1.904807448
+          }
+        },
+        "_48554_/Y": {
+          "master": "sg13cmos5l_nor4_1",
+          "net": "_23250_",
+          "loads": 4,
+          "diodes": 1,
+          "wire_pF": 0.092065819,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.104009412,
+            "slack": 0.195990607
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.093257785,
+            "slack": 1.41414237
+          }
+        },
+        "wire19550/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19549",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.070458204,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.073114164,
+            "slack": 0.226885855
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.194725692,
+            "slack": 2.312674284
+          }
+        },
+        "place14996/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14996",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.098664977,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.119580738,
+            "slack": 0.180419281
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.313922495,
+            "slack": 2.193477631
+          }
+        },
+        "wire15901/X": {
+          "master": "sg13cmos5l_buf_2",
+          "net": "net15901",
+          "loads": 6,
+          "diodes": 1,
+          "wire_pF": 0.168383732,
+          "cap": {
+            "limit": 0.600000024,
+            "value": 0.188539937,
+            "slack": 0.411460102
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.250228673,
+            "slack": 2.257171392
+          }
+        },
+        "clkbuf_6_1__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_1__leaf_clk_regs",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.156805471,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.185210913,
+            "slack": 2.214789152
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.06471587,
+            "slack": 2.442684412
+          }
+        },
+        "place14306/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14306",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.180970818,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.203333735,
+            "slack": 0.096666284
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.531722009,
+            "slack": 1.975678086
+          }
+        }
+      },
+      "rules": {
+        "cap": {
+          "count": 38609,
+          "worst": {
+            "pin": "_34321_/Y",
+            "limit": 0.300000012,
+            "value": 0.385218263,
+            "slack": -0.085218236
+          },
+          "failed": [
+            {
+              "pin": "_34321_/Y",
+              "limit": 0.300000012,
+              "value": 0.385218263,
+              "slack": -0.085218236
+            },
+            {
+              "pin": "wire19557/X",
+              "limit": 0.300000012,
+              "value": 0.345300138,
+              "slack": -0.045300134
+            },
+            {
+              "pin": "_31973_/Y",
+              "limit": 0.300000012,
+              "value": 0.324893743,
+              "slack": -0.024893716
+            }
+          ]
+        },
+        "fanout": {
+          "count": 38609,
+          "worst": {
+            "pin": "_30132_/Y",
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "failed": []
+        },
+        "slew": {
+          "count": 123514,
+          "worst": {
+            "pin": "soc.engine[3].genblk1.p.sram/A_CLK",
+            "limit": 0.379999995,
+            "value": 0.185338438,
+            "slack": 0.194661558
+          },
+          "failed": []
+        }
+      },
+      "original_checks": "24ab2a7c819fd122fb5820b758b6633f9420a466cddd0b2be5a0e9a77517dfd6",
+      "report": "63b544160b24976c437d8e1dac5b86d1e3f260b5b5704b628918c68c5c79ab41"
+    },
+    "nom_typ_1p20V_25C": {
+      "probes": {
+        "clkbuf_6_6__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_6__leaf_clk_regs",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.155111298,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.172085702,
+            "slack": 2.227914572
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.098919913,
+            "slack": 2.408480167
+          }
+        },
+        "wire19557/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19556",
+          "loads": 4,
+          "diodes": 0,
+          "wire_pF": 0.330459833,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.344285905,
+            "slack": -0.04428589
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.396411657,
+            "slack": 1.110988498
+          }
+        },
+        "_34321_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11864_",
+          "loads": 8,
+          "diodes": 0,
+          "wire_pF": 0.359627068,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.383499175,
+            "slack": -0.083499156
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.550858617,
+            "slack": 0.956541538
+          }
+        },
+        "_31973_/Y": {
+          "master": "sg13cmos5l_nand3_1",
+          "net": "_10202_",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.321128011,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.324571759,
+            "slack": -0.024571735
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 2.739371061,
+            "slack": -0.231970891
+          }
+        },
+        "_34379_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11915_",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.206934288,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.229907244,
+            "slack": 0.070092775
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.928089917,
+            "slack": 1.579310298
+          }
+        },
+        "_48554_/Y": {
+          "master": "sg13cmos5l_nor4_1",
+          "net": "_23250_",
+          "loads": 4,
+          "diodes": 1,
+          "wire_pF": 0.092065819,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.103062212,
+            "slack": 0.196937799
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.724971294,
+            "slack": 0.782428801
+          }
+        },
+        "wire19550/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19549",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.070458204,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.072908677,
+            "slack": 0.227091342
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.301475376,
+            "slack": 2.205924749
+          }
+        },
+        "place14996/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14996",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.098664984,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.117357783,
+            "slack": 0.182642236
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.481372446,
+            "slack": 2.026027679
+          }
+        },
+        "wire15901/X": {
+          "master": "sg13cmos5l_buf_2",
+          "net": "net15901",
+          "loads": 6,
+          "diodes": 1,
+          "wire_pF": 0.168383732,
+          "cap": {
+            "limit": 0.600000024,
+            "value": 0.187340215,
+            "slack": 0.412659824
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.387863874,
+            "slack": 2.119536161
+          }
+        },
+        "clkbuf_6_1__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_1__leaf_clk_regs",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.156805471,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.18307212,
+            "slack": 2.216928005
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.104603522,
+            "slack": 2.402796745
+          }
+        },
+        "place14306/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14306",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.180970803,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.201520562,
+            "slack": 0.09847945
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.819041908,
+            "slack": 1.688358188
+          }
+        }
+      },
+      "rules": {
+        "cap": {
+          "count": 38609,
+          "worst": {
+            "pin": "_34321_/Y",
+            "limit": 0.300000012,
+            "value": 0.383499175,
+            "slack": -0.083499156
+          },
+          "failed": [
+            {
+              "pin": "_34321_/Y",
+              "limit": 0.300000012,
+              "value": 0.383499175,
+              "slack": -0.083499156
+            },
+            {
+              "pin": "wire19557/X",
+              "limit": 0.300000012,
+              "value": 0.344285905,
+              "slack": -0.04428589
+            },
+            {
+              "pin": "_31973_/Y",
+              "limit": 0.300000012,
+              "value": 0.324571759,
+              "slack": -0.024571735
+            }
+          ]
+        },
+        "fanout": {
+          "count": 38609,
+          "worst": {
+            "pin": "_30132_/Y",
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "failed": []
+        },
+        "slew": {
+          "count": 123514,
+          "worst": {
+            "pin": "_32009_/A1",
+            "limit": 2.507400036,
+            "value": 2.784771919,
+            "slack": -0.277371675
+          },
+          "failed": [
+            {
+              "pin": "_32009_/A1",
+              "limit": 2.507400036,
+              "value": 2.784771919,
+              "slack": -0.277371675
+            },
+            {
+              "pin": "_31973_/Y",
+              "limit": 2.507400036,
+              "value": 2.739371061,
+              "slack": -0.231970891
+            }
+          ]
+        }
+      },
+      "original_checks": "e8e145f7de342ee7e64ea5c29b514bbe615aaf33d5700756e0f4809b1482dca3",
+      "report": "2102dfad380fc5374bfd4f234ba352525b2d8481da69f1f85d2e2d404653bdf6"
+    },
+    "nom_slow_1p08V_125C": {
+      "probes": {
+        "clkbuf_6_6__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_6__leaf_clk_regs",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.155111298,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.1709885,
+            "slack": 2.229011774
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.155288026,
+            "slack": 2.352112055
+          }
+        },
+        "wire19557/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19556",
+          "loads": 4,
+          "diodes": 0,
+          "wire_pF": 0.330459803,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.343274623,
+            "slack": -0.0432746
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 2.16611433,
+            "slack": 0.341285884
+          }
+        },
+        "_34321_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11864_",
+          "loads": 8,
+          "diodes": 0,
+          "wire_pF": 0.359627098,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.381993145,
+            "slack": -0.08199314
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 2.393682003,
+            "slack": 0.113718152
+          }
+        },
+        "_31973_/Y": {
+          "master": "sg13cmos5l_nand3_1",
+          "net": "_10202_",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.321127981,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.324313968,
+            "slack": -0.024313966
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 4.451014042,
+            "slack": -1.943613768
+          }
+        },
+        "_34379_/Y": {
+          "master": "sg13cmos5l_inv_1",
+          "net": "_11915_",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.206934288,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.228130639,
+            "slack": 0.071869381
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.414772868,
+            "slack": 1.092627287
+          }
+        },
+        "_48554_/Y": {
+          "master": "sg13cmos5l_nor4_1",
+          "net": "_23250_",
+          "loads": 4,
+          "diodes": 1,
+          "wire_pF": 0.092065811,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.102624685,
+            "slack": 0.197375327
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 4.0,
+            "slack": 4.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 2.672613621,
+            "slack": -0.165213406
+          }
+        },
+        "wire19550/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net19549",
+          "loads": 1,
+          "diodes": 0,
+          "wire_pF": 0.070458204,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.072748087,
+            "slack": 0.227251917
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 1.0,
+            "slack": 7.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.465012521,
+            "slack": 2.042387724
+          }
+        },
+        "place14996/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14996",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.098664977,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.116113022,
+            "slack": 0.18388699
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.736021578,
+            "slack": 1.771378517
+          }
+        },
+        "wire15901/X": {
+          "master": "sg13cmos5l_buf_2",
+          "net": "net15901",
+          "loads": 6,
+          "diodes": 1,
+          "wire_pF": 0.168383718,
+          "cap": {
+            "limit": 0.600000024,
+            "value": 0.186168864,
+            "slack": 0.413831174
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.597105682,
+            "slack": 1.910294414
+          }
+        },
+        "clkbuf_6_1__f_clk_regs/X": {
+          "master": "sg13cmos5l_buf_8",
+          "net": "clknet_6_1__leaf_clk_regs",
+          "loads": 7,
+          "diodes": 0,
+          "wire_pF": 0.156805471,
+          "cap": {
+            "limit": 2.400000095,
+            "value": 0.181348577,
+            "slack": 2.218651533
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 7.0,
+            "slack": 1.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 0.162881941,
+            "slack": 2.344518185
+          }
+        },
+        "place14306/X": {
+          "master": "sg13cmos5l_buf_1",
+          "net": "net14306",
+          "loads": 6,
+          "diodes": 0,
+          "wire_pF": 0.180970818,
+          "cap": {
+            "limit": 0.300000012,
+            "value": 0.199976802,
+            "slack": 0.10002321
+          },
+          "fanout": {
+            "limit": 8.0,
+            "value": 6.0,
+            "slack": 2.0
+          },
+          "slew": {
+            "limit": 2.507400036,
+            "value": 1.252804518,
+            "slack": 1.254595518
+          }
+        }
+      },
+      "rules": {
+        "cap": {
+          "count": 38609,
+          "worst": {
+            "pin": "_34321_/Y",
+            "limit": 0.300000012,
+            "value": 0.381993145,
+            "slack": -0.08199314
+          },
+          "failed": [
+            {
+              "pin": "_34321_/Y",
+              "limit": 0.300000012,
+              "value": 0.381993145,
+              "slack": -0.08199314
+            },
+            {
+              "pin": "wire19557/X",
+              "limit": 0.300000012,
+              "value": 0.343274623,
+              "slack": -0.0432746
+            },
+            {
+              "pin": "_31973_/Y",
+              "limit": 0.300000012,
+              "value": 0.324313968,
+              "slack": -0.024313966
+            }
+          ]
+        },
+        "fanout": {
+          "count": 38609,
+          "worst": {
+            "pin": "_30132_/Y",
+            "limit": 8.0,
+            "value": 8.0,
+            "slack": 0.0
+          },
+          "failed": []
+        },
+        "slew": {
+          "count": 123514,
+          "worst": {
+            "pin": "_32009_/A1",
+            "limit": 2.507400036,
+            "value": 4.478154659,
+            "slack": -1.970754743
+          },
+          "failed": [
+            {
+              "pin": "_32009_/A1",
+              "limit": 2.507400036,
+              "value": 4.478154659,
+              "slack": -1.970754743
+            },
+            {
+              "pin": "_31973_/Y",
+              "limit": 2.507400036,
+              "value": 4.451014042,
+              "slack": -1.943613768
+            },
+            {
+              "pin": "_53895_/B",
+              "limit": 2.507400036,
+              "value": 2.67352581,
+              "slack": -0.166125566
+            },
+            {
+              "pin": "ANTENNA_39/A",
+              "limit": 2.507400036,
+              "value": 2.673525333,
+              "slack": -0.166125119
+            },
+            {
+              "pin": "_48631_/B_N",
+              "limit": 2.507400036,
+              "value": 2.673520565,
+              "slack": -0.166120455
+            },
+            {
+              "pin": "_48977_/B",
+              "limit": 2.507400036,
+              "value": 2.67349267,
+              "slack": -0.166092485
+            },
+            {
+              "pin": "_48554_/Y",
+              "limit": 2.507400036,
+              "value": 2.672613621,
+              "slack": -0.165213406
+            }
+          ]
+        }
+      },
+      "original_checks": "f68aca958674d8605578f3043df3b06b91c82620fa187ccbfbb439e55a3b29c7",
+      "report": "a9d7b1df843d8356c00834c55d9b4a2f0317ce4831a0611bb6f1271e566d45ca"
+    }
+  },
+  "before": "6583fba21af19373da962bc15ed3419d54808b8cd68c0a2838496a40a9cc95f9",
+  "rtl": {
+    "bb10.v": "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed",
+    "bb9.v": "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121",
+    "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+    "owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+    "picorv32.v": "ee995fcada8080c54978bfe12d33c0303fafd7694d31b59c134127d58253938a",
+    "ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+    "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+    "router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+    "sram_bb.v": "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9",
+    "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+    "tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e"
+  },
+  "views": {
+    "runs/wokwi/58-openroad-fillinsertion/tt_um_haibara_ppe1_cplus.nl.v": "b048bf9481bdffefa63ef1dc6e166d9655ab7a05625cbc294ef188da0d8daba4",
+    "runs/wokwi/60-openroad-rcx/nom/tt_um_haibara_ppe1_cplus.nom.spef": "fc55f8ec4e3b741ccc2c44f1a4d3f6c08c1812e77b31df919773403245761939"
+  },
+  "inputs": {
+    "librelane_plugin_ppe.py": "7f3f43495330133250f4e0dadb06e96ba5c5cecade4433be3869df925a27443b",
+    "isolate.tcl": "294c843edcf7f1f3992b1cbc528c55d4d9af89194898b1f824d96e59254d22f7",
+    "src/config_merged.json": "92f9e0db19494993d638b99d525d0d44d88265c4b73efdc42abf02a627d91e5c"
+  },
+  "plan": {
+    "adjust.tcl": "0695eef3fc1f6276ec4fc7181927d151f03df78ed57ac1ed576506873a86b6cf",
+    "clocksize.tcl": "2ecd71d97dd7bdf8b1b91fdf84dd433d2a79752b3d4e828c0b6df3535651db55",
+    "edgefit.tcl": "6ea4172e880c0d58969f85e14f66204b8012c98715154c664df918250f8bace3",
+    "hold.json": "38fcff0a9737a6f301ba87dd3b791295c4ba4d078128a9e0b78c95e1e84780a2",
+    "outputs.tcl": "414af57e9beef1dcaa6c0caac133a31c561362cb5defcab3972810e84a1bb485",
+    "place1.tcl": "5c99bcbf2417e44782c4999c3e44e152b26fdc049d2c8fd050896e6cb187c85b",
+    "place2.tcl": "04f93896ccab1101bfb1bd978819fd65822a9c2557058ec1615b03c7ce7a6c66",
+    "place3.tcl": "84c9393e94136e12010b9fc0993693390ceaa3b9cd03e507bcce36357b09aab5",
+    "place4.tcl": "d2edb37b220b76df197e8898fd9985f23bde6b0d9dc2e05adedf47fbdf1460a5",
+    "place5.tcl": "ffa15edb028da07473acd2dddd1eddca7337be9f000591e4c423767a28e9c1fb",
+    "pool.tcl": "df3836c750fc0cc1999f140eff60182893a87cbf52c8ccda524d08dc8d5c3d6d",
+    "pool_plan.tcl": "cf29e43ebfa9d095e44b1fc209974eec3018e487c263dbdfb171e0b658b49087",
+    "setup.tcl": "632345fc080da8bf57f7bba68f5b6a8d0da8a715796de12454ffe8abaa4c731a",
+    "setup_cts.tcl": "898cda18a89006709c05fd89c0810a7c4802dbf4cb7b16a5cea7fc5208a0c4b2",
+    "setup_grt.tcl": "afa2620ab559535ba16adf80b3b12f0d2bb8a8b0d4d80139f8d22de162f30854",
+    "size1.tcl": "b1d4f0fa458dcc3f0b3ffaafb84eea2f0cf707aceecec8cb1a0440874505534b",
+    "size2.tcl": "57bf8f85fa041ff4e43892f9398e74f0a319304b19cea09576786644c01b13a4",
+    "size3.tcl": "a449b32c954c9b9fe912cb83565891733d109ad90ee5c028c58672b29c0d36bc",
+    "size4.tcl": "2bd4f4eb87a672ba94363b4a268d6a4af3b88f9d429490dd4c497edb1dc22e2f",
+    "size5.tcl": "b4cd28a5261089a57d643a742d21b5ee8e4d36a731f7a8a147290edb8137feac",
+    "tailpad.tcl": "ded157f09808f20b6e29ac44724e1b628cdd0715a9a769fa760e0146001fe6de"
+  },
+  "script": "8a6c0a9736aa1c2cfab8d60fbe9097b245db5e85839b475c7d996c8ab93014cd",
+  "clock": "0d01d7967d177d17be887f4d7aac66586f6ace2f7b20fa5a746622fcb31f4045",
+  "technology": "9c593fc9b46b4664bd5116fad13e505b6e57eb7bfe1fb227327691771af3ae4a",
+  "setup": 2.5270461993789635,
+  "hold": 0.11479251207839418
+}

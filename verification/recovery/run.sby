@@ -1,0 +1,30 @@
+[tasks]
+safety
+reach
+
+[options]
+multiclock on
+safety: mode prove
+safety: depth 6
+reach: mode cover
+reach: depth 120
+
+[engines]
+smtbmc boolector
+
+[script]
+read_verilog -sv -D PPE_PORTABLE_RAM ppe_sample_filter.v ppe_engine.v router.v mac.v stream.v
+read_verilog -formal -sv quad.sv
+prep -top quad -flatten
+memory -nordff
+opt -full
+
+[files]
+ppe_engine.v
+ppe_sample_filter.v
+mac.v
+stream.v
+router.v
+quad.sv
+reply.hex
+words.hex

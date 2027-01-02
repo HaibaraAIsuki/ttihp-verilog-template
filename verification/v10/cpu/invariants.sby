@@ -1,0 +1,17 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+prove: depth 6
+cover: mode cover
+cover: depth 36
+[engines]
+smtbmc boolector
+[script]
+read -sv -formal -DRISCV_FORMAL invariants.v
+chparam -set ENABLE_COUNTERS 0 -set ENABLE_COUNTERS64 0 picorv32
+prep -top picorv32
+[files]
+invariants.v
+invariants.vh

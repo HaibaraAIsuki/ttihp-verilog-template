@@ -1,0 +1,17 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+cover: mode cover
+depth 10
+[engines]
+smtbmc boolector
+[script]
+read -formal -sv -DPPE_PORTABLE_RAM ppe_engine.v ppe_sample_filter.v cycle.sv
+prep -top cycle_example -flatten
+[files]
+forward_properties.vh cycle.vh
+cycle.sv
+ppe_engine.v
+ppe_sample_filter.v

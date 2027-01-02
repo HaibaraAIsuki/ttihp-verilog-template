@@ -34,12 +34,12 @@ class Electrical(Step):
 from pathlib import Path
 from librelane.steps.openroad import OpenROADStep, ResizerTimingPostCTS, ResizerTimingPostGRT
 
-PHYSICAL = Path(__file__).resolve().parent / "physical22"
+PHYSICAL = Path(__file__).resolve().parent / "physical10"
 
 @Step.factory.register()
 class Isolate(OpenROADStep):
     id = "Project.Isolate"
-    name = "Isolate SRAMs, balance short paths and disperse congested rows"
+    name = "Isolate SRAMs, balance clocked data paths and cap constant fanout"
     outputs = [DesignFormat.ODB, DesignFormat.DEF, DesignFormat.NETLIST, DesignFormat.POWERED_NETLIST]
 
     def get_script_path(self):
@@ -48,8 +48,9 @@ class Isolate(OpenROADStep):
     def run(self, state_in, **kwargs):
         pdk = Path(self.config['PDK_ROOT']) / self.config['PDK']
         entries, splits, extras, moves, rewire = terminal_sites(Path(state_in[DesignFormat.DEF]), pdk / 'libs.ref')
-        if len(entries) != 459:
-            raise StepError(f"Unexpected SRAM terminal count {len(entries)}")
+        counts = tuple(map(len, (entries, splits, moves, rewire, extras)))
+        if counts != (459, 231, 10, 1783, 3746):
+            raise StepError(f"Unexpected V10 physical plan counts {counts}")
         output = Path(self.step_dir) / 'terminals.tcl'
         output.write_text('set plan {\n' + ''.join(entries) + '}\n')
         with output.open('a') as stream:
@@ -238,10 +239,10 @@ def terminal_sites(placement, library):
     repair=json.loads((PHYSICAL / 'hold.json').read_text())
     # Consecutive entries on one receiver form a series delay chain.
     extras=[]
-    if len(repair) != 3565 or len({(r[0],r[1]) for r in repair}) != 3215:
-        raise StepError("Unexpected 2+2 hold plan")
+    if len(repair) != 3746 or len({(r[0],r[1]) for r in repair}) != 3264:
+        raise StepError("Unexpected V10 hold plan")
     for name,pin,kind in repair:
-        if kind not in ("sg13cmos5l_dlygate4sd1_1", "sg13cmos5l_dlygate4sd2_1", "sg13cmos5l_dlygate4sd3_1"):
+        if kind not in ("sg13cmos5l_buf_1", "sg13cmos5l_dlygate4sd1_1", "sg13cmos5l_dlygate4sd2_1", "sg13cmos5l_dlygate4sd3_1"):
             raise StepError("Unexpected branch delay cell")
         if name.startswith('localbuf_'):
             entry=plan[int(name.split('_')[1])].split()
@@ -269,8 +270,8 @@ def clustered_constants(text,cells,free):
     xy={name:(int(x),int(y),kind) for name,kind,x,y in cells}
     eligible={s:t for s,t in re.findall(r'(?m)^    - \S+ \( (\S+) RESET_B \) \( (\S+) L_HI \) \+ USE SIGNAL ;',text)
               if xy[s][2]=='sg13cmos5l_dfrbpq_1' and xy[t][2]=='sg13cmos5l_tiehi' and re.fullmatch(r'_\d+__\d+',t)}
-    if len(eligible) != 3054 or len(set(eligible.values())) != 3054:
-        raise StepError("Unexpected 2+2 static reset drivers")
+    if len(eligible) < 3000 or len(set(eligible.values())) != len(eligible):
+        raise StepError("Unexpected V10 static reset drivers")
     # Work on physical centers. The driver must remain close to each sink.
     def dist(s,t):return abs(xy[s][0]+5520-xy[t][0])+abs(xy[s][1]-xy[t][1])
     buckets=defaultdict(list)

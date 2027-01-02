@@ -1,0 +1,58 @@
+{
+  "capture": "73d98e9a504bd94a8c8eb0d21378608a38e334a6423742bccc00e08981e81df3",
+  "commands": [
+    [
+      "yosys",
+      "-s",
+      "encode.ys"
+    ],
+    [
+      "yosys-abc",
+      "-c",
+      "read_aiger signal.aig; print_stats; dprove -T 400"
+    ]
+  ],
+  "counts": {
+    "clk": 3088,
+    "direct": 3075,
+    "fsm": 17,
+    "pc0": 1,
+    "pin": 698,
+    "ramread": 18,
+    "rst": 3088,
+    "tie": 21,
+    "x_boundary": 698
+  },
+  "evidence": {
+    "active.json": "700a395e2bb0f06269ffa237e2c0348dc5805478ec62d818efcac882bd06d036",
+    "encode.log": "d35cb0aa97d15238a8f605f69bc78f7b492a9c8918613faa08754d42eb394ed3",
+    "encode.ys": "a92b9ac78f193c0faecdb49e0cf9450b3270f50bc06c71ba85b0862dc4ac2aaf",
+    "idle.json": "dba8f9a9fb42246021ffac32d2bdf6cc644272e1e1bbdc298545550e823f0bb8",
+    "miter.v": "5fe701017d967e0988c92263f1cfdb40d2cb7cd09144bee1da4cb921e78b7f92",
+    "operators.json": "7e9a5e92bea0cbf12eb553e60468130566385340fb10353b7b57bca9697843c6",
+    "primitive.blif": "6f31f8131b91cf2130fa0386e60a2c67afce5b7bb4771d41cd8bf67e14a54da6",
+    "proof.log": "43f876f3696799261a52e91e18bab900bad5474be0d860d0d9f255a8b8e6bf24",
+    "restart.json": "0cd2133fd7ca1698af4d6df83e0dbf7c8cfec059864949494412ec016d0fde88",
+    "signal.aig": "13f48a9185c2a3951f8cb3d37a589721e527c7460ca0a67b12542ad5858d93e7",
+    "terms.json": "74311c1aafd9701f66478c82575b64a3a2a9efc99fc66f02bffc5a36109d00be"
+  },
+  "mapping": "86fc3c4c1d9890f07224e0936c4f18f8599d30104fa010fc9109b096c51c9581",
+  "result": "UNSATISFIABLE",
+  "witnesses": [
+    [
+      "active",
+      1,
+      0
+    ],
+    [
+      "restart",
+      1,
+      15
+    ],
+    [
+      "idle",
+      0,
+      15
+    ]
+  ]
+}

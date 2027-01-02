@@ -1,4 +1,4 @@
-"""PPE-1 assembler. Run python3 -m tools.assembler INPUT [-o FILE]."""
+"""PPE-1 assembler. Run python3 sdk/assembler.py INPUT [-o FILE]."""
 import argparse
 from pathlib import Path
 import re
@@ -144,9 +144,36 @@ def encode_v9(op, args, labels, length):
     return encode_v6(op, args, labels, length)
 
 
+def encode_b601(op, args, labels, length):
+    """Lower-page code for the opt-in B601 profile. Table words are data."""
+    if not 1 <= length <= 128:
+        raise AssemblyError("B601 code must fit in the lower 128 words")
+    if op == "GUARD":
+        return encode_v4("BRPIN", args, labels, length) | 0x100
+    if op == "DISARM":
+        if args:
+            raise AssemblyError("DISARM takes no operands")
+        return 0xa10a
+    if op == "LOOKUP":
+        if len(args) != 1:
+            raise AssemblyError("LOOKUP requires one page number (0 or 1)")
+        return 0xa580 | (number(args[0], 1) << 6)
+    return encode_v9(op, args, labels, length)
+
+
+def b601_image(code, table):
+    """Pad a lower-page program and attach 128 explicit data words."""
+    if not 1 <= len(code) <= 128 or len(table) != 128:
+        raise AssemblyError("B601 needs 1..128 instructions and 128 table words")
+    words = list(code) + [0] * (128 - len(code)) + list(table)
+    if any(not isinstance(w, int) or not 0 <= w <= 65535 for w in words):
+        raise AssemblyError("B601 image words must be 16-bit unsigned integers")
+    return words
+
+
 # Keep the Python helper default for scripts reproducing the 64-word revisions.
 encode = encode_v3
-ENCODERS = {"v1": encode_v1, "v2": encode_v2, "v3": encode_v3, "v5": encode_v4, "v6": encode_v6, "v9": encode_v9}
+ENCODERS = {"v1": encode_v1, "v2": encode_v2, "v3": encode_v3, "v5": encode_v4, "v6": encode_v6, "v9": encode_v9, "b601": encode_b601}
 
 
 def assemble(source, *, encoder=encode, limit=64):
@@ -188,10 +215,20 @@ def main():
                         help="one 16-bit word per line, or little-endian packed words")
     parser.add_argument("--isa", choices=ENCODERS, default="v6",
                         help="validate against the selected core revision (default v6)")
+    parser.add_argument("--table", type=Path, help="append 128 hex words to a B601 program")
     args = parser.parse_args()
+    if args.table and args.isa != "b601":
+        parser.error("--table requires --isa b601")
     try:
         words = assemble(args.source.read_text(), encoder=ENCODERS[args.isa],
-                         limit=256 if args.isa in ("v5", "v6", "v9") else 64)
+                         limit=128 if args.isa == "b601" else
+                               256 if args.isa in ("v5", "v6", "v9") else 64)
+        if args.table:
+            try:
+                table = [int(item, 16) for item in args.table.read_text().split()]
+            except ValueError:
+                raise AssemblyError("invalid hex table word") from None
+            words = b601_image(words, table)
     except (AssemblyError, OSError) as exc:
         parser.exit(1, f"{args.source}: {exc}\n")
     if args.format == "bin":

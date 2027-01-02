@@ -1,0 +1,7 @@
+check,edges,worst_corner,start,end,nominal_slack_ns,target_ns,slope_ns_per_pct,min_margin_ns,crossing_in_range_pct
+setup,rr,nom_slow_1p08V_125C,soc.core[0].genblk1.cpu.dbg_mem_wdata[10],soc.engine[0].genblk1.p.pc[8],4.423239,2.0,0.0,2.423239,
+setup,rf,nom_slow_1p08V_125C,_00015_,soc.ports.mapped[10],3.089159,2.0,0.2,0.089159,
+setup,fr,nom_slow_1p08V_125C,soc.ports.mapped[15],uio_out[7],3.133764,2.0,-0.2,0.133764,
+hold,rr,nom_fast_1p32V_m40C,soc.core[0].genblk1.cpu.decoded_imm[2],soc.core[0].genblk1.cpu.decoded_imm[2],0.131908,0.08,-0.0,0.051908,
+hold,rf,nom_fast_1p32V_m40C,soc.ports.od[8],soc.ports.mapped[8],10.164062,0.08,-0.2,9.084062,
+hold,fr,nom_fast_1p32V_m40C,soc.ports.mapped[7],uo_out[7],14.608794,0.08,0.2,13.528794,

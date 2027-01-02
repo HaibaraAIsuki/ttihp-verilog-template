@@ -1,0 +1,29 @@
+{
+  "capture": "73d98e9a504bd94a8c8eb0d21378608a38e334a6423742bccc00e08981e81df3",
+  "command": [
+    "yosys",
+    "-s",
+    "encode.ys"
+  ],
+  "counts": {
+    "clk": 3088,
+    "direct": 3075,
+    "fsm": 14,
+    "init_quiet": 36,
+    "pc0": 1,
+    "ramread": 18,
+    "rst": 3088,
+    "tie": 21
+  },
+  "evidence": {
+    "encode.ys": "c80218a36ae53a773cdd9949be59924bdc8373aa4fc96564ff664b548f391d12",
+    "miter.v": "7d1f69880e2955d2a5640c95044865fff2a10d72b7298e8c3fa305ae3b546008",
+    "operators.json": "7e9a5e92bea0cbf12eb553e60468130566385340fb10353b7b57bca9697843c6",
+    "primitive.blif": "6f31f8131b91cf2130fa0386e60a2c67afce5b7bb4771d41cd8bf67e14a54da6",
+    "proof.log": "50de3b7dead373cdd7ee596b57b3f982939ab00fa5a849ffa98efc37decd437f",
+    "terms.json": "4ed083c38cd85e2d26c450e9b91de80ba2ff4222a94f22e742efeadd2bf2d8dd"
+  },
+  "gate_async_reset": 2,
+  "gates_arbitrary": 3086,
+  "mapping": "86fc3c4c1d9890f07224e0936c4f18f8599d30104fa010fc9109b096c51c9581"
+}

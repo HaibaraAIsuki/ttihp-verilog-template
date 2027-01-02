@@ -1,0 +1,24 @@
+[tasks]
+observe
+reach
+[options]
+observe: mode bmc
+depth 66
+multiclock on
+reach: mode cover
+[engines]
+smtbmc boolector
+[script]
+read_verilog -sv -DPPE_PORTABLE_RAM picorv32.v ppe_engine.v ppe_sample_filter.v stream.v mac.v router.v
+observe: read_verilog -sv -formal -DPPE_PORTABLE_RAM owned.v
+reach: read_verilog -sv -formal -DPPE_PORTABLE_RAM owned.v
+prep -top bench -flatten
+[files]
+short.vh
+owned.v
+picorv32.v
+ppe_engine.v
+ppe_sample_filter.v
+mac.v
+router.v
+stream.v

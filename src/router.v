@@ -50,7 +50,14 @@ module ppe_router #(parameter FULL=0)(
  // Host must meet the external half-period budget in synchronous stream mode.
  always @(negedge clk) begin
    if(!live || !enabled || guard) begin mapped<=0;gate<=0;end
-   else begin mapped<=selected_data; gate<=selected_enable[15:8];end
+   else begin
+     // Keep the prior driven value across one UIO release edge only.
+     // Dedicated UO, streaming, open drain, guard and reset retain their rules.
+     mapped[7:0] <= selected_data[7:0];
+     mapped[15:8] <= selected_data[15:8] |
+         (mapped[15:8] & gate & ~selected_enable[15:8] & ~od[15:8] & {8{!stream}});
+     gate <= selected_enable[15:8];
+   end
  end
  assign physical_out=live && enabled && !guard ? mapped : 0;
  assign pad_oe=live && enabled && !guard ? gate : 0;

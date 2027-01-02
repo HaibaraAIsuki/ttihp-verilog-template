@@ -1,0 +1,708 @@
+{
+  "cases": {
+    "edges": {
+      "model": "91901d26fe2e280f98959e3a7e6c1de69a07deb913a1c1142d79bff705ee46b4",
+      "setup": {
+        "low": 6,
+        "high": 4,
+        "leads": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "early": false,
+        "flip": false,
+        "finish": 1453,
+        "half_step": 712,
+        "source": {
+          "src/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+          "src/ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+          "src/router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+          "src/mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+          "src/stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+          "src/owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+          "verification/quad/quad.sv": "d30de8844dad12a29d44a028e5f29afd13e0d6fba234c514f322d416520304e1",
+          "verification/quad/build.py": "aea0302bba24ef807a72795dfa8ebe4965cca82c1c496cb50458092cac5e5dee",
+          "programs/v10/rom.hex": "a06546853d5a56baff3423d6b0def51516924527ca3bb82f92bb34a4206546f9",
+          "programs/v10/spi_fast.ppe": "f36dc60657f70a92bad820554ea074769777661698757c622cb10fff2f9ee0ee",
+          "programs/v10/build.py": "0b2f0442fa9cb36678cbf6f8c1a8911763f6beb41a3b40d03dfc3f3ac684176c",
+          "sdk/assembler.py": "b3c64ecf310c0ad4f4c9b41742c9664223e471977e25468672b9c22c58364cec",
+          "verification/service/build.py": "dc36bab80f0b7a8913a9579f6d1b6b9098b9d9a5571df18cc266355daa2e91c1",
+          "verification/commands/build.py": "7084a7ebcd1cc5254fd5102edcb6d253679544a18bbe5f71984f0f35c2a341fe",
+          "verification/commands/peer.sv": "e38b15a273615ecb020af9652910344d83f70b1a3062e714b3b524bd09672ebb",
+          "verification/commands/span.py": "806f50d07e25b64de3f72cade8136c43b3c0bae8987d5643360ffa2633fe2393",
+          "verification/cadence/build.py": "631157946cf4585a8710af86304f4ace8034c8b744a169f26d80098eb971edbd",
+          "verification/cadence/period.py": "22c53ec3ed9b69bfcdde01fb713f8960047bdc9e302814e30c14ee1031aa6966",
+          "verification/cadence/run.py": "7718cb9e1413b1bba3ff84f3eab2d4d8991756f18213db43837a236a19af3d43",
+          "verification/cadence/pins.py": "724cdf6d54e4b9b702796e6cbd7e4a26f486ebf92c02e701f08978aa13bcd269",
+          "verification/cadence/symbolic.cpp": "9a0760021f69913cb3482503494cda89814fe05f669f649d4d99fd3d733b3f02",
+          "verification/cadence/terminal.py": "09cd4683f40ced731a7400fe9d348fa06946ff25d8f7e0013efe93d5b0e6af1d",
+          "verification/commands/run.py": "8d0886f0074ae9a2c7df2a1b42145f5191654283da76bcb551e49941beb77f02",
+          "verification/commands/replay.py": "f229e6d4c458692a1332d0fb7c832ea9595dd5087a2f64a5fe3756e78020cba7",
+          "verification/service/run.py": "49d185b09b22d47547d9b2245155620721541bb411fa77d94e3a71eaccbd8ee0"
+        },
+        "fixture": {
+          "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+          "model.ys": "b0df1cc365933677ba7fbc4bdc3d62dc93f8eddee03911eec125f0cae46f9600",
+          "ppe_engine.v": "101e4b28ec4aa2b13e46422808886c2b1810d55759dde1c739f01a8bd2fe5b7f",
+          "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+          "quad.sv": "e8db4742c8ee2e1ac076c470ea6f50d046fec1f22e5086a5ecb7ea6aac223d9d",
+          "reply.hex": "5e44b5cb5503654131c09469ead231e9f8c5cb9c1c9f6e6a07c7bf74fefabae1",
+          "router.v": "9bfaf7888f829f3d4c06c3feb4ebd1820a3975b92d713a033f7f56fbd896b942",
+          "routes.hex": "d438e3f56d5ed74e69a992fadefabf89e5a63edd6522c06f6ed8d14a4ee44423",
+          "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+          "words.hex": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327"
+        },
+        "case": "reserve",
+        "step": true,
+        "burst": true,
+        "initial_tick": 1097,
+        "cycles": 356,
+        "contract": {
+          "engine": {
+            "length": 256,
+            "pc": 3,
+            "base": 0,
+            "last": 98,
+            "fixed_window": 1,
+            "running": 1,
+            "fault": 0,
+            "done": 0,
+            "profile": 1,
+            "sealed": 1,
+            "stop_requested": 0,
+            "link_valid": 0,
+            "guard_en": 0,
+            "tbl_op": 0,
+            "open_drain": 0,
+            "drive_enable": 0,
+            "tx_count": 0,
+            "rx_count": 0,
+            "first": 9,
+            "synchronized": 9,
+            "filter_enable": 0,
+            "word_q": "16'hd203",
+            "drive_value[2:0]": 0
+          },
+          "router": {
+            "enabled": 1,
+            "stream": 0,
+            "guard": 0,
+            "rejected": 0,
+            "written": 65535,
+            "od": 0,
+            "mask": "16'hf000",
+            "mapped": 0,
+            "gate": 0,
+            "ins[0]": 0,
+            "outs[0]": 0,
+            "ins[1]": 1,
+            "outs[1]": 0,
+            "ins[2]": 2,
+            "outs[2]": 0,
+            "ins[3]": 0,
+            "outs[3]": 0,
+            "ins[4]": 3,
+            "outs[4]": 0,
+            "ins[5]": 4,
+            "outs[5]": 0,
+            "ins[6]": 5,
+            "outs[6]": 0,
+            "ins[7]": 0,
+            "outs[7]": 0,
+            "ins[8]": 6,
+            "outs[8]": 0,
+            "ins[9]": 7,
+            "outs[9]": 0,
+            "ins[10]": 8,
+            "outs[10]": 0,
+            "ins[11]": 0,
+            "outs[11]": 0,
+            "ins[12]": 9,
+            "outs[12]": 3,
+            "ins[13]": 10,
+            "outs[13]": 7,
+            "ins[14]": 11,
+            "outs[14]": 11,
+            "ins[15]": 0,
+            "outs[15]": 15
+          },
+          "group": {
+            "armed": 0
+          },
+          "soc": {
+            "rejected": 0
+          },
+          "image": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327",
+          "status": "initial x and tx free, status from tx, final x and tx from x and command, absent lanes retain both bytes"
+        },
+        "mask": null,
+        "hold": 6,
+        "release": 6,
+        "mutate": false,
+        "strict": false,
+        "packet_bits": 408,
+        "idle": false,
+        "corrupt": false,
+        "edge_choices": 128,
+        "mixed": true,
+        "period_choices": 128,
+        "variable": true
+      },
+      "decision": "PASS bound 712 bad == false",
+      "simulations": [
+        {
+          "packet": "6666666632333333cccccccc99999999ffffffffaaaaaaaa555555550000000020180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "102eba3b2c79d36a086092437a7188b63f3c63d01294dc23083cea7c4d0d05fc",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 16,
+              "low5": 12,
+              "low6": 4,
+              "response": 8,
+              "low5_high5": 4,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 24,
+              "low6": 8,
+              "response": 8,
+              "low5_high5": 7,
+              "low5_high4": 17
+            },
+            {
+              "length": 8,
+              "low5": 4,
+              "low6": 4,
+              "response": 0,
+              "low5_high5": 0,
+              "low5_high4": 4
+            }
+          ]
+        },
+        {
+          "packet": "5555555501000000ffffffffaaaaaaaaaaaaaaaaffffffff000000005555555520180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "6e13a28c5915c4d18d75b5f67f885b2657f33a99e577ee509a13af0f7d7bf38a",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 16,
+              "low5": 16,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 0
+            },
+            {
+              "length": 32,
+              "low5": 31,
+              "low6": 1,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 31
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 4,
+              "low5_high4": 4
+            }
+          ]
+        },
+        {
+          "packet": "0000000055555555aaaaaaaaffffffff5555555500000000ffffffffaaaaaaaa20180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "8946de4b7d1c2991425e013eb8730dcfe106d7cea1d0cb394fda2bf7955926a5",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 16,
+              "low6": 16,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 0
+            },
+            {
+              "length": 16,
+              "low5": 8,
+              "low6": 8,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 0,
+              "low5_high4": 8
+            }
+          ]
+        },
+        {
+          "packet": "ffffffffabaaaaaa55555555000000000000000055555555aaaaaaaaffffffff20180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "d03190aaa1a0336d48a5b5fc9d2ca71e3e8002e83c537133030a954647cb3c00",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 32
+            },
+            {
+              "length": 16,
+              "low5": 16,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 8,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 31,
+              "low6": 1,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 15
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 8,
+              "low5_high4": 0
+            }
+          ]
+        }
+      ],
+      "terminal": [
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "d384581df52afe4ed9f0008b1590a448c61f26f05db6f566ed9f5b1a1a2ff97d"
+        },
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "c17da7dfef12cf01183136dc859dd6012a0ce58ef23712925eee62e1d9064df4"
+        },
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "f1b40c656749e0692bbf60b88507e5306ff438d91b1ac2d6c466da02cd9dea4d"
+        },
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "fd4756487172619ff279f640c4627453129f5b4fcf7b472ee4ca2056fac0c5b6"
+        }
+      ]
+    },
+    "early": {
+      "model": "049c40daa361667ed84dde3781cd58326a9826cb2dc8c38affd6b75cb2a400b4",
+      "setup": {
+        "low": 6,
+        "high": 4,
+        "leads": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "early": true,
+        "flip": false,
+        "finish": 1453,
+        "half_step": 712,
+        "source": {
+          "src/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+          "src/ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+          "src/router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+          "src/mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+          "src/stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+          "src/owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+          "verification/quad/quad.sv": "d30de8844dad12a29d44a028e5f29afd13e0d6fba234c514f322d416520304e1",
+          "verification/quad/build.py": "aea0302bba24ef807a72795dfa8ebe4965cca82c1c496cb50458092cac5e5dee",
+          "programs/v10/rom.hex": "a06546853d5a56baff3423d6b0def51516924527ca3bb82f92bb34a4206546f9",
+          "programs/v10/spi_fast.ppe": "f36dc60657f70a92bad820554ea074769777661698757c622cb10fff2f9ee0ee",
+          "programs/v10/build.py": "0b2f0442fa9cb36678cbf6f8c1a8911763f6beb41a3b40d03dfc3f3ac684176c",
+          "sdk/assembler.py": "b3c64ecf310c0ad4f4c9b41742c9664223e471977e25468672b9c22c58364cec",
+          "verification/service/build.py": "dc36bab80f0b7a8913a9579f6d1b6b9098b9d9a5571df18cc266355daa2e91c1",
+          "verification/commands/build.py": "7084a7ebcd1cc5254fd5102edcb6d253679544a18bbe5f71984f0f35c2a341fe",
+          "verification/commands/peer.sv": "e38b15a273615ecb020af9652910344d83f70b1a3062e714b3b524bd09672ebb",
+          "verification/commands/span.py": "806f50d07e25b64de3f72cade8136c43b3c0bae8987d5643360ffa2633fe2393",
+          "verification/cadence/build.py": "631157946cf4585a8710af86304f4ace8034c8b744a169f26d80098eb971edbd",
+          "verification/cadence/period.py": "22c53ec3ed9b69bfcdde01fb713f8960047bdc9e302814e30c14ee1031aa6966",
+          "verification/cadence/run.py": "7718cb9e1413b1bba3ff84f3eab2d4d8991756f18213db43837a236a19af3d43",
+          "verification/cadence/pins.py": "724cdf6d54e4b9b702796e6cbd7e4a26f486ebf92c02e701f08978aa13bcd269",
+          "verification/cadence/symbolic.cpp": "9a0760021f69913cb3482503494cda89814fe05f669f649d4d99fd3d733b3f02",
+          "verification/cadence/terminal.py": "09cd4683f40ced731a7400fe9d348fa06946ff25d8f7e0013efe93d5b0e6af1d",
+          "verification/commands/run.py": "8d0886f0074ae9a2c7df2a1b42145f5191654283da76bcb551e49941beb77f02",
+          "verification/commands/replay.py": "f229e6d4c458692a1332d0fb7c832ea9595dd5087a2f64a5fe3756e78020cba7",
+          "verification/service/run.py": "49d185b09b22d47547d9b2245155620721541bb411fa77d94e3a71eaccbd8ee0"
+        },
+        "fixture": {
+          "mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+          "model.ys": "b0df1cc365933677ba7fbc4bdc3d62dc93f8eddee03911eec125f0cae46f9600",
+          "ppe_engine.v": "101e4b28ec4aa2b13e46422808886c2b1810d55759dde1c739f01a8bd2fe5b7f",
+          "ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+          "quad.sv": "fc0e8accdc5924a8a06448be3ef3dfd61d6fe8d672d130da7ec6dd889142712e",
+          "reply.hex": "5e44b5cb5503654131c09469ead231e9f8c5cb9c1c9f6e6a07c7bf74fefabae1",
+          "router.v": "9bfaf7888f829f3d4c06c3feb4ebd1820a3975b92d713a033f7f56fbd896b942",
+          "routes.hex": "d438e3f56d5ed74e69a992fadefabf89e5a63edd6522c06f6ed8d14a4ee44423",
+          "stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+          "words.hex": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327"
+        },
+        "case": "reserve",
+        "step": true,
+        "burst": true,
+        "initial_tick": 1097,
+        "cycles": 356,
+        "contract": {
+          "engine": {
+            "length": 256,
+            "pc": 3,
+            "base": 0,
+            "last": 98,
+            "fixed_window": 1,
+            "running": 1,
+            "fault": 0,
+            "done": 0,
+            "profile": 1,
+            "sealed": 1,
+            "stop_requested": 0,
+            "link_valid": 0,
+            "guard_en": 0,
+            "tbl_op": 0,
+            "open_drain": 0,
+            "drive_enable": 0,
+            "tx_count": 0,
+            "rx_count": 0,
+            "first": 9,
+            "synchronized": 9,
+            "filter_enable": 0,
+            "word_q": "16'hd203",
+            "drive_value[2:0]": 0
+          },
+          "router": {
+            "enabled": 1,
+            "stream": 0,
+            "guard": 0,
+            "rejected": 0,
+            "written": 65535,
+            "od": 0,
+            "mask": "16'hf000",
+            "mapped": 0,
+            "gate": 0,
+            "ins[0]": 0,
+            "outs[0]": 0,
+            "ins[1]": 1,
+            "outs[1]": 0,
+            "ins[2]": 2,
+            "outs[2]": 0,
+            "ins[3]": 0,
+            "outs[3]": 0,
+            "ins[4]": 3,
+            "outs[4]": 0,
+            "ins[5]": 4,
+            "outs[5]": 0,
+            "ins[6]": 5,
+            "outs[6]": 0,
+            "ins[7]": 0,
+            "outs[7]": 0,
+            "ins[8]": 6,
+            "outs[8]": 0,
+            "ins[9]": 7,
+            "outs[9]": 0,
+            "ins[10]": 8,
+            "outs[10]": 0,
+            "ins[11]": 0,
+            "outs[11]": 0,
+            "ins[12]": 9,
+            "outs[12]": 3,
+            "ins[13]": 10,
+            "outs[13]": 7,
+            "ins[14]": 11,
+            "outs[14]": 11,
+            "ins[15]": 0,
+            "outs[15]": 15
+          },
+          "group": {
+            "armed": 0
+          },
+          "soc": {
+            "rejected": 0
+          },
+          "image": "dba20771daca8342142b15e8977ddcf75def704e7412051866ac7c1b108ef327",
+          "status": "initial x and tx free, status from tx, final x and tx from x and command, absent lanes retain both bytes"
+        },
+        "mask": null,
+        "hold": 6,
+        "release": 6,
+        "mutate": false,
+        "strict": false,
+        "packet_bits": 408,
+        "idle": false,
+        "corrupt": false,
+        "edge_choices": 128,
+        "mixed": true,
+        "period_choices": 128,
+        "variable": true
+      },
+      "decision": "PASS bound 712 bad == early_READ2",
+      "simulations": [
+        {
+          "packet": "6666666632333333cccccccc99999999ffffffffaaaaaaaa555555550000000020180000020030042a04014000406003007fa5",
+          "wrong": "0100",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "102eba3b2c79d36a086092437a7188b63f3c63d01294dc23083cea7c4d0d05fc",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 16,
+              "low5": 12,
+              "low6": 4,
+              "response": 8,
+              "low5_high5": 4,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 24,
+              "low6": 8,
+              "response": 8,
+              "low5_high5": 7,
+              "low5_high4": 17
+            },
+            {
+              "length": 8,
+              "low5": 4,
+              "low6": 4,
+              "response": 0,
+              "low5_high5": 0,
+              "low5_high4": 4
+            }
+          ],
+          "offset": 248
+        },
+        {
+          "packet": "5555555501000000ffffffffaaaaaaaaaaaaaaaaffffffff000000005555555520180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "6e13a28c5915c4d18d75b5f67f885b2657f33a99e577ee509a13af0f7d7bf38a",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 16,
+              "low5": 16,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 0
+            },
+            {
+              "length": 32,
+              "low5": 31,
+              "low6": 1,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 31
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 4,
+              "low5_high4": 4
+            }
+          ]
+        },
+        {
+          "packet": "0000000055555555aaaaaaaaffffffff5555555500000000ffffffffaaaaaaaa20180000020030042a04014000406003007fa5",
+          "wrong": "0100",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "8946de4b7d1c2991425e013eb8730dcfe106d7cea1d0cb394fda2bf7955926a5",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 16,
+              "low6": 16,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 0
+            },
+            {
+              "length": 16,
+              "low5": 8,
+              "low6": 8,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 16
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 0,
+              "low5_high4": 8
+            }
+          ],
+          "offset": 248
+        },
+        {
+          "packet": "ffffffffabaaaaaa55555555000000000000000055555555aaaaaaaaffffffff20180000020030042a04014000406003007fa5",
+          "wrong": "0000",
+          "missing": "0000",
+          "ready": "1",
+          "engine": "1111",
+          "pins_sha256": "d03190aaa1a0336d48a5b5fc9d2ca71e3e8002e83c537133030a954647cb3c00",
+          "lanes": [
+            {
+              "length": 32,
+              "low5": 32,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 0,
+              "low5_high4": 32
+            },
+            {
+              "length": 16,
+              "low5": 16,
+              "low6": 0,
+              "response": 8,
+              "low5_high5": 8,
+              "low5_high4": 8
+            },
+            {
+              "length": 32,
+              "low5": 31,
+              "low6": 1,
+              "response": 8,
+              "low5_high5": 16,
+              "low5_high4": 15
+            },
+            {
+              "length": 8,
+              "low5": 8,
+              "low6": 0,
+              "response": 0,
+              "low5_high5": 8,
+              "low5_high4": 0
+            }
+          ]
+        }
+      ],
+      "terminal": [
+        {
+          "frame": 712,
+          "bad": true,
+          "converse_rejected": true,
+          "trace": "f056bc3cc5063fbb2a36bd7ae16d57c4cc6c2850499f3e2df7d9f71764a4b126"
+        },
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "7a7df6b18599e99d5978880d22f650a5a116bb7e9f058debee6cdc9a1c9550ba"
+        },
+        {
+          "frame": 712,
+          "bad": true,
+          "converse_rejected": true,
+          "trace": "7ea189b3982203292d80613aa55af3ef88952c77a6525fa79ae3d902f7fc659d"
+        },
+        {
+          "frame": 712,
+          "bad": false,
+          "converse_rejected": true,
+          "trace": "d592d8d19ce22541ad55d9f3d0b7122435156eb643d8d371837aef8f3923282f"
+        }
+      ]
+    }
+  },
+  "versions": {
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)",
+    "c++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "seed": 76042
+}

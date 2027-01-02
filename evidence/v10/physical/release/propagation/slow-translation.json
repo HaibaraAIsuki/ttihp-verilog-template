@@ -1,0 +1,19 @@
+{
+  "side": "slow",
+  "netlist": "64756b486e18b09548a00a3b950878329ae98a2c37ea681a36cd1f466f94c75b",
+  "sdf": "39239d46bee0d6ebd091a4c248c92213c9834e78059bc9faefdf646e501cb89b",
+  "probe": "4baa6faedc2161f0a74bef206a52d7a2981653e82be7fde92d94c81bb37e8d1b",
+  "timescale_ps": 1,
+  "nonzero_delay_assignments": 96126,
+  "cell_arcs": 102652,
+  "ff_reset_arcs_excluded": 3056,
+  "conditions_reduced_to_output_envelope": 29596,
+  "sink_delays": 83645,
+  "validated_sdf_driver_sink_pairs": 83645,
+  "open_cts_outputs": 5,
+  "output_delays": 38559,
+  "instances": 86888,
+  "zero_combined_delays": 27702,
+  "ports_checked": 24,
+  "constant_or_dummy_outputs": 1624
+}

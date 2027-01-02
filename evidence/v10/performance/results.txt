@@ -1,0 +1,11 @@
+pair 179 reports, verified 655360 pad bytes
+full 189 reports, verified 655360 pad bytes
+matched 151 reports, verified 786432 pad bytes
+peak identical stimulus, 32 MiB on both builds, same nominal results and ticks
+peak     pair    134217728 bytes, 14214496256 ticks, 472115.668 B/s, +0.000%, Pi wall 472063.774 B/s
+peak     full    134217728 bytes, 12079595520 ticks, 555555.556 B/s, +17.674%, Pi wall 555486.343 B/s
+peak     matched 134217728 bytes, 12079595520 ticks, 555555.556 B/s, +17.674%, Pi wall 555485.545 B/s
+reserve identical stimulus, 32 MiB on both builds, same nominal results and ticks
+reserve  pair    134217728 bytes, 15288238080 ticks, 438957.476 B/s, +0.000%, Pi wall 438911.518 B/s
+reserve  full    134217728 bytes, 13153337344 ticks, 510204.082 B/s, +16.231%, Pi wall 510144.886 B/s
+reserve  matched 134217728 bytes, 13153337344 ticks, 510204.082 B/s, +16.231%, Pi wall 510144.887 B/s

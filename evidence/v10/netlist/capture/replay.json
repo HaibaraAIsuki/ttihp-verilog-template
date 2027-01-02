@@ -1,0 +1,44 @@
+{
+  "command": [
+    "yosys",
+    "-y",
+    "/nix/store/v89gwygkmm1rrb8pn8s5nalpc3by2n3c-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/pyosys/synthesize.py",
+    "--",
+    "--config-in",
+    "/home/runner/work/ttihp-verilog-template/ttihp-verilog-template/runs/wokwi/06-yosys-synthesis/config.json",
+    "--extra-in",
+    "/home/runner/work/ttihp-verilog-template/ttihp-verilog-template/runs/wokwi/06-yosys-synthesis/extra.json",
+    "--output",
+    "/home/runner/work/ttihp-verilog-template/ttihp-verilog-template/runs/wokwi/06-yosys-synthesis/tt_um_haibara_ppe1_cplus.nl.v"
+  ],
+  "driver": "bc57124c06bcdd7aab709ea2a02121ea0339222930ec355bf148c85260bdc088",
+  "image": "ghcr.io/librelane/librelane@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830",
+  "inputs": {
+    "runs/wokwi/06-yosys-synthesis/config.json": "58292ff7f15cf00b8275a4821438a6e5010fdda9090bb3aaaca212c7a50c5b0e",
+    "runs/wokwi/06-yosys-synthesis/extra.json": "99c95c964d3eed9d8c2203843966c0b9fbbd71db52fe9121adf3821a18004c4b",
+    "src/bb10.v": "44dafda15c6d369c37b8bac8bf5078f9657a0fe4879b6d0b025312cf4f425fed",
+    "src/bb9.v": "e28852201164cd8ddde699a1d70d27282f45d676a322c159f44076bd934bb121",
+    "src/config.json": "d1247e02bc1f95b5a54bf36a0dfb05bcfb3dbf2d367de22af32f47ae25e288f9",
+    "src/mac.v": "996c05f03052e8b3a94962ac0b7af50cab3bbf0379fe6c3cd7fbac3e42f45df8",
+    "src/map.abc": "7cf98e1e21dd944d9eb47b7ffe0528f8b1d22a55948b5435b9385e78d670e10e",
+    "src/owned.v": "5dcd4845a3055e6230fd0074bc088aa3eeadf5d0e6eed6f5edda6972e39b9f5c",
+    "src/pdn_cfg.tcl": "73b46e84d805e0fc4228aeded7c6c6065b5a90b1cc50297d3a9326710b12d094",
+    "src/picorv32.v": "36dc7336bfb3e30922ca5e85c0a1209dcdf0ef7318d6354f5f76dd5bddca271c",
+    "src/ppe_engine.v": "0c04ee1e44ac1faf134731786d4fc431ce9d50185e615a782c47daf44f7afdbe",
+    "src/ppe_sample_filter.v": "009bd1f12e5613c75c452ef444fc399de45a9ea311f35b0218f919325f509937",
+    "src/router.v": "f45cd065054c655b8ca631b2038f1c0207ebc9370ad9f832149fbd6cc2bd234a",
+    "src/sram_bb.v": "9b5f9215e99f91812b14d9118ca2dffa2a7f6521cb8f205b4c9602d8f45018f9",
+    "src/stream.v": "47b69b3819f9d1da5e12e682ca8e5a1b01fcdb913d1528449ff15479a9a7d59b",
+    "src/tt_um_haibara_ppe1_cplus.v": "fe21b0d9dce8130cc0beaec95a8f38201ebde054d941c0ba5adfff86c1e2569e"
+  },
+  "instrumented": "a7f651fc8af166bf7086c506882aefc5bc861f6f349a410b88e4543f7485a49c",
+  "outputs": {
+    "dff.json": "6e854d05eee74dfff164366e59b2b2398b39479026ad2a8b244e4a38020cf488",
+    "legal.json": "778f1fa274c279a0949c26e4812b67f14d58485b2bee59a08719adb496014921",
+    "primitive.json": "63322f6d2f38f75eb47f0d9568813633255e802162c06faed5b42ffef5ca4e04",
+    "tt_um_haibara_ppe1_cplus.nl.v": "71994e9d66d67b7042d2cc93ab0be48418650439d7b54950e038ecdc28f175bb",
+    "tt_um_haibara_ppe1_cplus.nl.v.json": "1571c891f005adb7694c0f9344a9c28145eab6233fa29e3639c819964fef14a1",
+    "word.json": "374cb5f299581ea05e8b6073cf6737c20efcd351052a7cb0bbcdaaef7170b261"
+  },
+  "revision": "e73adb4045731ddec21634146d536380057f6a26"
+}

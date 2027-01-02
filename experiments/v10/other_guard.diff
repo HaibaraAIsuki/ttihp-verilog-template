@@ -1,0 +1,5 @@
+--- picorv32.v
++++ picorv32.v
+@@ -388 +388 @@
+-			(!CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ || !next_pc[1]);
++			(!CATCH_MISALIGN || COMPRESSED_ISA || ENABLE_IRQ || !(reg_next_pc[1] || (latched_store && latched_branch && reg_out[1])));
